@@ -129,4 +129,17 @@
     <string name="label_app_lock_unavailable">مفيش بصمة أو رمز على الجهاز — القفل مش متاح</string>
     <string name="lock_title">افتح إيصالات دراكولا</string>
     <string name="lock_subtitle">بصمة أو رمز الجهاز</string>
+    <string name="menu_inbox">الرسايل الواردة</string>
+    <string name="inbox_title">الرسايل الواردة</string>
+    <string name="inbox_subtitle">كل رسالة وصلت الموبايل، وإيه اللي التطبيق فهمه منها. الشاشة دي للقراءة بس — مفيش أي حاجة بتتكتب في السحابة، ولا رصيد بيتغير، ولا إشعار بيقول إن فلوس وصلت.</string>
+    <string name="inbox_empty">مفيش رسايل متسجلة لسه. أول ما رسالة توصل، هتظهر هنا.</string>
+    <string name="inbox_count">عدد الرسايل: %1$d</string>
+    <string name="inbox_row_head">%1$s · %2$s</string>
+    <string name="inbox_understood">مفهومة</string>
+    <string name="inbox_not_understood">مش مفهومة</string>
+    <string name="inbox_fields">المبلغ: %1$s · رقم المُرسل: %2$s · المرجع: %3$s</string>
+    <string name="inbox_numbers">أرقام ظاهرة في الرسالة: %1$s</string>
+    <string name="inbox_none">—</string>
+    <string name="inbox_copy">نسخ الرسالة</string>
+    <string name="inbox_copied">اتنسخت</string>
 </resources>

@@ -1,0 +1,147 @@
+package tech.bogomolov.incomingsmsgateway;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * What the app saw, and what it understood, with nothing written anywhere.
+ *
+ * Every message the phone received is listed with its sender and its text. The
+ * parser's verdict is shown plainly: until the real wallet formats are known,
+ * every message is marked NOT UNDERSTOOD. There is a copy button per message so a
+ * real one can be sent on, and there is no Firestore write, no credit, no deposit
+ * and no notification anywhere in this screen.
+ */
+public class SmsInboxActivity extends AppCompatActivity {
+
+    private LinearLayout listView;
+    private TextView statusView;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(ArabicLocale.wrap(newBase));
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_sms_inbox);
+        AppLock.applyTo(this);
+
+        listView = findViewById(R.id.inbox_list);
+        statusView = findViewById(R.id.inbox_status);
+
+        render();
+    }
+
+    private void render() {
+        listView.removeAllViews();
+        List<SeenSms.Entry> entries = SeenSms.readAll(this);
+        if (entries.isEmpty()) {
+            statusView.setText(R.string.inbox_empty);
+            return;
+        }
+        statusView.setText(getString(R.string.inbox_count, entries.size()));
+        for (final SeenSms.Entry entry : entries) {
+            listView.addView(buildRow(entry));
+        }
+    }
+
+    private View buildRow(final SeenSms.Entry entry) {
+        WalletSmsParser.Result parsed = WalletSmsParser.parse(entry.sender, entry.body);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(0, 16, 0, 16);
+
+        TextView head = new TextView(this);
+        head.setText(getString(R.string.inbox_row_head, entry.sender, when(entry.at)));
+        head.setTextSize(13f);
+        head.setTypeface(Typeface.DEFAULT_BOLD);
+        row.addView(head);
+
+        TextView verdict = new TextView(this);
+        verdict.setText(parsed.understood
+                ? getString(R.string.inbox_understood)
+                : getString(R.string.inbox_not_understood));
+        verdict.setTextSize(12f);
+        verdict.setTextColor(parsed.understood
+                ? getColorCompat(R.color.colorPrimary) : getColorCompat(R.color.colorDanger));
+        row.addView(verdict);
+
+        TextView body = new TextView(this);
+        body.setText(entry.body);
+        body.setTextSize(13f);
+        body.setTextIsSelectable(true);
+        row.addView(body);
+
+        TextView fields = new TextView(this);
+        String amount = TextUtils.isEmpty(parsed.amount) ? getString(R.string.inbox_none) : parsed.amount;
+        String senderNumber = TextUtils.isEmpty(parsed.senderNumber)
+                ? getString(R.string.inbox_none) : parsed.senderNumber;
+        String reference = TextUtils.isEmpty(parsed.reference)
+                ? getString(R.string.inbox_none) : parsed.reference;
+        fields.setText(getString(R.string.inbox_fields, amount, senderNumber, reference));
+        fields.setTextSize(12f);
+        row.addView(fields);
+
+        if (!parsed.visibleNumbers.isEmpty()) {
+            TextView numbers = new TextView(this);
+            numbers.setText(getString(R.string.inbox_numbers,
+                    TextUtils.join(" - ", parsed.visibleNumbers)));
+            numbers.setTextSize(12f);
+            row.addView(numbers);
+        }
+
+        if (!parsed.understood && !TextUtils.isEmpty(parsed.reason)) {
+            TextView reason = new TextView(this);
+            reason.setText(parsed.reason);
+            reason.setTextSize(12f);
+            row.addView(reason);
+        }
+
+        Button copy = new Button(this);
+        copy.setText(R.string.inbox_copy);
+        copy.setOnClickListener(v -> {
+            ClipboardManager clipboard =
+                    (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (clipboard != null) {
+                clipboard.setPrimaryClip(ClipData.newPlainText("sms", entry.body));
+                Toast.makeText(this, R.string.inbox_copied, Toast.LENGTH_SHORT).show();
+            }
+        });
+        row.addView(copy);
+
+        return row;
+    }
+
+    private int getColorCompat(int id) {
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            return getResources().getColor(id, getTheme());
+        }
+        return getResources().getColor(id);
+    }
+
+    private String when(long at) {
+        if (at <= 0L) {
+            return "";
+        }
+        return new SimpleDateFormat("d MMM h:mm a", new Locale("ar")).format(new Date(at));
+    }
+}

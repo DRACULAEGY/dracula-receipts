@@ -156,6 +156,11 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
 
+        if (id == R.id.action_bar_inbox) {
+            startActivity(new Intent(this, SmsInboxActivity.class));
+            return true;
+        }
+
         if (id == R.id.action_bar_syslogs) {
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
             View view = getLayoutInflater().inflate(R.layout.syslogs, null);
