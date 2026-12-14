@@ -67,18 +67,20 @@ jobs:
           if ! ./gradlew --no-daemon --stacktrace assembleDebug > /tmp/gradle.log 2>&1; then
             {
               echo "# build error"
-              grep -n -m 80 -E "error:|FAILURE|Caused by|What went wrong|> Task .*FAILED|e: |warning: " /tmp/gradle.log | head -80
+              echo "## error lines"
+              grep -i -n -E "error|failed|what went wrong|caused by|uses-sdk|minsdk" /tmp/gradle.log | head -120
               echo
-              echo "## tail"
-              tail -40 /tmp/gradle.log
+              echo "## manifest merger report"
+              cat app/build/outputs/logs/manifest-merger-debug-report.txt 2>/dev/null | head -200
+              echo
+              echo "## log tail"
+              tail -200 /tmp/gradle.log
             } > build-error.txt
             git add -f build-error.txt
             git -c user.name=diag -c user.email=diag@users.noreply.github.com commit -m "ci: capture build error" || true
             git push origin HEAD:main || true
-            tail -60 /tmp/gradle.log
             exit 1
           fi
-
       - name: Publish the APK as release v3
         env:
           GH_TOKEN: ${{ github.token }}
