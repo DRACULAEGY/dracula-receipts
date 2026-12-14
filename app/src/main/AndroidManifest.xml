@@ -52,6 +52,11 @@
         </receiver>
 
         <activity
+            android:name=".ReceiptsActivity"
+            android:exported="false"
+            android:label="@string/receipts_title" />
+
+        <activity
             android:name=".PanelActivity"
             android:exported="false"
             android:label="@string/panel_title" />

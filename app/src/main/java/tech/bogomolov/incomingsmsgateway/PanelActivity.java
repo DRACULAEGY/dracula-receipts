@@ -42,6 +42,7 @@ public class PanelActivity extends AppCompatActivity {
 
     private Button signInButton;
     private Button signOutButton;
+    private Button receiptsButton;
     private TextView statusView;
     private TextView countsView;
 
@@ -60,6 +61,7 @@ public class PanelActivity extends AppCompatActivity {
 
         signInButton = findViewById(R.id.btn_google_sign_in);
         signOutButton = findViewById(R.id.btn_sign_out);
+        receiptsButton = findViewById(R.id.btn_receipts);
         statusView = findViewById(R.id.panel_status);
         countsView = findViewById(R.id.panel_counts);
 
@@ -83,6 +85,7 @@ public class PanelActivity extends AppCompatActivity {
 
         signInButton.setOnClickListener(v -> startSignIn());
         signOutButton.setOnClickListener(v -> signOut());
+        receiptsButton.setOnClickListener(v -> startActivity(new Intent(this, ReceiptsActivity.class)));
 
         FirebaseUser current = auth.getCurrentUser();
         if (current == null) {

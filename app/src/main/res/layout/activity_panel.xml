@@ -51,6 +51,14 @@
             android:textSize="14sp" />
 
         <Button
+            android:id="@+id/btn_receipts"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/btn_receipts" />
+
+        <Button
             android:id="@+id/btn_sign_out"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"

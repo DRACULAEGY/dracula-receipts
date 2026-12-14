@@ -98,4 +98,26 @@
     <string name="watchdog_title">الرسايل واقفة</string>
     <string name="watchdog_text">مفيش رسالة SMS واصلة من 12 ساعة. اتأكد إن التطبيق شغال وإن صلاحية الرسايل مفتوحة.</string>
     <string name="syslog_empty">مفيش إرسال متسجل لسه</string>
+    <string name="btn_receipts">الإيصالات المستنية</string>
+    <string name="receipts_title">الإيصالات المستنية</string>
+    <string name="receipts_subtitle">اضغط مطولاً على الإيصال عشان تفتح التأكيد. الضغطة العادية مش بتأكد ولا بترفض حاجة.</string>
+    <string name="receipts_loading">بيقرا من السحابة…</string>
+    <string name="receipts_empty">مفيش إيصالات مستنية التأكيد</string>
+    <string name="receipts_need_login">لازم تسجّل دخول الأول من لوحة الإدارة</string>
+    <string name="receipts_pending_count">مستني: %1$d</string>
+    <string name="receipts_long_hint">اضغط مطول للتأكيد أو الرفض</string>
+    <string name="receipt_amount">%1$s ج</string>
+    <string name="receipt_who">%1$s · %2$s</string>
+    <string name="receipt_unknown_customer">عميل</string>
+    <string name="receipt_confirm_title">تأكيد الإيداع</string>
+    <string name="receipt_confirm_body">%1$s ج من %2$s — تتأكد؟ المبلغ هيتضاف لرصيد العميل.</string>
+    <string name="receipt_btn_confirm">تأكيد</string>
+    <string name="receipt_btn_reject">رفض</string>
+    <string name="receipt_btn_cancel">إلغاء</string>
+    <string name="receipt_confirmed">اتأكد الإيداع واتضاف للرصيد</string>
+    <string name="receipt_rejected">اترفض الإيداع</string>
+    <string name="receipt_tx_note">إيداع مؤكد</string>
+    <string name="receipt_reject_reason">اترفض من التطبيق</string>
+    <string name="receipt_failed">ما قدرناش ننفّذ: %1$s</string>
+    <string name="receipt_no_uid">الإيصال ده مش مربوط بعميل، فمش هينفع يتأكد</string>
 </resources>
