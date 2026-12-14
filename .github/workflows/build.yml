@@ -116,10 +116,13 @@ jobs:
             --notes-file RELEASE.md
 
   atomicity:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Check out this repo
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Use Node
         uses: actions/setup-node@v4
