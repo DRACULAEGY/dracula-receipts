@@ -15,6 +15,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -52,12 +53,34 @@ public class SmsInboxActivity extends AppCompatActivity {
 
     private void render() {
         listView.removeAllViews();
-        List<SeenSms.Entry> entries = SeenSms.readAll(this);
-        if (entries.isEmpty()) {
-            statusView.setText(R.string.inbox_empty);
-            return;
+        List<SeenSms.Entry> entries = new ArrayList<>();
+        int hidden = 0;
+        for (SeenSms.Entry entry : SeenSms.readAll(this)) {
+            if (BlockList.isBlocked(this, entry.sender)) {
+                hidden++;
+            } else {
+                entries.add(entry);
+            }
         }
-        statusView.setText(getString(R.string.inbox_count, entries.size()));
+        StringBuilder status = new StringBuilder();
+        if (!AppSwitches.smsReadingOn(this)) {
+            status.append(getString(R.string.inbox_sms_off));
+        }
+        if (entries.isEmpty()) {
+            if (status.length() > 0) {
+                status.append("\n");
+            }
+            status.append(getString(R.string.inbox_empty));
+        } else {
+            if (status.length() > 0) {
+                status.append("\n");
+            }
+            status.append(getString(R.string.inbox_count, entries.size()));
+            if (hidden > 0) {
+                status.append(" · ").append(getString(R.string.inbox_blocked_hidden, hidden));
+            }
+        }
+        statusView.setText(status.toString());
         for (final SeenSms.Entry entry : entries) {
             listView.addView(buildRow(entry));
         }
@@ -75,6 +98,13 @@ public class SmsInboxActivity extends AppCompatActivity {
         head.setTextSize(13f);
         head.setTypeface(Typeface.DEFAULT_BOLD);
         row.addView(head);
+
+        TextView walletLine = new TextView(this);
+        String walletName = WalletCatalog.walletFor(entry.sender, entry.body);
+        walletLine.setText(getString(R.string.inbox_wallet,
+                walletName == null ? getString(R.string.receipt_wallet_unknown) : walletName));
+        walletLine.setTextSize(12f);
+        row.addView(walletLine);
 
         TextView verdict = new TextView(this);
         verdict.setText(parsed.understood

@@ -47,6 +47,13 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
             return;
         }
 
+        if (!AppSwitches.smsReadingOn(context)) {
+            return;
+        }
+        if (BlockList.isBlocked(context, sender)) {
+            return;
+        }
+
         // Proves forwarding is alive, for the home-screen indicator and the watchdog.
         SmsHealth.record(context, sender, System.currentTimeMillis());
         SeenSms.record(context, sender, content.toString(), messages[0].getTimestampMillis());

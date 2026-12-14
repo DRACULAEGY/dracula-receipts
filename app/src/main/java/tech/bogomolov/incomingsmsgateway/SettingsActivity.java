@@ -12,6 +12,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -59,6 +60,29 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         HeartbeatSettings settings = HeartbeatSettings.load(this);
+
+        final SwitchCompat smsSwitch = findViewById(R.id.input_sms_reading);
+        smsSwitch.setChecked(AppSwitches.smsReadingOn(this));
+        smsSwitch.setOnCheckedChangeListener((button, checked) -> {
+            AppSwitches.setSmsReadingOn(this, checked);
+            Toast.makeText(this, checked ? R.string.switch_sms_on_toast : R.string.switch_sms_off_toast,
+                    Toast.LENGTH_LONG).show();
+        });
+
+        final SwitchCompat notificationsSwitch = findViewById(R.id.input_notifications);
+        notificationsSwitch.setChecked(AppSwitches.notificationsOn(this));
+        notificationsSwitch.setOnCheckedChangeListener(
+                (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
+
+        final TextView blockedSummary = findViewById(R.id.blocked_summary);
+        blockedSummary.setText(BlockList.all(this).isEmpty()
+                ? getString(R.string.blocked_none)
+                : getString(R.string.blocked_count, BlockList.all(this).size()));
+        Button clearBlocked = findViewById(R.id.btn_clear_blocked);
+        clearBlocked.setOnClickListener(v -> {
+            BlockList.clear(this);
+            blockedSummary.setText(R.string.blocked_none);
+        });
 
         final SwitchCompat lockSwitch = findViewById(R.id.input_app_lock);
         boolean lockAvailable = AppLock.isAvailable(this);

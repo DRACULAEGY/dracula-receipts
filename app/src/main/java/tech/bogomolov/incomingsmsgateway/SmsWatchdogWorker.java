@@ -29,6 +29,9 @@ public class SmsWatchdogWorker extends Worker {
     @Override
     public Result doWork() {
         Context context = getApplicationContext();
+        if (!AppSwitches.smsReadingOn(context) || !AppSwitches.notificationsOn(context)) {
+            return Result.success();
+        }
         if (!SmsHealth.isStale(context, STALE_AFTER_MS)) {
             return Result.success();
         }

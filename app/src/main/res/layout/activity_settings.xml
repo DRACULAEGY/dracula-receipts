@@ -19,6 +19,64 @@
             style="@style/AppTheme.SectionHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="@string/label_switches_section" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/switches_info" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/input_sms_reading"
+            style="@style/AppTheme.SwitchRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/label_sms_reading" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/input_notifications"
+            style="@style/AppTheme.SwitchRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/label_notifications" />
+
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/label_blocked_section" />
+
+        <TextView
+            android:id="@+id/blocked_summary"
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/blocked_none" />
+
+        <Button
+            android:id="@+id/btn_clear_blocked"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_medium"
+            android:text="@string/blocked_clear" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="@dimen/spacing_medium"
+            android:background="?android:attr/listDivider" />
+
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/lock_section" />
 
         <TextView
