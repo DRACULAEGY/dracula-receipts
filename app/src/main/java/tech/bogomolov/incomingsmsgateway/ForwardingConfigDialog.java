@@ -336,9 +336,9 @@ public class ForwardingConfigDialog {
                 simSlotSelector.setVisibility(View.VISIBLE);
 
                 String[] items = new String[simSlots + 1];
-                items[0] = "any";
+                items[0] = context.getString(R.string.any);
                 for (int i = 1; i <= simSlots; i++) {
-                    items[i] = "sim" + i;
+                    items[i] = context.getString(R.string.sim_slot_label, i);
                 }
                 ArrayAdapter<String> adapter = new ArrayAdapter<>(context,
                         android.R.layout.simple_spinner_item, items);

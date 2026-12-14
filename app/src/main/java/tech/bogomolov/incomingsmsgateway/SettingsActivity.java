@@ -44,6 +44,11 @@ public class SettingsActivity extends AppCompatActivity {
     private static final String BACKUP_MIME_TYPE = "application/json";
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(ArabicLocale.wrap(newBase));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);

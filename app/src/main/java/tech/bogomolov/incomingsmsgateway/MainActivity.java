@@ -39,6 +39,11 @@ public class MainActivity extends AppCompatActivity {
     private static final int PERMISSION_CODE = 0;
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(ArabicLocale.wrap(newBase));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
@@ -146,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
 
             String logs = DeliveryLog.read(context);
             if (logs.isEmpty()) {
-                logs = "(no deliveries logged yet)";
+                logs = getString(R.string.syslog_empty);
             }
 
             TextView logsTextContainer = view.findViewById(R.id.syslogs_text);
