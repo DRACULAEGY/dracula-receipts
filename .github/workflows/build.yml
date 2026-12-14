@@ -1,0 +1,78 @@
+# Builds the «إيصالات دراكولا» APK and publishes it as a release asset.
+#
+# The app is a rebranded build of the MIT-licensed project
+# bogkonstantin/android_income_sms_gateway_webhook by Konstantin Bogomolov.
+# See NOTICE.md and LICENSE.txt. Nothing here needs a paid service or a card.
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+
+      - name: Import the upstream source (MIT, pinned commit)
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/upstream.tar.gz \
+            https://codeload.github.com/bogkonstantin/android_income_sms_gateway_webhook/tar.gz/a1bb2a674eef88f9c896fdb52ca2f46c95dada13
+          mkdir -p /tmp/upstream
+          tar -xzf /tmp/upstream.tar.gz -C /tmp/upstream --strip-components=1
+          cp -a /tmp/upstream/. .
+          rm -rf fastlane CLAUDE.md .github/workflows/tests.yml
+
+      - name: Apply the rebrand, the icon and the prefilled endpoint
+        env:
+          PATCH_GZ: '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'
+        run: |
+          set -euo pipefail
+          echo "$PATCH_GZ" | base64 -d | gunzip > /tmp/patch.py
+          python3 /tmp/patch.py
+
+      - name: Commit the source so the repo matches the APK
+        run: |
+          set -euo pipefail
+          git config user.name "dracula-receipts"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "source already up to date"
+          else
+            git commit -m "Import upstream source and apply the receipt rebrand"
+            git push origin HEAD:main
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the debug APK
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Publish the APK as release v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp app/build/outputs/apk/debug/app-debug.apk dracula-receipts.apk
+          gh release delete v1 --yes --cleanup-tag || true
+          gh release create v1 dracula-receipts.apk LICENSE.txt \
+            --title "إيصالات دراكولا 1.0" \
+            --notes-file RELEASE.md
