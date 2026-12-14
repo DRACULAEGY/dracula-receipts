@@ -7,4 +7,5 @@
     <color name="colorBackground">#0B0F16</color>
     <color name="colorStatusBar">#0B0F16</color>
     <color name="colorEmptyIcon">#3A4757</color>
+    <color name="ic_launcher_background">#120F16</color>
 </resources>
