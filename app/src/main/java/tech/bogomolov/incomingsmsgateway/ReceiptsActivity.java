@@ -269,51 +269,42 @@ public class ReceiptsActivity extends AppCompatActivity {
     }
 
     private void confirm(final Item item) {
-        final FirebaseUser user = auth.getCurrentUser();
+        FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
             toast(getString(R.string.receipts_need_login));
             return;
         }
-        final String iso = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
-                .format(new Date());
-        Map<String, Object> tx = new HashMap<>();
-        tx.put("uid", item.uid);
-        tx.put("amount", item.amount);
-        tx.put("kind", "deposit_credit");
-        tx.put("ref", item.id);
-        tx.put("note", getString(R.string.receipt_tx_note)
-                + (TextUtils.isEmpty(item.by) ? "" : " - " + item.by));
-        tx.put("at", iso);
-        db.collection("tx").add(tx).addOnCompleteListener(task -> {
-            if (!task.isSuccessful() || task.getResult() == null) {
-                fail(task.getException());
+        if (TextUtils.isEmpty(item.uid)) {
+            toast(getString(R.string.receipt_no_uid));
+            return;
+        }
+        String note = getString(R.string.receipt_tx_note)
+                + (TextUtils.isEmpty(item.by) ? "" : " - " + item.by);
+        DepositConfirmer.confirm(db, user.getUid(), item.id, note, (outcome, error) -> {
+            if (outcome == null) {
+                fail(error);
                 return;
             }
-            String creditId = task.getResult().getId();
-            Map<String, Object> update = new HashMap<>();
-            update.put("reviewState", "approved");
-            update.put("reviewedAt", iso);
-            update.put("reviewedBy", user.getUid());
-            update.put("creditId", creditId);
-            db.collection("deposits").document(item.id).update(update)
-                    .addOnCompleteListener(task2 -> {
-                        if (!task2.isSuccessful()) {
-                            fail(task2.getException());
-                            return;
-                        }
-                        Map<String, Object> balance = new HashMap<>();
-                        balance.put("balance", FieldValue.increment(item.amount));
-                        balance.put("balanceAt", iso);
-                        balance.put("updatedAt", iso);
-                        db.collection("users").document(item.uid).update(balance)
-                                .addOnCompleteListener(task3 -> {
-                                    if (!task3.isSuccessful()) {
-                                        fail(task3.getException());
-                                        return;
-                                    }
-                                    toast(getString(R.string.receipt_confirmed));
-                                });
-                    });
+            switch (outcome) {
+                case CREDITED:
+                    toast(getString(R.string.receipt_confirmed));
+                    break;
+                case ALREADY_DONE:
+                    toast(getString(R.string.receipt_already_done));
+                    break;
+                case MISSING:
+                    toast(getString(R.string.receipt_missing));
+                    break;
+                case NO_CUSTOMER:
+                    toast(getString(R.string.receipt_no_uid));
+                    break;
+                case BAD_AMOUNT:
+                    toast(getString(R.string.receipt_bad_amount));
+                    break;
+                default:
+                    toast(getString(R.string.receipt_failed, String.valueOf(outcome)));
+                    break;
+            }
         });
     }
 
@@ -323,27 +314,27 @@ public class ReceiptsActivity extends AppCompatActivity {
             toast(getString(R.string.receipts_need_login));
             return;
         }
-        String iso = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
-                .format(new Date());
-        Map<String, Object> update = new HashMap<>();
-        update.put("reviewState", "rejected");
-        update.put("reviewedAt", iso);
-        update.put("reviewedBy", user.getUid());
-        update.put("rejectReason", getString(R.string.receipt_reject_reason));
-        db.collection("deposits").document(item.id).update(update)
-                .addOnCompleteListener(task -> {
-                    if (!task.isSuccessful()) {
-                        fail(task.getException());
+        DepositConfirmer.reject(db, user.getUid(), item.id,
+                getString(R.string.receipt_reject_reason), (outcome, error) -> {
+                    if (outcome == null) {
+                        fail(error);
+                        return;
+                    }
+                    if (outcome == DepositConfirmer.Outcome.ALREADY_DONE) {
+                        toast(getString(R.string.receipt_already_done));
+                        return;
+                    }
+                    if (outcome == DepositConfirmer.Outcome.MISSING) {
+                        toast(getString(R.string.receipt_missing));
                         return;
                     }
                     toast(getString(R.string.receipt_rejected));
                 });
     }
 
-    private void fail(Exception error) {
-        String detail = error == null ? "" : String.valueOf(error.getMessage());
-        Log.e(TAG, "write failed: " + detail);
-        toast(getString(R.string.receipt_failed, detail));
+    private void fail(String error) {
+        Log.e(TAG, "write failed: " + error);
+        toast(getString(R.string.receipt_failed, error == null ? "" : error));
     }
 
     private void toast(String text) {
