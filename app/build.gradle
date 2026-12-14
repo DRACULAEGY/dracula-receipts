@@ -60,6 +60,12 @@ android {
     }
 }
 
+// androidx.core upgrades com.google.guava:listenablefuture to an empty stub, which
+// removes the class that androidx.work's Worker signature needs at compile time.
+configurations.all {
+    resolutionStrategy.force 'com.google.guava:listenablefuture:1.0'
+}
+
 dependencies {
     def work_version = "2.7.1"
 
