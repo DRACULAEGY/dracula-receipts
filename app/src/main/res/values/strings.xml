@@ -172,4 +172,21 @@
     <string name="inbox_wallet">الجيب: %1$s</string>
     <string name="switch_sms_on_toast">قراءة الرسايل اتفتحت</string>
     <string name="switch_sms_off_toast">قراءة الرسايل اتقفلت — التطبيق مش هيقرا أي رسالة</string>
+    <string name="menu_rules">قواعد التحويل</string>
+    <string name="card_wallet">المحفظة</string>
+    <string name="card_amount">المبلغ</string>
+    <string name="card_reference">رقم العملية</string>
+    <string name="card_sender">رقم المُرسل</string>
+    <string name="card_date">التاريخ</string>
+    <string name="card_by">اتأكد بواسطة</string>
+    <string name="card_by_none">لسه محدش أكّد</string>
+    <string name="card_by_manual">يدوي</string>
+    <string name="card_by_auto">تلقائي</string>
+    <string name="card_complete">اكتمال</string>
+    <string name="card_cancel">إلغاء</string>
+    <string name="card_block">حجب المُرسل</string>
+    <string name="receipt_status_cancelled">ملغاة</string>
+    <string name="receipt_status_rejected">مرفوضة</string>
+    <string name="receipt_cancelled">اتلغت العملية — مفيش فلوس اتحركت</string>
+    <string name="receipt_cancel_reason">اتلغت باليد من التطبيق</string>
 </resources>

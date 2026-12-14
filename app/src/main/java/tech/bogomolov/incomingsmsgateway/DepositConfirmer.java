@@ -38,6 +38,7 @@ public final class DepositConfirmer {
     public enum Outcome {
         CREDITED,
         REJECTED,
+        CANCELLED,
         ALREADY_DONE,
         MISSING,
         NO_CUSTOMER,
@@ -61,7 +62,11 @@ public final class DepositConfirmer {
                 return Outcome.MISSING;
             }
             String state = deposit.getString("reviewState");
-            if (state != null && !"pending".equals(state)) {
+            // A card he cancelled by hand may be completed later by hand. Anything
+            // already credited or rejected stays closed, and the guard below is the
+            // final word on a second credit.
+            boolean open = state == null || "pending".equals(state) || "cancelled".equals(state);
+            if (!open) {
                 return Outcome.ALREADY_DONE;
             }
             String uid = deposit.getString("uid");
@@ -141,6 +146,36 @@ public final class DepositConfirmer {
             review.put("rejectReason", reason);
             transaction.update(depositRef, review);
             return Outcome.REJECTED;
+        }).addOnCompleteListener(task -> {
+            if (!task.isSuccessful()) {
+                callback.onResult(null, task.getException() == null
+                        ? "" : String.valueOf(task.getException().getMessage()));
+                return;
+            }
+            callback.onResult(task.getResult(), null);
+        });
+    }
+
+    public static void cancel(final FirebaseFirestore db, final String adminUid,
+                              final String depositId, final String reason,
+                              final Callback callback) {
+        final DocumentReference depositRef = db.collection("deposits").document(depositId);
+        db.runTransaction((Transaction.Function<Outcome>) transaction -> {
+            DocumentSnapshot deposit = transaction.get(depositRef);
+            if (!deposit.exists()) {
+                return Outcome.MISSING;
+            }
+            String state = deposit.getString("reviewState");
+            if (state != null && !"pending".equals(state)) {
+                return Outcome.ALREADY_DONE;
+            }
+            Map<String, Object> review = new HashMap<>();
+            review.put("reviewState", "cancelled");
+            review.put("reviewedAt", iso());
+            review.put("reviewedBy", adminUid);
+            review.put("rejectReason", reason);
+            transaction.update(depositRef, review);
+            return Outcome.CANCELLED;
         }).addOnCompleteListener(task -> {
             if (!task.isSuccessful()) {
                 callback.onResult(null, task.getException() == null

@@ -57,11 +57,6 @@
             android:label="@string/inbox_title" />
 
         <activity
-            android:name=".ReceiptsActivity"
-            android:exported="false"
-            android:label="@string/receipts_title" />
-
-        <activity
             android:name=".PanelActivity"
             android:exported="false"
             android:label="@string/panel_title" />
@@ -73,6 +68,11 @@
 
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:label="@string/menu_rules" />
+
+        <activity
+            android:name=".ReceiptsActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>

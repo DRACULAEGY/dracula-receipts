@@ -3,21 +3,27 @@ package tech.bogomolov.incomingsmsgateway;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Typeface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Log;
-import android.view.View;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
@@ -27,37 +33,33 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Receipts waiting for a decision, read live from Firestore.
+ * The home screen: every transaction as a card, the balance and the waiting count
+ * above them, search and «تحديث المعلقة» in a single compact row so they never push
+ * the cards down.
  *
- * Every row shows the wallet (named only when the message or sender names it,
- * otherwise «غير معروف»), the status taken from reviewState alone, the transfer
- * reference and the sender number with a copy button, and the waiting count beside
- * the balance in the header.
- *
- * Nothing is confirmed by a single tap: a long press opens the question and only
- * the button inside it writes, through the one atomic transaction in
- * {@link DepositConfirmer}.
+ * Both actions on a card go through the one atomic transaction in
+ * {@link DepositConfirmer}: اكتمال credits exactly once and answers already-done on
+ * a second press, إلغاء writes the cancelled state and moves no money. A cancelled
+ * card stays in the list with its state.
  */
-public class ReceiptsActivity extends AppCompatActivity {
+public class ReceiptsActivity extends AppCompatActivity implements ReceiptCard.Actions {
 
     private static final String TAG = "ReceiptsActivity";
+    private static final int PERMISSION_CODE = 4401;
 
     private FirebaseAuth auth;
     private FirebaseFirestore db;
     private ListenerRegistration depositsRegistration;
     private ListenerRegistration balanceRegistration;
 
-    private TextView statusView;
-    private TextView balanceView;
+    private TextView headerView;
     private EditText searchInput;
     private LinearLayout listView;
 
@@ -65,19 +67,7 @@ public class ReceiptsActivity extends AppCompatActivity {
     private double balance = 0d;
     private boolean balanceKnown = false;
 
-    private final List<Item> waiting = new ArrayList<>();
-
-    private static class Item {
-        String id;
-        String uid;
-        String by;
-        String note;
-        String reference;
-        String senderNumber;
-        String reviewState;
-        double amount;
-        long at;
-    }
+    private final List<ReceiptRow> rows = new ArrayList<>();
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -90,8 +80,7 @@ public class ReceiptsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_receipts);
         AppLock.applyTo(this);
 
-        statusView = findViewById(R.id.receipts_status);
-        balanceView = findViewById(R.id.receipts_balance);
+        headerView = findViewById(R.id.receipts_header);
         searchInput = findViewById(R.id.receipts_search);
         listView = findViewById(R.id.receipts_list);
 
@@ -110,7 +99,7 @@ public class ReceiptsActivity extends AppCompatActivity {
         Button refresh = findViewById(R.id.receipts_refresh);
         refresh.setOnClickListener(v -> {
             attach();
-            toast(getString(R.string.receipts_refreshed));
+            Toast.makeText(this, R.string.receipts_refreshed, Toast.LENGTH_SHORT).show();
         });
 
         searchInput.addTextChangedListener(new TextWatcher() {
@@ -129,22 +118,35 @@ public class ReceiptsActivity extends AppCompatActivity {
             }
         });
 
-        FirebaseUser user = auth.getCurrentUser();
-        if (user == null) {
-            statusView.setText(R.string.receipts_need_login);
-            return;
-        }
+        requestPermissionsIfNeeded();
         attach();
+    }
+
+    private void requestPermissionsIfNeeded() {
+        List<String> needed = new ArrayList<>();
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS)
+                != PackageManager.PERMISSION_GRANTED) {
+            needed.add(Manifest.permission.RECEIVE_SMS);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            needed.add(Manifest.permission.POST_NOTIFICATIONS);
+        }
+        if (!needed.isEmpty()) {
+            ActivityCompat.requestPermissions(this, needed.toArray(new String[0]), PERMISSION_CODE);
+        }
     }
 
     private void attach() {
         detach();
-        final FirebaseUser user = auth.getCurrentUser();
+        FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
-            statusView.setText(R.string.receipts_need_login);
+            headerView.setText(R.string.receipts_need_login);
+            listView.removeAllViews();
             return;
         }
-        statusView.setText(R.string.receipts_loading);
+        headerView.setText(R.string.receipts_loading);
 
         balanceRegistration = db.collection("users").document(user.getUid())
                 .addSnapshotListener((snapshot, error) -> {
@@ -155,29 +157,29 @@ public class ReceiptsActivity extends AppCompatActivity {
                             balanceKnown = true;
                         }
                     }
-                    renderHeader();
+                    render();
                 });
 
         depositsRegistration = db.collection("deposits").addSnapshotListener((snapshot, error) -> {
             if (error != null) {
                 Log.e(TAG, "deposits listener: " + error.getMessage());
-                statusView.setText(getString(R.string.receipt_failed,
+                headerView.setText(getString(R.string.receipt_failed,
                         error.getMessage() == null ? "" : error.getMessage()));
                 return;
             }
             if (snapshot == null) {
                 return;
             }
-            waiting.clear();
+            rows.clear();
             for (DocumentSnapshot doc : snapshot.getDocuments()) {
-                Item item = toItem(doc);
-                if (item != null && !BlockList.isBlocked(ReceiptsActivity.this, item.senderNumber)) {
-                    waiting.add(item);
+                ReceiptRow row = toRow(doc);
+                if (row != null && !BlockList.isBlocked(this, row.senderNumber)) {
+                    rows.add(row);
                 }
             }
-            Collections.sort(waiting, new Comparator<Item>() {
+            Collections.sort(rows, new Comparator<ReceiptRow>() {
                 @Override
-                public int compare(Item a, Item b) {
+                public int compare(ReceiptRow a, ReceiptRow b) {
                     return Long.compare(b.at, a.at);
                 }
             });
@@ -185,28 +187,18 @@ public class ReceiptsActivity extends AppCompatActivity {
         });
     }
 
-    private Item toItem(DocumentSnapshot doc) {
-        String state = doc.getString("reviewState");
-        Boolean pendingFlag = doc.getBoolean("pending");
-        Boolean rejectedFlag = doc.getBoolean("rejected");
-        boolean done = doc.get("doneAt") != null;
-        boolean waitingNow = !done
-                && !Boolean.TRUE.equals(rejectedFlag)
-                && (state == null ? Boolean.TRUE.equals(pendingFlag) : "pending".equals(state));
-        if (!waitingNow) {
-            return null;
-        }
-        Item item = new Item();
-        item.id = doc.getId();
-        item.uid = doc.getString("uid");
+    private ReceiptRow toRow(DocumentSnapshot doc) {
+        ReceiptRow row = new ReceiptRow();
+        row.id = doc.getId();
+        row.uid = doc.getString("uid");
         String by = doc.getString("by");
         if (by == null || by.isEmpty()) {
             by = doc.getString("name");
         }
-        item.by = by == null ? "" : by;
-        item.note = doc.getString("note");
+        row.by = by == null ? "" : by;
+        row.note = doc.getString("note");
         String reference = doc.getString("ref");
-        item.reference = TextUtils.isEmpty(reference) ? doc.getId() : reference;
+        row.reference = TextUtils.isEmpty(reference) ? doc.getId() : reference;
         String sender = doc.getString("phone");
         if (TextUtils.isEmpty(sender)) {
             sender = doc.getString("from");
@@ -214,12 +206,15 @@ public class ReceiptsActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(sender)) {
             sender = doc.getString("sender");
         }
-        item.senderNumber = sender == null ? "" : sender;
-        item.reviewState = state;
+        row.senderNumber = sender == null ? "" : sender;
+        row.reviewState = doc.getString("reviewState");
+        row.reviewedBy = doc.getString("reviewedBy");
+        row.reviewedAt = doc.getString("reviewedAt");
+        row.walletName = WalletCatalog.walletFor(row.senderNumber, row.note);
         Object amount = doc.get("amount");
-        item.amount = amount instanceof Number ? ((Number) amount).doubleValue() : 0d;
-        item.at = parseTime(doc.get("at"));
-        return item;
+        row.amount = amount instanceof Number ? ((Number) amount).doubleValue() : 0d;
+        row.at = parseTime(doc.get("at"));
+        return row;
     }
 
     private long parseTime(Object raw) {
@@ -244,209 +239,76 @@ public class ReceiptsActivity extends AppCompatActivity {
         }
     }
 
-    private String when(long at) {
-        if (at <= 0L) {
-            return "";
+    private int waitingCount() {
+        int waiting = 0;
+        for (ReceiptRow row : rows) {
+            if (row.canAct()) {
+                waiting++;
+            }
         }
-        return new SimpleDateFormat("d MMM h:mm a", new Locale("ar")).format(new Date(at));
+        return waiting;
     }
 
-    private List<Item> filtered() {
+    private List<ReceiptRow> filtered() {
         if (search.isEmpty()) {
-            return waiting;
+            return rows;
         }
-        List<Item> matches = new ArrayList<>();
-        for (Item item : waiting) {
-            String haystack = (item.by + " " + item.reference + " " + item.senderNumber + " "
-                    + formatAmount(item.amount) + " " + (item.note == null ? "" : item.note))
+        List<ReceiptRow> matches = new ArrayList<>();
+        for (ReceiptRow row : rows) {
+            String haystack = (row.by + " " + row.reference + " " + row.senderNumber + " "
+                    + row.amountLabel() + " " + (row.note == null ? "" : row.note))
                     .toLowerCase(new Locale("ar"));
             if (haystack.contains(search)) {
-                matches.add(item);
+                matches.add(row);
             }
         }
         return matches;
     }
 
-    private void renderHeader() {
-        String balanceText = balanceKnown ? getString(R.string.receipt_balance, formatAmount(balance))
-                : getString(R.string.receipt_balance_unknown);
-        balanceView.setText(getString(R.string.receipts_header, balanceText, waiting.size()));
-    }
-
     private void render() {
-        renderHeader();
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) {
+            headerView.setText(R.string.receipts_need_login);
+            listView.removeAllViews();
+            return;
+        }
+        String balanceText = balanceKnown
+                ? getString(R.string.receipt_balance, String.valueOf((long) balance))
+                : getString(R.string.receipt_balance_unknown);
+        headerView.setText(getString(R.string.receipts_header, balanceText, waitingCount()));
+
         listView.removeAllViews();
         if (!AppSwitches.smsReadingOn(this)) {
-            statusView.setText(R.string.receipts_sms_off);
+            TextView off = new TextView(this);
+            off.setText(R.string.receipts_sms_off);
+            off.setTextSize(13f);
+            listView.addView(off);
+        }
+        List<ReceiptRow> shown = filtered();
+        if (shown.isEmpty()) {
+            TextView empty = new TextView(this);
+            empty.setText(rows.isEmpty() ? R.string.receipts_empty : R.string.receipts_no_match);
+            empty.setTextSize(13f);
+            listView.addView(empty);
             return;
         }
-        List<Item> items = filtered();
-        if (waiting.isEmpty()) {
-            statusView.setText(R.string.receipts_empty);
-            return;
-        }
-        if (items.isEmpty()) {
-            statusView.setText(R.string.receipts_no_match);
-            return;
-        }
-        statusView.setText(getString(R.string.receipts_pending_count, items.size()));
-        for (final Item item : items) {
-            listView.addView(buildRow(item));
+        for (ReceiptRow row : shown) {
+            listView.addView(ReceiptCard.build(this, row, user.getUid(), this));
         }
     }
 
-    private View buildRow(final Item item) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(0, 18, 0, 18);
-        row.setBackgroundResource(android.R.drawable.list_selector_background);
-        row.setClickable(true);
-
-        LinearLayout top = new LinearLayout(this);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-
-        TextView amount = new TextView(this);
-        amount.setText(getString(R.string.receipt_amount, formatAmount(item.amount)));
-        amount.setTextSize(18f);
-        amount.setTypeface(Typeface.DEFAULT_BOLD);
-        amount.setTextColor(getColorCompat(R.color.colorPrimary));
-        top.addView(amount);
-
-        TextView wallet = new TextView(this);
-        String walletName = WalletCatalog.walletFor(item.senderNumber,
-                (item.note == null ? "" : item.note) + " " + item.by);
-        wallet.setText(walletName == null ? getString(R.string.receipt_wallet_unknown) : walletName);
-        wallet.setTextSize(12f);
-        wallet.setPadding(16, 4, 0, 0);
-        top.addView(wallet);
-
-        row.addView(top);
-
-        TextView state = new TextView(this);
-        boolean approved = "approved".equals(item.reviewState);
-        state.setText(approved ? getString(R.string.receipt_status_done)
-                : getString(R.string.receipt_status_not_done));
-        state.setTextSize(12f);
-        state.setTextColor(approved
-                ? getColorCompat(R.color.colorPrimary) : getColorCompat(R.color.colorDanger));
-        row.addView(state);
-
-        TextView who = new TextView(this);
-        String byText = TextUtils.isEmpty(item.by) ? getString(R.string.receipt_unknown_customer) : item.by;
-        who.setText(getString(R.string.receipt_who, byText, when(item.at)));
-        who.setTextSize(13f);
-        row.addView(who);
-
-        LinearLayout numbers = new LinearLayout(this);
-        numbers.setOrientation(LinearLayout.VERTICAL);
-        numbers.addView(numberRow(getString(R.string.receipt_ref_label), item.reference));
-        numbers.addView(numberRow(getString(R.string.receipt_sender_label), item.senderNumber));
-        row.addView(numbers);
-
-        if (!TextUtils.isEmpty(item.note)) {
-            TextView note = new TextView(this);
-            note.setText(item.note);
-            note.setTextSize(12f);
-            row.addView(note);
-        }
-
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-
-        Button blockButton = new Button(this);
-        blockButton.setText(R.string.receipt_block_sender);
-        blockButton.setEnabled(!TextUtils.isEmpty(item.senderNumber));
-        blockButton.setOnClickListener(v -> {
-            BlockList.block(this, item.senderNumber);
-            toast(getString(R.string.receipt_blocked, item.senderNumber));
-            render();
-        });
-        actions.addView(blockButton);
-
-        TextView hint = new TextView(this);
-        hint.setText(R.string.receipts_long_hint);
-        hint.setTextSize(11f);
-        actions.addView(hint);
-
-        row.addView(actions);
-
-        row.setOnLongClickListener(v -> {
-            ask(item);
-            return true;
-        });
-        return row;
-    }
-
-    private View numberRow(final String label, final String value) {
-        LinearLayout line = new LinearLayout(this);
-        line.setOrientation(LinearLayout.HORIZONTAL);
-
-        TextView text = new TextView(this);
-        text.setText(getString(R.string.receipt_number_line, label,
-                TextUtils.isEmpty(value) ? getString(R.string.inbox_none) : value));
-        text.setTextSize(12f);
-        line.addView(text);
-
-        Button copy = new Button(this);
-        copy.setText(R.string.receipt_copy);
-        copy.setEnabled(!TextUtils.isEmpty(value));
-        copy.setOnClickListener(v -> {
-            ClipboardManager clipboard =
-                    (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null) {
-                clipboard.setPrimaryClip(ClipData.newPlainText(label, value));
-                toast(getString(R.string.inbox_copied));
-            }
-        });
-        line.addView(copy);
-        return line;
-    }
-
-    private int getColorCompat(int id) {
-        if (android.os.Build.VERSION.SDK_INT >= 23) {
-            return getResources().getColor(id, getTheme());
-        }
-        return getResources().getColor(id);
-    }
-
-    private String formatAmount(double value) {
-        if (value == Math.rint(value)) {
-            return String.valueOf((long) value);
-        }
-        return String.format(Locale.US, "%.2f", value);
-    }
-
-    private void ask(final Item item) {
-        if (auth.getCurrentUser() == null) {
-            toast(getString(R.string.receipts_need_login));
-            return;
-        }
-        if (TextUtils.isEmpty(item.uid)) {
-            toast(getString(R.string.receipt_no_uid));
-            return;
-        }
-        String byText = TextUtils.isEmpty(item.by)
-                ? getString(R.string.receipt_unknown_customer) : item.by;
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.receipt_confirm_title)
-                .setMessage(getString(R.string.receipt_confirm_body, formatAmount(item.amount), byText))
-                .setPositiveButton(R.string.receipt_btn_confirm, (d, w) -> confirm(item))
-                .setNegativeButton(R.string.receipt_btn_reject, (d, w) -> reject(item))
-                .setNeutralButton(R.string.receipt_btn_cancel, null)
-                .show();
-    }
-
-    private void confirm(final Item item) {
+    @Override
+    public void onComplete(ReceiptRow row) {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
             toast(getString(R.string.receipts_need_login));
             return;
         }
         String note = getString(R.string.receipt_tx_note)
-                + (TextUtils.isEmpty(item.by) ? "" : " - " + item.by);
-        DepositConfirmer.confirm(db, user.getUid(), item.id, note, (outcome, error) -> {
+                + (TextUtils.isEmpty(row.by) ? "" : " - " + row.by);
+        DepositConfirmer.confirm(db, user.getUid(), row.id, note, (outcome, error) -> {
             if (outcome == null) {
-                fail(error);
+                toast(getString(R.string.receipt_failed, error == null ? "" : error));
                 return;
             }
             switch (outcome) {
@@ -472,16 +334,17 @@ public class ReceiptsActivity extends AppCompatActivity {
         });
     }
 
-    private void reject(final Item item) {
+    @Override
+    public void onCancel(ReceiptRow row) {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
             toast(getString(R.string.receipts_need_login));
             return;
         }
-        DepositConfirmer.reject(db, user.getUid(), item.id,
-                getString(R.string.receipt_reject_reason), (outcome, error) -> {
+        DepositConfirmer.cancel(db, user.getUid(), row.id,
+                getString(R.string.receipt_cancel_reason), (outcome, error) -> {
                     if (outcome == null) {
-                        fail(error);
+                        toast(getString(R.string.receipt_failed, error == null ? "" : error));
                         return;
                     }
                     if (outcome == DepositConfirmer.Outcome.ALREADY_DONE) {
@@ -492,17 +355,53 @@ public class ReceiptsActivity extends AppCompatActivity {
                         toast(getString(R.string.receipt_missing));
                         return;
                     }
-                    toast(getString(R.string.receipt_rejected));
+                    toast(getString(R.string.receipt_cancelled));
                 });
     }
 
-    private void fail(String error) {
-        Log.e(TAG, "write failed: " + error);
-        toast(getString(R.string.receipt_failed, error == null ? "" : error));
+    @Override
+    public void onBlock(ReceiptRow row) {
+        BlockList.block(this, row.senderNumber);
+        toast(getString(R.string.receipt_blocked, row.senderNumber));
+        render();
+    }
+
+    @Override
+    public void onCopy(String label, String value) {
+        ClipboardManager clipboard =
+                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(ClipData.newPlainText(label, value));
+            toast(getString(R.string.inbox_copied));
+        }
     }
 
     private void toast(String text) {
         Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.receipts_menu, menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_receipts_rules) {
+            startActivity(new Intent(this, MainActivity.class));
+            return true;
+        }
+        if (id == R.id.action_receipts_inbox) {
+            startActivity(new Intent(this, SmsInboxActivity.class));
+            return true;
+        }
+        if (id == R.id.action_receipts_settings) {
+            startActivity(new Intent(this, SettingsActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void detach() {
