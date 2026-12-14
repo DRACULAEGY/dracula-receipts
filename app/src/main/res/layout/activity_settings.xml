@@ -19,6 +19,33 @@
             style="@style/AppTheme.SectionHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="@string/lock_section" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/lock_info" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/input_app_lock"
+            style="@style/AppTheme.SwitchRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/label_app_lock" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:background="?android:attr/listDivider" />
+
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/label_heartbeat_section" />
 
         <TextView

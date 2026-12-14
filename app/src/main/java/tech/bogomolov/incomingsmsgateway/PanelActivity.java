@@ -58,6 +58,7 @@ public class PanelActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_panel);
+        AppLock.applyTo(this);
 
         signInButton = findViewById(R.id.btn_google_sign_in);
         signOutButton = findViewById(R.id.btn_sign_out);

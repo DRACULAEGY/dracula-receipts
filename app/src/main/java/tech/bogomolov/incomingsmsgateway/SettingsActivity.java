@@ -60,6 +60,15 @@ public class SettingsActivity extends AppCompatActivity {
 
         HeartbeatSettings settings = HeartbeatSettings.load(this);
 
+        final SwitchCompat lockSwitch = findViewById(R.id.input_app_lock);
+        boolean lockAvailable = AppLock.isAvailable(this);
+        lockSwitch.setChecked(lockAvailable && AppLock.isEnabled(this));
+        lockSwitch.setEnabled(lockAvailable);
+        if (!lockAvailable) {
+            lockSwitch.setText(R.string.label_app_lock_unavailable);
+        }
+        lockSwitch.setOnCheckedChangeListener((button, checked) -> AppLock.setEnabled(this, checked));
+
         final SwitchCompat enabledCheckbox = findViewById(R.id.input_heartbeat_enabled);
         enabledCheckbox.setChecked(settings.isEnabled());
 

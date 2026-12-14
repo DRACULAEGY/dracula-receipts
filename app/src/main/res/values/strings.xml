@@ -123,4 +123,10 @@
     <string name="receipt_already_done">الإيصال ده اتأكد قبل كده — مفيش حاجة اتكتبت تاني</string>
     <string name="receipt_missing">الإيصال مش موجود في السحابة</string>
     <string name="receipt_bad_amount">مبلغ الإيصال مش صالح، فمش هينفع يتأكد</string>
+    <string name="lock_section">قفل التطبيق</string>
+    <string name="lock_info">التطبيق يطلب بصمة أو رمز الجهاز قبل ما يفتح. لو الجهاز مفيهوش بصمة أو رمز، القفل بيتوقف لوحده.</string>
+    <string name="label_app_lock">اقفل التطبيق بالبصمة</string>
+    <string name="label_app_lock_unavailable">مفيش بصمة أو رمز على الجهاز — القفل مش متاح</string>
+    <string name="lock_title">افتح إيصالات دراكولا</string>
+    <string name="lock_subtitle">بصمة أو رمز الجهاز</string>
 </resources>

@@ -78,6 +78,7 @@ public class ReceiptsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_receipts);
+        AppLock.applyTo(this);
 
         statusView = findViewById(R.id.receipts_status);
         listView = findViewById(R.id.receipts_list);
