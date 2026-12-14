@@ -235,18 +235,7 @@ public class MainActivity extends AppCompatActivity {
     // opened in a Chrome custom tab: Google sign-in is refused inside a WebView,
     // and Chrome already holds the account he signed in with.
     private void openAdminPanel() {
-        String url = getString(R.string.admin_panel_url);
-        try {
-            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
-            builder.setShowTitle(true);
-            builder.build().launchUrl(this, Uri.parse(url));
-        } catch (Exception e) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-            } catch (Exception ignored) {
-                // No browser installed at all; nothing left to open it with.
-            }
-        }
+        startActivity(new Intent(this, PanelActivity.class));
     }
 
     private boolean isServiceRunning() {

@@ -75,5 +75,21 @@
     <string name="open_panel">افتح اللوحة</string>
     <string name="dashboard_hint">تسجيل الدخول بجوجل مرة واحدة وبيفضل محفوظ على الموبايل. الرسايل لسه شغالة في الخلفية وأنت جوه اللوحة.</string>
     <string name="admin_panel_url">https://dracula-admin.web.app</string>
+    <string name="panel_title">لوحة الإدارة</string>
+    <string name="panel_subtitle">سجّل دخول بجوجل عشان تشوف طلباتك وإيداعاتك من نفس بيانات اللوحة.</string>
+    <string name="panel_sign_in">سجّل دخول بجوجل</string>
+    <string name="panel_signing_in">بيسجّل الدخول…</string>
+    <string name="panel_signin_failed">تسجيل الدخول ما كملش</string>
+    <string name="panel_signed_in">مسجل باسم %1$s</string>
+    <string name="panel_checking_admin">بيتأكد من صلاحية الأدمن…</string>
+    <string name="panel_not_admin">الحساب ده مش أدمن في اللوحة</string>
+    <string name="panel_counts">طلبات: %1$d · إيداعات: %2$d</string>
+    <string name="panel_loading">بيقرا من السحابة…</string>
+    <string name="panel_sign_out">خروج</string>
+    <string name="firebase_app_id">1:265035439970:android:eedeaf2dac558785d8d63b</string>
+    <string name="firebase_api_key">AIzaSyBtmQGiNKB8KCoNfp6MLlX7U2OJJUMQkuA</string>
+    <string name="firebase_project_id">dracula-hosting-test</string>
+    <string name="firebase_storage_bucket">dracula-hosting-test.firebasestorage.app</string>
+    <string name="web_client_id">265035439970-rfi5k90t99a3mtpcg5vtlqui67md13pk.apps.googleusercontent.com</string>
     <string name="syslog_empty">مفيش إرسال متسجل لسه</string>
 </resources>
