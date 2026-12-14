@@ -3,6 +3,7 @@
 # The app is a rebranded build of the MIT-licensed project
 # bogkonstantin/android_income_sms_gateway_webhook by Konstantin Bogomolov.
 # See NOTICE.md and LICENSE.txt. Nothing here needs a paid service or a card.
+# login stage: Google sign-in + Firebase on the panel's own project
 name: Build APK
 
 on:
