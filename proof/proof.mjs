@@ -27,7 +27,8 @@ async function confirmDeposit(db, depositId, note) {
     const deposit = await t.get(depositRef);
     if (!deposit.exists()) return 'MISSING';
     const state = deposit.get('reviewState');
-    if (state != null && state !== 'pending') return 'ALREADY_DONE';
+    const open = state == null || state === 'pending' || state === 'cancelled';
+    if (!open) return 'ALREADY_DONE';
     const uid = deposit.get('uid');
     const amount = deposit.get('amount');
     const walletRef = deposit.get('ref');
@@ -49,6 +50,20 @@ async function confirmDeposit(db, depositId, note) {
   });
 }
 
+async function cancelDeposit(db, depositId, reason) {
+  const depositRef = doc(db, 'deposits', depositId);
+  return runTransaction(db, async (t) => {
+    const deposit = await t.get(depositRef);
+    if (!deposit.exists()) return 'MISSING';
+    const state = deposit.get('reviewState');
+    if (state != null && state !== 'pending') return 'ALREADY_DONE';
+    t.update(depositRef, {
+      reviewState: 'cancelled', reviewedAt: iso(), reviewedBy: ADMIN, rejectReason: reason,
+    });
+    return 'CANCELLED';
+  });
+}
+
 async function state(db, depositId) {
   const deposit = await getDoc(doc(db, 'deposits', depositId));
   const guard = await getDoc(doc(db, 'deposit_refs', depositId));
@@ -66,7 +81,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'admins', ADMIN), { role: 'owner' });
   await setDoc(doc(db, 'users', CUST), { balance: 0 });
-  for (const [id, amount] of [['D1', 100], ['D2', 50], ['D3', 25], ['D4', 10]]) {
+  for (const [id, amount] of [['D1', 100], ['D2', 50], ['D3', 25], ['D4', 10], ['D5', 30]]) {
     await setDoc(doc(db, 'deposits', id), {
       uid: CUST, amount, reviewState: 'pending', pending: true, by: 'selftest', at: iso(),
     });
@@ -140,6 +155,29 @@ try {
 s = await state(adminDb, 'D4');
 record('e non-admin denied', denied && s.reviewState === 'pending' && s.balance === 150,
   JSON.stringify({ denied, ...s }));
+
+// (f) cancel by hand: the state moves, no money moves, no guard is written
+let cancelled = await assertSucceeds(cancelDeposit(adminDb, 'D5', 'test cancel'));
+s = await state(adminDb, 'D5');
+record('f cancel moves no money', cancelled === 'CANCELLED' && s.reviewState === 'cancelled'
+  && s.guard === false && s.balance === 150 && s.txCount === 0,
+  JSON.stringify({ cancelled, ...s }));
+
+// (g) a cancelled card can still be completed by hand, exactly once
+let completed = await assertSucceeds(confirmDeposit(adminDb, 'D5', 'test'));
+s = await state(adminDb, 'D5');
+const again = await assertSucceeds(confirmDeposit(adminDb, 'D5', 'test'));
+const s2 = await state(adminDb, 'D5');
+record('g cancelled then completed once', completed === 'CREDITED' && again === 'ALREADY_DONE'
+  && s.reviewState === 'approved' && s2.balance === 180 && s2.txCount === 1,
+  JSON.stringify({ completed, again, ...s2 }));
+
+// (h) cancelling a credited card is refused and changes nothing
+const lateCancel = await assertSucceeds(cancelDeposit(adminDb, 'D5', 'test'));
+s = await state(adminDb, 'D5');
+record('h cancel after credit is refused', lateCancel === 'ALREADY_DONE'
+  && s.reviewState === 'approved' && s.balance === 180 && s.txCount === 1,
+  JSON.stringify({ lateCancel, ...s }));
 
 await env.cleanup();
 const failed = results.filter((r) => !r.pass);

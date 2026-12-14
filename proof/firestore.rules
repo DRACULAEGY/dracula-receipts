@@ -27,7 +27,7 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if false;
       allow update: if isAdmin()
-        && onlyChanged(['reviewState','reviewedAt','reviewedBy','creditId']);
+        && onlyChanged(['reviewState','reviewedAt','reviewedBy','creditId','reversalId','note','rejectReason','reversedAt','reversedBy']);
       allow delete: if false;
     }
     match /deposit_refs/{ref} {
