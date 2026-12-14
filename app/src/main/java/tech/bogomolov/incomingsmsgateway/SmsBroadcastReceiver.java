@@ -47,6 +47,9 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
             return;
         }
 
+        // Proves forwarding is alive, for the home-screen indicator and the watchdog.
+        SmsHealth.record(context, sender, System.currentTimeMillis());
+
         for (ForwardingConfig config : configs) {
             if (!matchesSender(config, sender, asterisk)) {
                 continue;

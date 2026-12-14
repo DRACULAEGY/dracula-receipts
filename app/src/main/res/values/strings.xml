@@ -91,5 +91,11 @@
     <string name="firebase_project_id">dracula-hosting-test</string>
     <string name="firebase_storage_bucket">dracula-hosting-test.firebasestorage.app</string>
     <string name="web_client_id">265035439970-rfi5k90t99a3mtpcg5vtlqui67md13pk.apps.googleusercontent.com</string>
+    <string name="health_last">آخر رسالة وصلت: %1$s</string>
+    <string name="health_never">مفيش رسايل واصلة لسه</string>
+    <string name="health_stale">آخر رسالة وصلت: %1$s — الرسايل ممكن تكون واقفة</string>
+    <string name="watchdog_channel">تنبيه الرسايل</string>
+    <string name="watchdog_title">الرسايل واقفة</string>
+    <string name="watchdog_text">مفيش رسالة SMS واصلة من 12 ساعة. اتأكد إن التطبيق شغال وإن صلاحية الرسايل مفتوحة.</string>
     <string name="syslog_empty">مفيش إرسال متسجل لسه</string>
 </resources>

@@ -50,6 +50,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        SmsWatchdog.schedule(this);
+
         View panelButton = findViewById(R.id.btn_open_panel);
         if (panelButton != null) {
             panelButton.setOnClickListener(v -> openAdminPanel());
@@ -112,6 +114,7 @@ public class MainActivity extends AppCompatActivity {
         invalidateOptionsMenu();
         // Rules can also change outside this screen (Settings -> import a backup),
         // so reload the list. Null until the permission flow has let showList() run.
+        refreshHealth();
         if (listAdapter != null) {
             listAdapter.clear();
             listAdapter.addAll(ForwardingConfig.getAll(this));
@@ -201,8 +204,26 @@ public class MainActivity extends AppCompatActivity {
         config.save();
     }
 
+    private void refreshHealth() {
+        TextView health = findViewById(R.id.text_health);
+        if (health == null) {
+            return;
+        }
+        long last = SmsHealth.lastAt(this);
+        if (last <= 0L) {
+            health.setText(R.string.health_never);
+            return;
+        }
+        String when = new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.US)
+                .format(new java.util.Date(last));
+        health.setText(SmsHealth.isStale(this, SmsWatchdogWorker.STALE_AFTER_MS)
+                ? getString(R.string.health_stale, when)
+                : getString(R.string.health_last, when));
+    }
+
     private void showList() {
         seedDefaultConfig();
+        refreshHealth();
         context = this;
         ListView listview = findViewById(R.id.listView);
 

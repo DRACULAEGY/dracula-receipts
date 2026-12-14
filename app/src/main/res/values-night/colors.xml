@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#8AB4F8</color>
-    <color name="colorAccent">#8AB4F8</color>
-    <color name="colorDanger">#F28B82</color>
-    <color name="colorSurface">#1E2022</color>
-    <color name="colorBackground">#121315</color>
-    <color name="colorStatusBar">#121315</color>
-    <color name="colorEmptyIcon">#3C4043</color>
+    <color name="colorPrimary">#2F6FED</color>
+    <color name="colorAccent">#4C9AFF</color>
+    <color name="colorDanger">#FF7A7A</color>
+    <color name="colorSurface">#141A24</color>
+    <color name="colorBackground">#0B0F16</color>
+    <color name="colorStatusBar">#0B0F16</color>
+    <color name="colorEmptyIcon">#3A4757</color>
 </resources>
