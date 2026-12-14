@@ -70,5 +70,10 @@
     <string name="backup_import_success">اتستورد %d قاعدة</string>
     <string name="backup_import_failed">الاستيراد فشل: الملف مش نسخة احتياطية صحيحة</string>
     <string name="sim_slot_label">شريحة %d</string>
+    <string name="dashboard_title">لوحة الإدارة</string>
+    <string name="dashboard_subtitle">الطلبات والإيداعات والأرباح — نفس لوحة الويب، من جوه التطبيق.</string>
+    <string name="open_panel">افتح اللوحة</string>
+    <string name="dashboard_hint">تسجيل الدخول بجوجل مرة واحدة وبيفضل محفوظ على الموبايل. الرسايل لسه شغالة في الخلفية وأنت جوه اللوحة.</string>
+    <string name="admin_panel_url">https://dracula-admin.web.app</string>
     <string name="syslog_empty">مفيش إرسال متسجل لسه</string>
 </resources>

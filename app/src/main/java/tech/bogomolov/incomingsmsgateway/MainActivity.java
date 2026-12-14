@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.database.DataSetObserver;
 import android.os.Build;
@@ -20,6 +21,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
@@ -47,6 +49,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        View panelButton = findViewById(R.id.btn_open_panel);
+        if (panelButton != null) {
+            panelButton.setOnClickListener(v -> openAdminPanel());
+        }
 
         ArrayList<String> permissions = new ArrayList<>();
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS) != PackageManager.PERMISSION_GRANTED) {
@@ -221,6 +228,24 @@ public class MainActivity extends AppCompatActivity {
 
         if (!this.isServiceRunning()) {
             this.startService();
+        }
+    }
+
+    // The admin panel is the real web app, not a second implementation, so it is
+    // opened in a Chrome custom tab: Google sign-in is refused inside a WebView,
+    // and Chrome already holds the account he signed in with.
+    private void openAdminPanel() {
+        String url = getString(R.string.admin_panel_url);
+        try {
+            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
+            builder.setShowTitle(true);
+            builder.build().launchUrl(this, Uri.parse(url));
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception ignored) {
+                // No browser installed at all; nothing left to open it with.
+            }
         }
     }
 
