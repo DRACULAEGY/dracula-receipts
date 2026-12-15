@@ -148,17 +148,29 @@ public class SmsInboxActivity extends AppCompatActivity {
 
         Button copy = new Button(this);
         copy.setText(R.string.inbox_copy);
-        copy.setOnClickListener(v -> {
-            ClipboardManager clipboard =
-                    (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null) {
-                clipboard.setPrimaryClip(ClipData.newPlainText("sms", entry.body));
-                Toast.makeText(this, R.string.inbox_copied, Toast.LENGTH_SHORT).show();
-            }
-        });
+        copy.setOnClickListener(v -> copyToClipboard(entry.body, R.string.inbox_copied));
         row.addView(copy);
 
+        Button masked = new Button(this);
+        masked.setText(R.string.inbox_copy_masked);
+        masked.setOnClickListener(v -> copyToClipboard(
+                SmsMasker.maskedModel(entry.sender, entry.body), R.string.inbox_masked_copied));
+        row.addView(masked);
+
+        TextView maskedNote = new TextView(this);
+        maskedNote.setText(R.string.inbox_masked_note);
+        maskedNote.setTextSize(11f);
+        row.addView(maskedNote);
+
         return row;
+    }
+
+    private void copyToClipboard(String text, int toastRes) {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(ClipData.newPlainText("sms", text));
+            Toast.makeText(this, toastRes, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private int getColorCompat(int id) {
