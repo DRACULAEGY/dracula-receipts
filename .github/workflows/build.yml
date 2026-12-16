@@ -148,12 +148,24 @@ jobs:
           sleep 4
           shot 04-settings
           adb shell wm density 240 || true
-          sleep 5
-          adb shell wm size >> shots/log.txt 2>&1 || true
-          adb shell wm density >> shots/log.txt 2>&1 || true
+          sleep 2
+          adb shell am force-stop com.dracula.receipts || true
+          sleep 1
+          adb shell am start -n com.dracula.receipts/.SettingsActivity || true
+          sleep 7
+          { adb shell wm size || true; adb shell wm density || true; } >> shots/log.txt 2>&1
           shot 12-settings-full
           adb shell wm density 420 || true
+          sleep 2
+          adb shell am force-stop com.dracula.receipts || true
+          sleep 1
+          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
+          sleep 7
+          adb shell input tap 1010 140 || true
+          sleep 3
+          adb shell input tap 700 767 || true
           sleep 4
+          shot 04b-settings
           adb shell input tap 129 634 || true
           sleep 2
           shot 08-switch-off
