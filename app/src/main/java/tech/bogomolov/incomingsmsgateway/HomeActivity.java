@@ -98,19 +98,20 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         main.setBackgroundColor(Ui.SCREEN);
         main.addView(buildTopBar());
 
-        LinearLayout summary = new LinearLayout(this);
-        summary.setOrientation(LinearLayout.HORIZONTAL);
+        FrameLayout summary = new FrameLayout(this);
         summary.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         summary.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 8));
 
         balanceView = Ui.text(this, getString(R.string.home_balance, "-"), 15f, Ui.TEXT, false);
         pendingView = Ui.text(this, getString(R.string.home_pending, 0), 15f, Ui.TEXT, false);
-        pendingView.setGravity(Gravity.LEFT);
-        balanceView.setGravity(Gravity.RIGHT);
-        summary.addView(pendingView, new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        summary.addView(balanceView, new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        FrameLayout.LayoutParams pendingParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        pendingParams.gravity = Gravity.LEFT | Gravity.CENTER_VERTICAL;
+        summary.addView(pendingView, pendingParams);
+        FrameLayout.LayoutParams balanceParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        balanceParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
+        summary.addView(balanceView, balanceParams);
         main.addView(summary);
 
         searchInput = new EditText(this);
