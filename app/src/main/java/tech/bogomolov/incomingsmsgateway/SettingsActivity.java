@@ -98,7 +98,7 @@ public class SettingsActivity extends AppCompatActivity {
         final EditText intervalInput = findViewById(R.id.input_heartbeat_interval);
         intervalInput.setText(String.valueOf(settings.getIntervalMinutes()));
 
-        Button saveButton = findViewById(R.id.btn_heartbeat_save);
+        TextView saveButton = findViewById(R.id.btn_heartbeat_save);
         saveButton.setOnClickListener(v -> {
             HeartbeatSettings updated = readSettings();
             if (updated == null) {
@@ -110,7 +110,7 @@ public class SettingsActivity extends AppCompatActivity {
             finish();
         });
 
-        Button testButton = findViewById(R.id.btn_heartbeat_test);
+        TextView testButton = findViewById(R.id.btn_heartbeat_test);
         testButton.setOnClickListener(v -> testHeartbeat());
 
         setupBackupSection();

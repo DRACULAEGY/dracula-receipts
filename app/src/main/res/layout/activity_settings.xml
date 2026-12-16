@@ -175,19 +175,29 @@
 
             <Button
                 android:id="@+id/btn_heartbeat_test"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/btn_test" />
+                android:background="@drawable/quiet_button"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="11dp"
+                android:paddingBottom="11dp"
+                android:text="@string/btn_test"
+                android:textColor="@color/violetAccent" />
 
             <Button
                 android:id="@+id/btn_heartbeat_save"
-                style="@style/Widget.MaterialComponents.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/spacing_small"
                 android:layout_marginLeft="@dimen/spacing_small"
-                android:text="@string/btn_save" />
+                android:background="@drawable/filled_button"
+                android:paddingStart="22dp"
+                android:paddingEnd="22dp"
+                android:paddingTop="11dp"
+                android:paddingBottom="11dp"
+                android:text="@string/btn_save"
+                android:textColor="#12121A" />
 
         </LinearLayout>
 
@@ -224,21 +234,31 @@
                 android:gravity="end"
                 android:orientation="horizontal">
 
-                <Button
+                <TextView
                     android:id="@+id/btn_import"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/btn_import" />
+                    android:background="@drawable/quiet_button"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="11dp"
+                    android:paddingBottom="11dp"
+                    android:text="@string/btn_import"
+                    android:textColor="@color/violetAccent" />
 
-                <Button
+                <TextView
                     android:id="@+id/btn_export"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_small"
                     android:layout_marginLeft="@dimen/spacing_small"
-                    android:text="@string/btn_export" />
+                    android:background="@drawable/quiet_button"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="11dp"
+                    android:paddingBottom="11dp"
+                    android:text="@string/btn_export"
+                    android:textColor="@color/violetAccent" />
 
             </LinearLayout>
 
