@@ -11,6 +11,8 @@
     <color name="screenBg">#12121A</color>
     <color name="cardBg">#1E1E28</color>
     <color name="violetAccent">#B9A9FF</color>
+    <color name="switch_track">#3A3A4A</color>
+    <color name="switch_thumb">#B9A9FF</color>
     <color name="pillRed">#B3352F</color>
     <color name="pillGreen">#2FA37A</color>
     <color name="textMuted">#9A9AA8</color>

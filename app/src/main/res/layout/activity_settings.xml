@@ -61,11 +61,16 @@
 
         <Button
             android:id="@+id/btn_clear_blocked"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_medium"
-            android:text="@string/blocked_clear" />
+            android:background="@drawable/quiet_button"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:text="@string/blocked_clear"
+            android:textColor="@color/violetAccent" />
 
         <View
             android:layout_width="match_parent"

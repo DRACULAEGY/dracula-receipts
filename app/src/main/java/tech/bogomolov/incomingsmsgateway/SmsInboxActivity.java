@@ -117,29 +117,22 @@ public class SmsInboxActivity extends AppCompatActivity {
                 ? getColorCompat(R.color.colorPrimary) : getColorCompat(R.color.colorDanger));
         row.addView(verdict);
 
-        TextView body = new TextView(this);
-        body.setText(entry.body);
-        body.setTextSize(13f);
+        TextView body = Ui.text(this, entry.body, 13f, Ui.TEXT, false);
         body.setTextIsSelectable(true);
-        row.addView(body);
+        body.setMaxLines(2);
+        body.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        body.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 2));
+        row.addView(body, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        TextView fields = new TextView(this);
         String amount = TextUtils.isEmpty(parsed.amount) ? getString(R.string.inbox_none) : parsed.amount;
         String senderNumber = TextUtils.isEmpty(parsed.senderNumber)
                 ? getString(R.string.inbox_none) : parsed.senderNumber;
         String reference = TextUtils.isEmpty(parsed.reference)
                 ? getString(R.string.inbox_none) : parsed.reference;
-        fields.setText(getString(R.string.inbox_fields, amount, senderNumber, reference));
-        fields.setTextSize(12f);
-        row.addView(fields);
-
-        if (!parsed.visibleNumbers.isEmpty()) {
-            TextView numbers = new TextView(this);
-            numbers.setText(getString(R.string.inbox_numbers,
-                    TextUtils.join(" - ", parsed.visibleNumbers)));
-            numbers.setTextSize(12f);
-            row.addView(numbers);
-        }
+        row.addView(labelledRow(getString(R.string.card_amount), amount));
+        row.addView(labelledRow(getString(R.string.card_reference), reference));
+        row.addView(labelledRow(getString(R.string.card_sender), senderNumber));
 
         if (!parsed.understood && !TextUtils.isEmpty(parsed.reason)) {
             TextView reason = new TextView(this);
@@ -191,6 +184,24 @@ public class SmsInboxActivity extends AppCompatActivity {
         card.setLayoutParams(cardParams);
 
         return card;
+    }
+
+    private View labelledRow(String label, String value) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        row.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+        TextView labelView = Ui.text(this, label, 12f, Ui.TEXT_MUTED, false);
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        labelView.setGravity(android.view.Gravity.RIGHT);
+        row.addView(labelView, labelParams);
+        TextView valueView = Ui.text(this, value, 13f, Ui.TEXT, false);
+        LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        valueView.setGravity(android.view.Gravity.LEFT);
+        row.addView(valueView, valueParams);
+        return row;
     }
 
     private void copyToClipboard(String text, int toastRes) {
