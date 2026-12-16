@@ -127,22 +127,23 @@ jobs:
             adb shell pm grant com.dracula.receipts android.permission.RECEIVE_SMS || true
             adb shell pm grant com.dracula.receipts android.permission.POST_NOTIFICATIONS || true
             mkdir -p shots
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
-            sleep 8
-            adb emu sms send +201000000000 "تم تحويل 1250.00 جنيه من 01001234567 رقم العملية 88442211" || true
-            adb emu sms send VodafoneCash "تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567" || true
-            sleep 3
+            adb shell wm size 1080x1920 || true
+            adb shell wm density 420 || true
+            cat > /tmp/seen_sms.json <<'SEENJSON'
+            [{"sender":"VodafoneCash","body":"تم تحويل 1250.00 جنيه من 01001234567 رقم العملية 88442211","at":1765700000000},{"sender":"InstaPay","body":"تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567","at":1765690000000}]
+            SEENJSON
+            adb push /tmp/seen_sms.json /data/local/tmp/seen_sms.json || true
+            adb shell run-as com.dracula.receipts cp /data/local/tmp/seen_sms.json files/seen_sms.json || true
             adb shell am force-stop com.dracula.receipts || true
             adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
-            sleep 6
             sleep 8
             adb exec-out screencap -p > shots/01-home.png || true
-            adb shell input tap 360 620 || true
+            adb shell input tap 540 900 || true
             sleep 3
             adb exec-out screencap -p > shots/02-dialog.png || true
             adb shell input keyevent 4 || true
             sleep 2
-            adb shell input tap 690 60 || true
+            adb shell input tap 1010 90 || true
             sleep 3
             adb exec-out screencap -p > shots/07-drawer.png || true
             adb shell input keyevent 4 || true
