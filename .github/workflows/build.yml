@@ -147,11 +147,13 @@ jobs:
           adb shell input tap 700 767 || true
           sleep 4
           shot 04-settings
-          adb shell wm size 1080x3000 || true
-          sleep 3
+          adb shell wm density 240 || true
+          sleep 5
+          adb shell wm size >> shots/log.txt 2>&1 || true
+          adb shell wm density >> shots/log.txt 2>&1 || true
           shot 12-settings-full
-          adb shell wm size 1080x1920 || true
-          sleep 2
+          adb shell wm density 420 || true
+          sleep 4
           adb shell input tap 129 634 || true
           sleep 2
           shot 08-switch-off
