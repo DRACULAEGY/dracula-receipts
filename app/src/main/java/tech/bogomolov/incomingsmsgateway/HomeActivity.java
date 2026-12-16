@@ -228,39 +228,43 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         panel.addView(header);
         panel.addView(Ui.hairline(this));
 
-        panel.addView(drawerRow(R.string.menu_cloud_receipts, "◧", () -> {
+        panel.addView(drawerRow(R.string.menu_cloud_receipts, R.drawable.ic_receipts, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, ReceiptsActivity.class));
         }));
-        panel.addView(drawerRow(R.string.menu_preview_hint, "✂", () -> {
+        panel.addView(drawerRow(R.string.menu_preview_hint, R.drawable.ic_preview, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, SmsInboxActivity.class));
         }));
-        panel.addView(drawerRow(R.string.label_blocked_section, "⊘", () -> {
+        panel.addView(drawerRow(R.string.label_blocked_section, R.drawable.ic_block, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, SettingsActivity.class));
         }));
         panel.addView(Ui.hairline(this));
-        panel.addView(drawerRow(R.string.menu_settings, "⚙", () -> {
+        panel.addView(drawerRow(R.string.menu_settings, R.drawable.ic_settings, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, SettingsActivity.class));
         }));
-        panel.addView(drawerRow(R.string.menu_rules, "≡", () -> {
+        panel.addView(drawerRow(R.string.menu_rules, R.drawable.ic_rules, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, MainActivity.class));
         }));
         return panel;
     }
 
-    private View drawerRow(int labelRes, String icon, Runnable action) {
+    private View drawerRow(int titleRes, int iconRes, Runnable action) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16));
-        TextView label = Ui.text(this, getString(labelRes), 15f, Ui.TEXT, false);
-        row.addView(label, new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(Ui.text(this, icon, 18f, Ui.TEXT_MUTED, false));
+        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
+        TextView label = Ui.text(this, getString(titleRes), 15f, Ui.TEXT, false);
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        label.setGravity(Gravity.RIGHT);
+        row.addView(label, labelParams);
+        android.widget.ImageView icon = new android.widget.ImageView(this);
+        icon.setImageResource(iconRes);
+        row.addView(icon, new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
         row.setOnClickListener(v -> action.run());
         return row;
     }

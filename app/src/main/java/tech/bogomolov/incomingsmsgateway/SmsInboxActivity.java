@@ -42,7 +42,9 @@ public class SmsInboxActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTheme(R.style.AppTheme_NoBar);
         setContentView(R.layout.activity_sms_inbox);
+        Ui.attachTopBar(this, R.string.inbox_title);
         AppLock.applyTo(this);
 
         listView = findViewById(R.id.inbox_list);
@@ -146,13 +148,21 @@ public class SmsInboxActivity extends AppCompatActivity {
             row.addView(reason);
         }
 
-        Button copy = new Button(this);
-        copy.setText(R.string.inbox_copy);
+        TextView copy = Ui.text(this, getString(R.string.inbox_copy), 14f, Ui.TEXT_MUTED, true);
+        copy.setGravity(android.view.Gravity.CENTER);
+        copy.setBackground(Ui.rounded(Ui.CARD, 12, this));
+        copy.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
         copy.setOnClickListener(v -> copyToClipboard(entry.body, R.string.inbox_copied));
-        row.addView(copy);
+        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        copyParams.topMargin = Ui.dp(this, 6);
+        row.addView(copy, copyParams);
 
-        Button masked = new Button(this);
-        masked.setText(R.string.inbox_copy_masked);
+        TextView masked = Ui.text(this, getString(R.string.inbox_copy_masked), 14f,
+                0xFF12121A, true);
+        masked.setGravity(android.view.Gravity.CENTER);
+        masked.setBackground(Ui.rounded(Ui.VIOLET, 12, this));
+        masked.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
         masked.setOnClickListener(v -> {
             android.content.Intent preview =
                     new android.content.Intent(this, MaskPreviewActivity.class);
@@ -160,7 +170,10 @@ public class SmsInboxActivity extends AppCompatActivity {
             preview.putExtra(MaskPreviewActivity.EXTRA_BODY, entry.body);
             startActivity(preview);
         });
-        row.addView(masked);
+        LinearLayout.LayoutParams maskedParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        maskedParams.topMargin = Ui.dp(this, 10);
+        row.addView(masked, maskedParams);
 
         TextView maskedNote = new TextView(this);
         maskedNote.setText(R.string.inbox_masked_note);

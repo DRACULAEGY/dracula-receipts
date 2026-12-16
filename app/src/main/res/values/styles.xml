@@ -3,6 +3,8 @@
     <!-- Light theme. values-night redefines Base.AppTheme with a dark parent
          and the palette flips through values-night/colors.xml. -->
     <style name="Base.AppTheme" parent="Theme.MaterialComponents.Light">
+        <item name="colorControlActivated">@color/violetAccent</item>
+        <item name="android:textColorLink">@color/violetAccent</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorStatusBar</item>
         <item name="colorSecondary">@color/colorAccent</item>

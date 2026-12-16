@@ -52,12 +52,9 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTheme(R.style.AppTheme_NoBar);
         setContentView(R.layout.activity_settings);
-
-        ActionBar actionBar = getSupportActionBar();
-        if (actionBar != null) {
-            actionBar.setDisplayHomeAsUpEnabled(true);
-        }
+        Ui.attachTopBar(this, R.string.menu_settings);
 
         HeartbeatSettings settings = HeartbeatSettings.load(this);
 
