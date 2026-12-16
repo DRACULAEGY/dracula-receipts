@@ -46,6 +46,12 @@ public class Toggle extends CompoundButton {
     }
 
     @Override
+    public void setEnabled(boolean enabled) {
+        super.setEnabled(enabled);
+        setTextColor(enabled ? 0xFFF2F2F5 : 0xFF8A8A99);
+    }
+
+    @Override
     public void setChecked(boolean checked) {
         boolean changed = isChecked() != checked;
         super.setChecked(checked);
@@ -76,12 +82,13 @@ public class Toggle extends CompoundButton {
         int height = (int) dp(48);
         CharSequence label = getText();
         if (label != null && label.length() > 0) {
-            float available = width - getPaddingLeft() - getPaddingRight();
+            int available = width - getPaddingLeft() - getPaddingRight();
             if (available > 0) {
-                float textWidth = getPaint().measureText(label.toString());
-                int lines = Math.max(1, (int) Math.ceil(textWidth / available));
-                float textHeight = lines * getPaint().getTextSize() * 1.45f;
-                height = Math.max(height, (int) textHeight + (int) dp(10));
+                android.text.StaticLayout layout = android.text.StaticLayout.Builder
+                        .obtain(label, 0, label.length(), getPaint(), available)
+                        .setIncludePad(false)
+                        .build();
+                height = Math.max(height, layout.getHeight() + (int) dp(12));
             }
         }
         if (MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.EXACTLY) {
