@@ -8,8 +8,8 @@ android {
         applicationId "com.dracula.receipts"
         minSdkVersion 23
         targetSdkVersion 33
-        versionCode 27
-        versionName "3.0.1"
+        versionCode 28
+        versionName "3.0.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 

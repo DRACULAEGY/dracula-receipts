@@ -69,7 +69,7 @@ public final class MessageCard {
         card.addView(Ui.row(activity, activity.getString(R.string.card_date),
                 item.dateLabel()));
 
-        TextView preview = Ui.text(activity, item.body, 12f, Ui.TEXT_MUTED, false);
+        TextView preview = Ui.text(activity, item.body, 11f, Ui.TEXT_FAINT, false);
         preview.setMaxLines(2);
         preview.setEllipsize(android.text.TextUtils.TruncateAt.END);
         preview.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);

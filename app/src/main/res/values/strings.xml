@@ -202,8 +202,8 @@
     <string name="home_balance_unknown">رصيدك : —</string>
     <string name="home_pending">العمليات المعلقة : %1$d</string>
     <string name="home_empty">مفيش رسايل لسه. أول ما رسالة توصل، هتظهر هنا كارت.</string>
-    <string name="card_state">الحالة - الموقع</string>
-    <string name="dialog_what">ماذا تريد أن تفعل ؟</string>
+    <string name="card_state">الحالة</string>
+    <string name="dialog_what">ماذا تريد أن تفعل؟</string>
     <string name="dialog_dismiss">إلغاء</string>
     <string name="dialog_no_receipt">الرسالة دي لسه مش مربوطة بإيصال في السحابة، فمفيش مبلغ يتحرك.</string>
     <string name="currency_egp">جنيه</string>

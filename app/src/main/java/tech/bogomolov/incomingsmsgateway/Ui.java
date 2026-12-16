@@ -23,6 +23,7 @@ public final class Ui {
     public static final int CARD = 0xFF1E1E28;
     public static final int CARD_LINE = 0xFF2A2A36;
     public static final int TEXT = 0xFFF2F2F5;
+    public static final int TEXT_FAINT = 0xFF86869A;
     public static final int TEXT_MUTED = 0xFF9A9AA8;
     public static final int PILL_RED = 0xFFB3352F;
     public static final int PILL_GREEN = 0xFF2FA37A;

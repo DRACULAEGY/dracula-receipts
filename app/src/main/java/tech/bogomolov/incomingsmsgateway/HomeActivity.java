@@ -100,15 +100,16 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
 
         LinearLayout summary = new LinearLayout(this);
         summary.setOrientation(LinearLayout.HORIZONTAL);
-        summary.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        summary.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         summary.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 8));
 
         balanceView = Ui.text(this, getString(R.string.home_balance, "-"), 15f, Ui.TEXT, false);
         pendingView = Ui.text(this, getString(R.string.home_pending, 0), 15f, Ui.TEXT, false);
-        pendingView.setGravity(Gravity.END);
-        summary.addView(balanceView, new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        pendingView.setGravity(Gravity.LEFT);
+        balanceView.setGravity(Gravity.RIGHT);
         summary.addView(pendingView, new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        summary.addView(balanceView, new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         main.addView(summary);
 
