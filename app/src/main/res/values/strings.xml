@@ -50,9 +50,9 @@
     <string name="menu_settings">الإعدادات</string>
     <string name="title_settings">الإعدادات</string>
     <string name="label_heartbeat_section">مراقبة إن التطبيق شغال</string>
-    <string name="heartbeat_info">بيبعت إشارة على رابط كل فترة، عشان خدمة مراقبة خارجية (مثل healthchecks.io أو Uptime Kuma أو cronitor) تنبهك لو الموبايل وقف عن الإرسال.</string>
+    <string name="heartbeat_info">بيبعت إشارة على رابط كل فترة، عشان خدمة مراقبة خارجية (مثل ⁦healthchecks.io⁩ أو ⁦Uptime Kuma⁩ أو ⁦cronitor⁩) تنبهك لو الموبايل وقف عن الإرسال.</string>
     <string name="label_heartbeat_enabled">شغّل المراقبة</string>
-    <string name="label_heartbeat_url">رابط المراقبة</string>
+    <string name="label_heartbeat_url">رابط المراقبة، مثال: ⁦https://example.com⁩</string>
     <string name="label_heartbeat_interval">الفترة (بالدقايق)</string>
     <string name="heartbeat_interval_recommendation">الأرقام الصغيرة بتكتشف الأعطال أسرع بس بتاكل بطارية وبيانات أكتر.</string>
     <string name="error_wrong_interval">لازم 1 على الأقل</string>
@@ -126,7 +126,7 @@
     <string name="lock_section">قفل التطبيق</string>
     <string name="lock_info">التطبيق يطلب بصمة أو رمز الجهاز قبل ما يفتح. لو الجهاز مفيهوش بصمة أو رمز، القفل بيتوقف لوحده.</string>
     <string name="label_app_lock">اقفل التطبيق بالبصمة</string>
-    <string name="label_app_lock_unavailable">مفيش بصمة أو رمز على الجهاز — القفل مش متاح</string>
+    <string name="label_app_lock_unavailable">مفيش بصمة أو رمز على الجهاز، فالقفل مش متاح</string>
     <string name="lock_title">افتح إيصالات دراكولا</string>
     <string name="lock_subtitle">بصمة أو رمز الجهاز</string>
     <string name="menu_inbox">الرسايل الواردة</string>

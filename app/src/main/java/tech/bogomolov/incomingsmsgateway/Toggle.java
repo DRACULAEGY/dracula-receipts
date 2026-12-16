@@ -74,6 +74,16 @@ public class Toggle extends CompoundButton {
             width = MeasureSpec.getSize(widthMeasureSpec);
         }
         int height = (int) dp(48);
+        CharSequence label = getText();
+        if (label != null && label.length() > 0) {
+            float available = width - getPaddingLeft() - getPaddingRight();
+            if (available > 0) {
+                float textWidth = getPaint().measureText(label.toString());
+                int lines = Math.max(1, (int) Math.ceil(textWidth / available));
+                float textHeight = lines * getPaint().getTextSize() * 1.45f;
+                height = Math.max(height, (int) textHeight + (int) dp(10));
+            }
+        }
         if (MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.EXACTLY) {
             height = MeasureSpec.getSize(heightMeasureSpec);
         }

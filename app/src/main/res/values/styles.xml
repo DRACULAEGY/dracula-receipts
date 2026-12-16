@@ -48,6 +48,10 @@
     </style>
 
     <style name="AppTheme.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">#1E1E28</item>
+        <item name="boxStrokeColor">#3A3A4A</item>
+        <item name="hintTextColor">#B4B4C2</item>
+        <item name="android:textColorHint">#8A8A99</item>
         <item name="helperTextEnabled">true</item>
     </style>
 

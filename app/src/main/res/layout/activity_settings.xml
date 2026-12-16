@@ -95,6 +95,7 @@
         <tech.bogomolov.incomingsmsgateway.Toggle
             android:id="@+id/input_app_lock"
             style="@style/AppTheme.SwitchRow"
+            android:paddingBottom="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_small"
@@ -124,8 +125,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_medium"
-            android:hint="@string/label_heartbeat_url"
-            app:helperText="@string/input_url">
+            android:hint="@string/label_heartbeat_url">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/input_heartbeat_url"
