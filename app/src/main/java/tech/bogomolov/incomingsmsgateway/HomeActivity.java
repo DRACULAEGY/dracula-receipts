@@ -153,7 +153,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         drawer.addView(main, new DrawerLayout.LayoutParams(
                 DrawerLayout.LayoutParams.MATCH_PARENT, DrawerLayout.LayoutParams.MATCH_PARENT));
         drawer.addView(buildDrawer(), new DrawerLayout.LayoutParams(
-                Ui.dp(this, 300), DrawerLayout.LayoutParams.MATCH_PARENT, Gravity.END));
+                Ui.dp(this, 300), DrawerLayout.LayoutParams.MATCH_PARENT, Gravity.START));
         return drawer;
     }
 
@@ -176,13 +176,16 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         titlesParams.gravity = Gravity.CENTER_HORIZONTAL;
         bar.addView(titles, titlesParams);
 
-        TextView menu = Ui.iconButton(this, "☰", () -> drawer.openDrawer(Gravity.END));
+        android.widget.ImageView menu = Ui.icon(this, R.drawable.ic_menu,
+                () -> drawer.openDrawer(Gravity.START));
         FrameLayout.LayoutParams menuParams = new FrameLayout.LayoutParams(
-                Ui.dp(this, 40), Ui.dp(this, 40));
+                Ui.dp(this, 24), Ui.dp(this, 24));
         menuParams.gravity = Gravity.START | Gravity.TOP;
+        menuParams.topMargin = Ui.dp(this, 10);
+        menuParams.leftMargin = Ui.dp(this, 6);
         bar.addView(menu, menuParams);
 
-        TextView searchButton = Ui.iconButton(this, "🔍", () -> {
+        android.widget.ImageView searchButton = Ui.icon(this, R.drawable.ic_search, () -> {
             searchInput.setVisibility(searchInput.getVisibility() == View.VISIBLE
                     ? View.GONE : View.VISIBLE);
             if (searchInput.getVisibility() == View.VISIBLE) {
@@ -190,8 +193,10 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             }
         });
         FrameLayout.LayoutParams searchParams = new FrameLayout.LayoutParams(
-                Ui.dp(this, 40), Ui.dp(this, 40));
+                Ui.dp(this, 24), Ui.dp(this, 24));
         searchParams.gravity = Gravity.END | Gravity.TOP;
+        searchParams.topMargin = Ui.dp(this, 10);
+        searchParams.rightMargin = Ui.dp(this, 6);
         bar.addView(searchButton, searchParams);
         return bar;
     }
@@ -266,7 +271,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             if (BlockList.isBlocked(this, entry.sender)) {
                 continue;
             }
-            items.add(new MessageItem(entry.sender, entry.body, entry.at));
+            items.add(new MessageItem(entry.sender, entry.body, entry.at, entry.state));
         }
     }
 

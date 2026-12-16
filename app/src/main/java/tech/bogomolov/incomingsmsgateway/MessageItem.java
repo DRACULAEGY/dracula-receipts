@@ -23,12 +23,13 @@ public final class MessageItem {
     public String reviewedBy;
     public String reviewedAt;
 
-    public MessageItem(String sender, String body, long at) {
+    public MessageItem(String sender, String body, long at, String localState) {
         this.sender = sender == null ? "" : sender;
         this.body = body == null ? "" : body;
         this.at = at;
         this.parsed = WalletSmsParser.parse(this.sender, this.body);
         this.walletName = WalletCatalog.walletFor(this.sender, this.body);
+        this.reviewState = localState;
     }
 
     public boolean hasReceipt() {

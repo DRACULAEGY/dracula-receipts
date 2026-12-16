@@ -31,11 +31,18 @@ public final class SeenSms {
         public final String sender;
         public final String body;
         public final long at;
+        /** Local review state, used only until a cloud receipt is linked. */
+        public final String state;
 
         Entry(String sender, String body, long at) {
+            this(sender, body, at, null);
+        }
+
+        Entry(String sender, String body, long at, String state) {
             this.sender = sender == null ? "" : sender;
             this.body = body == null ? "" : body;
             this.at = at;
+            this.state = state;
         }
     }
 
@@ -89,7 +96,7 @@ public final class SeenSms {
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.getJSONObject(i);
                 entries.add(new Entry(item.optString("sender"), item.optString("body"),
-                        item.optLong("at", 0L)));
+                        item.optLong("at", 0L), item.optString("state", null)));
             }
         } catch (Exception e) {
             Log.e(TAG, "could not read the received messages: " + e.getMessage());

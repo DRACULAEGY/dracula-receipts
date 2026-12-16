@@ -99,6 +99,14 @@ public final class Ui {
         return line;
     }
 
+    public static android.widget.ImageView icon(Context context, int drawable, Runnable action) {
+        android.widget.ImageView view = new android.widget.ImageView(context);
+        view.setImageResource(drawable);
+        view.setContentDescription(null);
+        view.setOnClickListener(v -> action.run());
+        return view;
+    }
+
     public static TextView iconButton(Context context, String glyph, Runnable action) {
         TextView view = text(context, glyph, 22f, TEXT, false);
         view.setGravity(Gravity.CENTER);
