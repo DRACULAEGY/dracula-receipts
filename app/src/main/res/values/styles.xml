@@ -38,7 +38,7 @@
         <item name="android:lineSpacingExtra">2sp</item>
     </style>
 
-    <style name="AppTheme.SwitchRow" parent="Widget.MaterialComponents.CompoundButton.Switch">
+    <style name="AppTheme.SwitchRow" parent="Widget.AppCompat.CompoundButton.Switch">
         <item name="android:switchMinWidth">54dp</item>
         <item name="trackTint">@color/switch_track</item>
         <item name="thumbTint">@color/switch_thumb</item>
