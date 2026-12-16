@@ -104,6 +104,60 @@ jobs:
             git push origin HEAD:main || true
             exit 1
           fi
+      - name: Enable KVM so the emulator can run
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture every screen on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
+          script: |
+            set -euxo pipefail
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm grant com.dracula.receipts android.permission.RECEIVE_SMS || true
+            adb shell pm grant com.dracula.receipts android.permission.POST_NOTIFICATIONS || true
+            mkdir -p shots
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.ReceiptsActivity
+            sleep 8
+            adb exec-out screencap -p > shots/01-home.png
+            adb emu sms send +201000000000 "تم تحويل 1250.00 جنيه من 01001234567 رقم العملية 88442211"
+            adb emu sms send VodafoneCash "تم استلام 500 ج في محفظتك. رقم العملية 482"
+            sleep 5
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SmsInboxActivity
+            sleep 4
+            adb exec-out screencap -p > shots/02-inbox.png
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.MaskPreviewActivity --es sender VodafoneCash --es body "تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567"
+            sleep 4
+            adb exec-out screencap -p > shots/03-preview.png
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SettingsActivity
+            sleep 4
+            adb exec-out screencap -p > shots/04-settings.png
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.MainActivity
+            sleep 4
+            adb exec-out screencap -p > shots/05-rules.png
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.PanelActivity
+            sleep 4
+            adb exec-out screencap -p > shots/06-panel.png
+            ls -l shots
+
+      - name: Keep the screenshots on a side branch
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "dracula-receipts"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f shots || true
+          git commit -m "ci: capture screens" || true
+          git push origin HEAD:shots --force || true
+
       - name: Publish the APK as release v13
         env:
           GH_TOKEN: ${{ github.token }}
