@@ -18,7 +18,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SwitchCompat;
 
 import org.json.JSONException;
 
@@ -58,7 +57,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         HeartbeatSettings settings = HeartbeatSettings.load(this);
 
-        final SwitchCompat smsSwitch = findViewById(R.id.input_sms_reading);
+        final Toggle smsSwitch = findViewById(R.id.input_sms_reading);
         smsSwitch.setChecked(AppSwitches.smsReadingOn(this));
         smsSwitch.setOnCheckedChangeListener((button, checked) -> {
             AppSwitches.setSmsReadingOn(this, checked);
@@ -66,7 +65,7 @@ public class SettingsActivity extends AppCompatActivity {
                     Toast.LENGTH_LONG).show();
         });
 
-        final SwitchCompat notificationsSwitch = findViewById(R.id.input_notifications);
+        final Toggle notificationsSwitch = findViewById(R.id.input_notifications);
         notificationsSwitch.setChecked(AppSwitches.notificationsOn(this));
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
@@ -75,13 +74,13 @@ public class SettingsActivity extends AppCompatActivity {
         blockedSummary.setText(BlockList.all(this).isEmpty()
                 ? getString(R.string.blocked_none)
                 : getString(R.string.blocked_count, BlockList.all(this).size()));
-        Button clearBlocked = findViewById(R.id.btn_clear_blocked);
+        TextView clearBlocked = findViewById(R.id.btn_clear_blocked);
         clearBlocked.setOnClickListener(v -> {
             BlockList.clear(this);
             blockedSummary.setText(R.string.blocked_none);
         });
 
-        final SwitchCompat lockSwitch = findViewById(R.id.input_app_lock);
+        final Toggle lockSwitch = findViewById(R.id.input_app_lock);
         boolean lockAvailable = AppLock.isAvailable(this);
         lockSwitch.setChecked(lockAvailable && AppLock.isEnabled(this));
         lockSwitch.setEnabled(lockAvailable);
@@ -90,7 +89,7 @@ public class SettingsActivity extends AppCompatActivity {
         }
         lockSwitch.setOnCheckedChangeListener((button, checked) -> AppLock.setEnabled(this, checked));
 
-        final SwitchCompat enabledCheckbox = findViewById(R.id.input_heartbeat_enabled);
+        final Toggle enabledCheckbox = findViewById(R.id.input_heartbeat_enabled);
         enabledCheckbox.setChecked(settings.isEnabled());
 
         final EditText urlInput = findViewById(R.id.input_heartbeat_url);
@@ -239,7 +238,7 @@ public class SettingsActivity extends AppCompatActivity {
     // error set) when invalid. URL/interval are only enforced when the heartbeat is
     // enabled, so a user can clear the toggle without filling a valid URL first.
     private HeartbeatSettings readSettings() {
-        final SwitchCompat enabledCheckbox = findViewById(R.id.input_heartbeat_enabled);
+        final Toggle enabledCheckbox = findViewById(R.id.input_heartbeat_enabled);
         boolean enabled = enabledCheckbox.isChecked();
 
         final EditText urlInput = findViewById(R.id.input_heartbeat_url);

@@ -168,16 +168,18 @@ public class SmsInboxActivity extends AppCompatActivity {
         maskedParams.topMargin = Ui.dp(this, 10);
         row.addView(masked, maskedParams);
 
-        TextView maskedNote = new TextView(this);
-        maskedNote.setText(R.string.inbox_masked_note);
-        maskedNote.setTextSize(11f);
-        row.addView(maskedNote);
+        TextView maskedNote = Ui.text(this, getString(R.string.inbox_masked_note), 11f,
+                Ui.TEXT_FAINT, false);
+        maskedNote.setPadding(0, Ui.dp(this, 8), 0, 0);
+        row.addView(maskedNote, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(Ui.rounded(Ui.CARD, 16, this));
-        card.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
-        card.addView(row);
+        card.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 18));
+        card.addView(row, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         cardParams.bottomMargin = Ui.dp(this, 12);

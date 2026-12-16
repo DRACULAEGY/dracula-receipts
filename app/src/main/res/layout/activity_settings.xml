@@ -28,7 +28,7 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/switches_info" />
 
-        <androidx.appcompat.widget.SwitchCompat
+        <tech.bogomolov.incomingsmsgateway.Toggle
             android:id="@+id/input_sms_reading"
             style="@style/AppTheme.SwitchRow"
             android:layout_width="match_parent"
@@ -36,7 +36,7 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/label_sms_reading" />
 
-        <androidx.appcompat.widget.SwitchCompat
+        <tech.bogomolov.incomingsmsgateway.Toggle
             android:id="@+id/input_notifications"
             style="@style/AppTheme.SwitchRow"
             android:layout_width="match_parent"
@@ -59,7 +59,7 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/blocked_none" />
 
-        <Button
+        <TextView
             android:id="@+id/btn_clear_blocked"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -67,10 +67,11 @@
             android:background="@drawable/quiet_button"
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp"
             android:text="@string/blocked_clear"
-            android:textColor="@color/violetAccent" />
+            android:textColor="@color/violetAccent"
+            android:textSize="14sp" />
 
         <View
             android:layout_width="match_parent"
@@ -91,7 +92,7 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/lock_info" />
 
-        <androidx.appcompat.widget.SwitchCompat
+        <tech.bogomolov.incomingsmsgateway.Toggle
             android:id="@+id/input_app_lock"
             style="@style/AppTheme.SwitchRow"
             android:layout_width="match_parent"
@@ -150,7 +151,7 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <androidx.appcompat.widget.SwitchCompat
+        <tech.bogomolov.incomingsmsgateway.Toggle
             android:id="@+id/input_heartbeat_enabled"
             style="@style/AppTheme.SwitchRow"
             android:layout_width="match_parent"
