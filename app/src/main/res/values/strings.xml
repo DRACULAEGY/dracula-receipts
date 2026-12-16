@@ -197,4 +197,16 @@
     <string name="mask_limits">التطبيق بيموّه: الأرقام الطويلة (٤ أرقام وأكثر)، والمبالغ بشكلها العشري، وأي رقم جنب كلمة مبلغ أو جنيه أو رقم أو مرجع أو كود. ولسه مش بيموّه: الأرقام المكتوبة بالحروف (ألفين، مية)، والرقم القصير اللي بعيد عن أي كلمة زي دي، والأرقام جوه كلمة فيها حروف (TRX88A9)، وأول رقم في المبلغ (سايبينه عشان شكل العلامة العشرية)، واسم المُرسل اللي فيه حروف.</string>
     <string name="mask_copy">انسخ النموذج</string>
     <string name="mask_cancel">إلغاء</string>
+    <string name="home_all">الكل</string>
+    <string name="home_balance">رصيدك : %1$s جنيه</string>
+    <string name="home_balance_unknown">رصيدك : —</string>
+    <string name="home_pending">العمليات المعلقة : %1$d</string>
+    <string name="home_empty">مفيش رسايل لسه. أول ما رسالة توصل، هتظهر هنا كارت.</string>
+    <string name="card_state">الحالة - الموقع</string>
+    <string name="dialog_what">ماذا تريد أن تفعل ؟</string>
+    <string name="dialog_dismiss">إلغاء</string>
+    <string name="dialog_no_receipt">الرسالة دي لسه مش مربوطة بإيصال في السحابة، فمفيش مبلغ يتحرك.</string>
+    <string name="currency_egp">جنيه</string>
+    <string name="menu_cloud_receipts">إيصالات السحابة</string>
+    <string name="menu_preview_hint">الرسايل والنموذج المموّه</string>
 </resources>

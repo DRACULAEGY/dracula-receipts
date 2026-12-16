@@ -99,8 +99,46 @@ public final class WalletSmsParser {
             return new Result(true, true, amount, sender, reference, null, numbers);
         }
 
-        return new Result(false, walletHint, null, null, null,
+        // No known format yet, so this stays NOT UNDERSTOOD. What it reports is only
+        // what the text plainly says: a number beside a currency word, digits after a
+        // reference word, a phone number after the word for "from".
+        String amount = extractAmount(text);
+        String reference = extractReference(text);
+        String senderNumber = extractSender(text);
+        if (senderNumber == null && sender != null && sender.matches("\\+?[0-9]{8,15}")) {
+            senderNumber = sender;
+        }
+        return new Result(false, walletHint, amount, senderNumber, reference,
                 "صيغة مش معروفة — محتاجين نموذج حقيقي من الراسل", numbers);
+    }
+
+
+    private static final Pattern AMOUNT_NEAR_CURRENCY = Pattern.compile(
+            "([0-9][0-9.,\u066B\u066C]*)\s*(?:\u062c\u0646\u064a\u0647|\u062c(?!\S)|EGP|LE|L\.E)",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern REFERENCE_AFTER_WORD = Pattern.compile(
+            "(?:\u0631\u0642\u0645\s*\u0627\u0644\u0639\u0645\u0644\u064a\u0629|\u0631\u0642\u0645\s*\u0627\u0644\u0645\u0631\u062c\u0639|\u0645\u0631\u062c\u0639|\u0643\u0648\u062f)\s*[:\uff1a]?\s*([0-9]{3,})",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern SENDER_AFTER_FROM = Pattern.compile(
+            "(?:\u0645\u0646|\u0645\u0646\s*\u0631\u0642\u0645)\s*[:\uff1a]?\s*(\+?[0-9]{8,15})",
+            Pattern.CASE_INSENSITIVE);
+
+    /** A number sitting next to a currency word, if there is one. */
+    static String extractAmount(String text) {
+        Matcher matcher = AMOUNT_NEAR_CURRENCY.matcher(text);
+        return matcher.find() ? matcher.group(1) : null;
+    }
+
+    /** Digits right after a reference word, if there are any. */
+    static String extractReference(String text) {
+        Matcher matcher = REFERENCE_AFTER_WORD.matcher(text);
+        return matcher.find() ? matcher.group(1) : null;
+    }
+
+    /** A phone number right after the word for "from", if there is one. */
+    static String extractSender(String text) {
+        Matcher matcher = SENDER_AFTER_FROM.matcher(text);
+        return matcher.find() ? matcher.group(1) : null;
     }
 
     private static String group(Matcher match, int index) {

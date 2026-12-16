@@ -1,0 +1,94 @@
+package tech.bogomolov.incomingsmsgateway;
+
+import android.app.Activity;
+import android.graphics.Typeface;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+/**
+ * One wallet message as a card, shaped exactly like the reference app: a status
+ * pill in the corner, then labelled rows with the label on the right and the value
+ * on the left — الحالة، المحفظة، المبلغ، رقم العملية، رقم المرسل، التاريخ.
+ */
+public final class MessageCard {
+
+    public interface Actions {
+        void onOpen(MessageItem item);
+    }
+
+    private MessageCard() {
+    }
+
+    public static View build(Activity activity, MessageItem item, Actions actions) {
+        LinearLayout card = new LinearLayout(activity);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        card.setBackground(Ui.rounded(Ui.CARD, Ui.RADIUS_CARD, activity));
+        card.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 14),
+                Ui.dp(activity, 16), Ui.dp(activity, 10));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = Ui.dp(activity, 12);
+        card.setLayoutParams(params);
+
+        // Status pill in the corner, then the first labelled row beside it.
+        FrameLayout header = new FrameLayout(activity);
+        header.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+        TextView stateLabel = Ui.text(activity, activity.getString(R.string.card_state), 15f,
+                Ui.TEXT_MUTED, false);
+        FrameLayout.LayoutParams labelParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        labelParams.gravity = Gravity.TOP | Gravity.END;
+        labelParams.topMargin = Ui.dp(activity, 6);
+        header.addView(stateLabel, labelParams);
+
+        TextView pill = Ui.pill(activity, item.statusLabel(activity), item.statusColor());
+        FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        pillParams.gravity = Gravity.TOP | Gravity.START;
+        header.addView(pill, pillParams);
+        header.setPadding(0, 0, 0, Ui.dp(activity, 6));
+        card.addView(header);
+
+        card.addView(Ui.row(activity, activity.getString(R.string.card_wallet),
+                item.walletLabel(activity)));
+        card.addView(Ui.row(activity, activity.getString(R.string.card_amount),
+                item.amountLabel(activity)));
+        card.addView(Ui.row(activity, activity.getString(R.string.card_reference),
+                item.referenceLabel(activity)));
+        card.addView(Ui.row(activity, activity.getString(R.string.card_sender),
+                item.senderLabel(activity)));
+        card.addView(Ui.row(activity, activity.getString(R.string.card_date),
+                item.dateLabel()));
+
+        TextView preview = Ui.text(activity, item.body, 12f, Ui.TEXT_MUTED, false);
+        preview.setMaxLines(2);
+        preview.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        preview.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        preview.setPadding(0, Ui.dp(activity, 6), 0, 0);
+        card.addView(preview);
+
+        card.setOnClickListener(v -> actions.onOpen(item));
+        card.setClickable(true);
+        return card;
+    }
+
+    static String formatDate(long at) {
+        if (at <= 0L) {
+            return "";
+        }
+        return new SimpleDateFormat("d MMM yyyy - h:mm a", new Locale("ar")).format(new Date(at));
+    }
+
+    static Typeface bold() {
+        return Typeface.DEFAULT_BOLD;
+    }
+}

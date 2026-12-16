@@ -45,4 +45,19 @@
         <item name="helperTextEnabled">true</item>
     </style>
 
+    <style name="AppTheme.NoBar" parent="Base.AppTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/screenBg</item>
+        <item name="android:statusBarColor">@color/screenBg</item>
+        <item name="android:navigationBarColor">@color/screenBg</item>
+    </style>
+
+    <style name="AppTheme.Dialog" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:background">@color/cardBg</item>
+        <item name="colorSurface">@color/cardBg</item>
+        <item name="colorPrimary">@color/violetAccent</item>
+        <item name="colorOnSurface">@color/textMuted</item>
+        <item name="android:textColorPrimary">@color/textMuted</item>
+    </style>
 </resources>
