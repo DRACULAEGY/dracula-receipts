@@ -153,8 +153,13 @@ public class SmsInboxActivity extends AppCompatActivity {
 
         Button masked = new Button(this);
         masked.setText(R.string.inbox_copy_masked);
-        masked.setOnClickListener(v -> copyToClipboard(
-                SmsMasker.maskedModel(entry.sender, entry.body), R.string.inbox_masked_copied));
+        masked.setOnClickListener(v -> {
+            android.content.Intent preview =
+                    new android.content.Intent(this, MaskPreviewActivity.class);
+            preview.putExtra(MaskPreviewActivity.EXTRA_SENDER, entry.sender);
+            preview.putExtra(MaskPreviewActivity.EXTRA_BODY, entry.body);
+            startActivity(preview);
+        });
         row.addView(masked);
 
         TextView maskedNote = new TextView(this);

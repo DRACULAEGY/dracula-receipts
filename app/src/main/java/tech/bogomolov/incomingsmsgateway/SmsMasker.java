@@ -9,22 +9,32 @@ import java.util.regex.Pattern;
  * Everything that carries a number is masked by pattern, never by position: the
  * wording, the punctuation and the length stay, the digits become X. An amount
  * keeps its decimal shape (1250.00 becomes 1XXX.XX), a plain run of four digits or
- * more becomes Xs of the same length, and a short number next to an amount word
- * (ج / جنيه / EGP / LE) is masked too.
+ * more becomes Xs of the same length, and a shorter number is masked when it sits
+ * next to an amount word, a currency, or a word like رقم / مرجع / كود.
+ *
+ * Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) and extended Arabic-Indic digits (۰۱۲۳) count as
+ * digits here, with their own separators (٫ ٬).
  *
  * The sender label is kept only when it contains letters, because that is what
  * identifies the format; a sender that is just a phone number is masked like one.
+ *
+ * What this cannot catch is listed in MaskPreviewActivity, and the preview screen
+ * exists so a human can see and fix what the pattern missed before it is copied.
  */
 public final class SmsMasker {
 
-    /** A number with optional decimal or thousands separators. */
-    private static final Pattern TOKEN =
-            Pattern.compile("[0-9][0-9.,\\u066B\\u066C]*[0-9]|[0-9]");
+    /** Any Unicode digit run, with optional decimal or thousands separators. */
+    private static final Pattern TOKEN = Pattern.compile(
+            "[\\p{Nd}][\\p{Nd}.,\\u066B\\u066C]*[\\p{Nd}]|[\\p{Nd}]");
 
+    /** Currency or amount words right after the number. */
     private static final Pattern AMOUNT_AFTER =
             Pattern.compile("^[\\s]*(ج|جنيه|EGP|LE|L\\.E)", Pattern.CASE_INSENSITIVE);
-    private static final Pattern AMOUNT_BEFORE =
-            Pattern.compile("(ج|جنيه|EGP|LE)\\s*$", Pattern.CASE_INSENSITIVE);
+
+    /** A context word right before the number, whatever its length. */
+    private static final Pattern CONTEXT_BEFORE = Pattern.compile(
+            "(رقم|مرجع|كود|مبلغ|رصيد|قيمة|جنيه|EGP|LE)",
+            Pattern.CASE_INSENSITIVE);
 
     private SmsMasker() {
     }
@@ -58,14 +68,11 @@ public final class SmsMasker {
             }
         }
         String after = text.substring(end, Math.min(text.length(), end + 8));
-        String before = text.substring(Math.max(0, start - 8), start);
-        boolean amountContext = AMOUNT_AFTER.matcher(after).find()
-                || AMOUNT_BEFORE.matcher(before).find();
+        String before = text.substring(Math.max(0, start - 24), start);
+        boolean context = AMOUNT_AFTER.matcher(after).find()
+                || CONTEXT_BEFORE.matcher(before).find();
 
-        if (digits >= 4) {
-            return maskDigits(token, hasSeparator);
-        }
-        if (amountContext) {
+        if (digits >= 4 || context) {
             return maskDigits(token, hasSeparator);
         }
         return token;
@@ -76,20 +83,14 @@ public final class SmsMasker {
      * A token with no separator is masked entirely.
      */
     private static String maskDigits(String token, boolean hasSeparator) {
-        if (!hasSeparator) {
-            StringBuilder all = new StringBuilder();
-            for (int i = 0; i < token.length(); i++) {
-                char c = token.charAt(i);
-                all.append(Character.isDigit(c) ? 'X' : c);
-            }
-            return all.toString();
-        }
         StringBuilder out = new StringBuilder();
         boolean keptFirst = false;
         for (int i = 0; i < token.length(); i++) {
             char c = token.charAt(i);
             if (Character.isDigit(c)) {
-                if (!keptFirst) {
+                if (!hasSeparator) {
+                    out.append('X');
+                } else if (!keptFirst) {
                     out.append(c);
                     keptFirst = true;
                 } else {
@@ -107,14 +108,12 @@ public final class SmsMasker {
             return "";
         }
         String trimmed = sender.trim();
-        boolean hasLetters = false;
         for (int i = 0; i < trimmed.length(); i++) {
             if (Character.isLetter(trimmed.charAt(i))) {
-                hasLetters = true;
-                break;
+                return trimmed;
             }
         }
-        return hasLetters ? trimmed : mask(trimmed);
+        return mask(trimmed);
     }
 
     /** The whole thing that goes on the clipboard: sender label, then the masked body. */
