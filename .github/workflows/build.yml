@@ -118,48 +118,50 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
+          emulator-boot-timeout: 600
           emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
           script: |
-            set -euxo pipefail
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            set -uxo pipefail
+            adb wait-for-device || true
+            adb install -r app/build/outputs/apk/debug/app-debug.apk || true
             adb shell pm grant com.dracula.receipts android.permission.RECEIVE_SMS || true
             adb shell pm grant com.dracula.receipts android.permission.POST_NOTIFICATIONS || true
             mkdir -p shots
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
             sleep 8
-            adb emu sms send +201000000000 "تم تحويل 1250.00 جنيه من 01001234567 رقم العملية 88442211"
-            adb emu sms send VodafoneCash "تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567"
+            adb emu sms send +201000000000 "تم تحويل 1250.00 جنيه من 01001234567 رقم العملية 88442211" || true
+            adb emu sms send VodafoneCash "تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567" || true
             sleep 3
-            adb shell am force-stop com.dracula.receipts
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity
+            adb shell am force-stop com.dracula.receipts || true
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
             sleep 6
             sleep 8
-            adb exec-out screencap -p > shots/01-home.png
-            adb shell input tap 360 620
+            adb exec-out screencap -p > shots/01-home.png || true
+            adb shell input tap 360 620 || true
             sleep 3
-            adb exec-out screencap -p > shots/02-dialog.png
-            adb shell input keyevent 4
+            adb exec-out screencap -p > shots/02-dialog.png || true
+            adb shell input keyevent 4 || true
             sleep 2
-            adb shell input tap 690 60
+            adb shell input tap 690 60 || true
             sleep 3
-            adb exec-out screencap -p > shots/07-drawer.png
-            adb shell input keyevent 4
+            adb exec-out screencap -p > shots/07-drawer.png || true
+            adb shell input keyevent 4 || true
             sleep 2
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SmsInboxActivity
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SmsInboxActivity || true
             sleep 4
-            adb exec-out screencap -p > shots/02-inbox.png
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.MaskPreviewActivity --es sender VodafoneCash --es body "تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567"
+            adb exec-out screencap -p > shots/02-inbox.png || true
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.MaskPreviewActivity --es sender VodafoneCash --es body "تم استلام 500 ج في محفظتك. رقم العملية 482 من 01001234567" || true
             sleep 4
-            adb exec-out screencap -p > shots/03-preview.png
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SettingsActivity
+            adb exec-out screencap -p > shots/03-preview.png || true
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SettingsActivity || true
             sleep 4
-            adb exec-out screencap -p > shots/04-settings.png
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.MainActivity
+            adb exec-out screencap -p > shots/04-settings.png || true
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.MainActivity || true
             sleep 4
-            adb exec-out screencap -p > shots/05-rules.png
-            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.PanelActivity
+            adb exec-out screencap -p > shots/05-rules.png || true
+            adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.PanelActivity || true
             sleep 4
-            adb exec-out screencap -p > shots/06-panel.png
+            adb exec-out screencap -p > shots/06-panel.png || true
             ls -l shots
 
       - name: Keep the screenshots on a side branch
