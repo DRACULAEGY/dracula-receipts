@@ -114,13 +114,13 @@ public final class WalletSmsParser {
 
 
     private static final Pattern AMOUNT_NEAR_CURRENCY = Pattern.compile(
-            "([0-9][0-9.,\u066B\u066C]*)\s*(?:\u062c\u0646\u064a\u0647|\u062c(?!\S)|EGP|LE|L\.E)",
+            "([0-9][0-9.,\u066B\u066C]*)\\s*(?:\u062c\u0646\u064a\u0647|\u062c(?!\\S)|EGP|LE|L\\.E)",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern REFERENCE_AFTER_WORD = Pattern.compile(
-            "(?:\u0631\u0642\u0645\s*\u0627\u0644\u0639\u0645\u0644\u064a\u0629|\u0631\u0642\u0645\s*\u0627\u0644\u0645\u0631\u062c\u0639|\u0645\u0631\u062c\u0639|\u0643\u0648\u062f)\s*[:\uff1a]?\s*([0-9]{3,})",
+            "(?:\u0631\u0642\u0645\\s*\u0627\u0644\u0639\u0645\u0644\u064a\u0629|\u0631\u0642\u0645\\s*\u0627\u0644\u0645\u0631\u062c\u0639|\u0645\u0631\u062c\u0639|\u0643\u0648\u062f)\\s*[:\uff1a]?\\s*([0-9]{3,})",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern SENDER_AFTER_FROM = Pattern.compile(
-            "(?:\u0645\u0646|\u0645\u0646\s*\u0631\u0642\u0645)\s*[:\uff1a]?\s*(\+?[0-9]{8,15})",
+            "(?:\u0645\u0646|\u0645\u0646\\s*\u0631\u0642\u0645)\\s*[:\uff1a]?\\s*(\\+?[0-9]{8,15})",
             Pattern.CASE_INSENSITIVE);
 
     /** A number sitting next to a currency word, if there is one. */
