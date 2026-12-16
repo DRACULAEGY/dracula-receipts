@@ -180,7 +180,17 @@ public class SmsInboxActivity extends AppCompatActivity {
         maskedNote.setTextSize(11f);
         row.addView(maskedNote);
 
-        return row;
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(Ui.rounded(Ui.CARD, 16, this));
+        card.setPadding(Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14), Ui.dp(this, 14));
+        card.addView(row);
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        cardParams.bottomMargin = Ui.dp(this, 12);
+        card.setLayoutParams(cardParams);
+
+        return card;
     }
 
     private void copyToClipboard(String text, int toastRes) {

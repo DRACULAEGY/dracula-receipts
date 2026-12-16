@@ -24,6 +24,7 @@
     </style>
 
     <style name="AppTheme.SectionHeader" parent="">
+        <item name="android:textColor">@color/violetAccent</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/colorAccent</item>
