@@ -151,7 +151,7 @@ jobs:
           sleep 2
           adb shell am force-stop com.dracula.receipts || true
           sleep 1
-          adb shell am start -n com.dracula.receipts/.SettingsActivity || true
+          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SettingsActivity || true
           sleep 7
           { adb shell wm size || true; adb shell wm density || true; } >> shots/log.txt 2>&1
           shot 12-settings-full
@@ -218,10 +218,12 @@ jobs:
         run: |
           set -euo pipefail
           cp app/build/outputs/apk/debug/app-debug.apk dracula-receipts.apk
+          VER=$(grep -m1 'versionName' app/build.gradle | sed 's/.*"\(.*\)".*/\1/')
+          { echo "### إيصالات دراكولا $VER"; tail -n +2 RELEASE.md; } > /tmp/notes.md
           gh release delete v14 --yes --cleanup-tag || true
           gh release create v14 dracula-receipts.apk LICENSE.txt \
-            --title "إيصالات دراكولا $(grep -m1 'versionName' app/build.gradle | sed 's/.*"\(.*\)".*/\1/')" \
-            --notes-file RELEASE.md
+            --title "إيصالات دراكولا $VER" \
+            --notes-file /tmp/notes.md
 
   atomicity:
     needs: build
