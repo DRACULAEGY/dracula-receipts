@@ -147,6 +147,11 @@ jobs:
           adb shell input tap 700 767 || true
           sleep 4
           shot 04-settings
+          adb shell wm size 1080x3000 || true
+          sleep 3
+          shot 12-settings-full
+          adb shell wm size 1080x1920 || true
+          sleep 2
           adb shell input tap 129 634 || true
           sleep 2
           shot 08-switch-off
