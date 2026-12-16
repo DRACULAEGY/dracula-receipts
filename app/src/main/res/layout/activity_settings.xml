@@ -175,6 +175,7 @@
 
             <Button
                 android:id="@+id/btn_heartbeat_test"
+                android:backgroundTint="#1E1E28"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/quiet_button"
@@ -187,6 +188,7 @@
 
             <Button
                 android:id="@+id/btn_heartbeat_save"
+                android:backgroundTint="#B9A9FF"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/spacing_small"
