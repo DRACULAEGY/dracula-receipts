@@ -34,7 +34,7 @@
 
     <style name="AppTheme.HelperText" parent="">
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="android:textColor">@color/textSoft</item>
         <item name="android:lineSpacingExtra">2sp</item>
     </style>
 

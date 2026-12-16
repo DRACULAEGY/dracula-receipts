@@ -95,11 +95,11 @@ public class SmsInboxActivity extends AppCompatActivity {
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(0, 16, 0, 16);
 
-        TextView head = new TextView(this);
-        head.setText(getString(R.string.inbox_row_head, entry.sender, when(entry.at)));
-        head.setTextSize(13f);
-        head.setTypeface(Typeface.DEFAULT_BOLD);
-        row.addView(head);
+        TextView head = Ui.text(this,
+                getString(R.string.inbox_row_head, entry.sender, when(entry.at)),
+                14f, Ui.TEXT, true);
+        row.addView(head, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         TextView walletLine = new TextView(this);
         String walletName = WalletCatalog.walletFor(entry.sender, entry.body);
