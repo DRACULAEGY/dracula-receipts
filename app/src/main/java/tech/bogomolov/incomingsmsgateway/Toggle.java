@@ -69,10 +69,13 @@ public class Toggle extends CompoundButton {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int width = MeasureSpec.getSize(widthMeasureSpec);
-        int height = Math.max((int) dp(48), MeasureSpec.getSize(heightMeasureSpec));
-        if (MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.EXACTLY) {
-            width = (int) dp(TRACK_W + 24);
+        int width = (int) dp(TRACK_W + 24);
+        if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.EXACTLY) {
+            width = MeasureSpec.getSize(widthMeasureSpec);
+        }
+        int height = (int) dp(48);
+        if (MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.EXACTLY) {
+            height = MeasureSpec.getSize(heightMeasureSpec);
         }
         setMeasuredDimension(width, height);
     }
