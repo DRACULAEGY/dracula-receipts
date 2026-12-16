@@ -55,9 +55,9 @@
 
     <style name="AppTheme.Dialog" parent="Theme.MaterialComponents.Dialog.Alert">
         <item name="android:background">@color/cardBg</item>
-        <item name="colorSurface">@color/cardBg</item>
         <item name="colorPrimary">@color/violetAccent</item>
-        <item name="colorOnSurface">@color/textMuted</item>
+        <item name="colorAccent">@color/violetAccent</item>
         <item name="android:textColorPrimary">@color/textMuted</item>
+        <item name="android:textColorSecondary">@color/textMuted</item>
     </style>
 </resources>
