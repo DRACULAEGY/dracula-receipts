@@ -105,14 +105,14 @@ public final class Ui {
         android.view.ViewGroup content =
                 (android.view.ViewGroup) activity.findViewById(android.R.id.content);
         android.view.View existing = content.getChildAt(0);
-        FrameLayout bar = new FrameLayout(activity);
+        android.widget.FrameLayout bar = new android.widget.FrameLayout(activity);
         bar.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_RTL);
         bar.setBackgroundColor(SCREEN);
         bar.setPadding(dp(activity, 8), dp(activity, 10), dp(activity, 8), dp(activity, 4));
         TextView title = text(activity, activity.getString(titleRes), 19f, TEXT, true);
         title.setGravity(android.view.Gravity.CENTER);
-        FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        android.widget.FrameLayout.LayoutParams titleParams = new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT);
         titleParams.gravity = android.view.Gravity.CENTER_HORIZONTAL;
         bar.addView(title, titleParams);
         android.widget.ImageView back = icon(activity, R.drawable.ic_back,
@@ -122,17 +122,17 @@ public final class Ui {
                         activity.finish();
                     }
                 });
-        FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(
+        android.widget.FrameLayout.LayoutParams backParams = new android.widget.FrameLayout.LayoutParams(
                 dp(activity, 24), dp(activity, 24));
         backParams.gravity = android.view.Gravity.START | android.view.Gravity.TOP;
         backParams.topMargin = dp(activity, 10);
         bar.addView(back, backParams);
-        content.addView(bar, 0, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+        content.addView(bar, 0, new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT));
         if (existing != null) {
             android.view.ViewGroup.LayoutParams params = existing.getLayoutParams();
-            if (params instanceof FrameLayout.LayoutParams) {
-                ((FrameLayout.LayoutParams) params).topMargin = dp(activity, 54);
+            if (params instanceof android.widget.FrameLayout.LayoutParams) {
+                ((android.widget.FrameLayout.LayoutParams) params).topMargin = dp(activity, 54);
                 existing.setLayoutParams(params);
             }
         }
