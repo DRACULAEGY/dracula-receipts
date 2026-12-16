@@ -52,8 +52,10 @@
     <string name="label_heartbeat_section">مراقبة إن التطبيق شغال</string>
     <string name="heartbeat_info">بيبعت إشارة على رابط كل فترة، عشان خدمة مراقبة خارجية (مثل ⁦healthchecks.io⁩ أو ⁦Uptime Kuma⁩ أو ⁦cronitor⁩) تنبهك لو الموبايل وقف عن الإرسال.</string>
     <string name="label_heartbeat_enabled">شغّل المراقبة</string>
-    <string name="label_heartbeat_url">رابط المراقبة، مثال: ⁦https://example.com⁩</string>
+    <string name="label_heartbeat_url">رابط المراقبة</string>
     <string name="label_heartbeat_interval">كل كام دقيقة</string>
+    <string name="hint_heartbeat_url">⁦https://example.com⁩</string>
+    <string name="hint_heartbeat_interval">⁦60⁩</string>
     <string name="heartbeat_interval_recommendation">الأرقام الصغيرة بتكتشف الأعطال أسرع بس بتاكل بطارية وبيانات أكتر.</string>
     <string name="error_wrong_interval">لازم 1 على الأقل</string>
     <string name="heartbeat_saved_toast">اتحفظ</string>
