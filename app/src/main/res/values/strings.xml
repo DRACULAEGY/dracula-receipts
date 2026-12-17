@@ -243,8 +243,8 @@
     <string name="share_failed">مش قادر أجهز الإيصال</string>
     <string name="receipt_image_subtitle">إيصال تحويل</string>
     <string name="receipt_image_footer">صادر من إيصالات دراكولا</string>
-    <string name="menu_rules_mine">قواعدي</string>
-    <string name="rules_title">قواعدي</string>
+    <string name="menu_rules_mine">قواعد تلقائية</string>
+    <string name="rules_title">قواعد تلقائية</string>
     <string name="rules_hint">كل قاعدة ليها كلمة أو رقم مرسل، وفعل واحد. أول قاعدة تنطبق هي اللي بتشتغل.</string>
     <string name="rules_empty">مفيش قواعد لسه.</string>
     <string name="rule_add">+ إضافة قاعدة</string>
