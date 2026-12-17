@@ -112,7 +112,10 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         main.setBackgroundColor(Ui.SCREEN);
         main.addView(buildTopBar());
         main.addView(buildTodayCard());
-        main.addView(buildCustomerBar());
+        View customerBar = buildCustomerBar();
+        if (customerBar != null) {
+            main.addView(customerBar);
+        }
 
         FrameLayout summary = new FrameLayout(this);
         summary.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -234,7 +237,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
     /** While the customer view is on, one tap here turns it off. */
     private View buildCustomerBar() {
         if (!CustomerMode.isOn(this)) {
-            return new View(this);
+            return null;
         }
         TextView bar = Ui.text(this, getString(R.string.customer_bar), 14f, Ui.VIOLET, true);
         bar.setGravity(Gravity.CENTER);
