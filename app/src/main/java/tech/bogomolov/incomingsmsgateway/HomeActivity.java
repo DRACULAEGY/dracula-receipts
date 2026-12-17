@@ -185,10 +185,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         titles.setGravity(Gravity.CENTER_HORIZONTAL);
         TextView title = Ui.text(this, getString(R.string.app_name), 21f, Ui.TEXT, true);
         title.setGravity(Gravity.CENTER);
-        TextView subtitle = Ui.text(this, getString(R.string.home_all), 14f, Ui.TEXT_MUTED, false);
-        subtitle.setGravity(Gravity.CENTER);
         titles.addView(title);
-        titles.addView(subtitle);
         FrameLayout.LayoutParams titlesParams = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
         titlesParams.gravity = Gravity.CENTER_HORIZONTAL;
@@ -352,21 +349,26 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         body.addView(presetRow(R.string.period_week, range, 7));
         body.addView(presetRow(R.string.period_month, range, 30));
 
-        new AlertDialog.Builder(this, R.style.AppTheme_Dialog)
+        AlertDialog dialog = new AlertDialog.Builder(this, R.style.AppTheme_Dialog)
                 .setView(body)
-                .setNegativeButton(R.string.filter_clear, (dialog, which) -> {
+                .setNegativeButton(R.string.filter_clear, (dialogView, which) -> {
                     fromDay = 0L;
                     toDay = 0L;
                     updatePeriodButton();
                     render();
                 })
-                .setPositiveButton(R.string.filter_apply, (dialog, which) -> {
+                .setPositiveButton(R.string.filter_apply, (dialogView, which) -> {
                     fromDay = range[0];
                     toDay = range[1];
                     updatePeriodButton();
                     render();
                 })
-                .show();
+                .create();
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private View presetRow(int labelRes, final long[] range, final int days) {

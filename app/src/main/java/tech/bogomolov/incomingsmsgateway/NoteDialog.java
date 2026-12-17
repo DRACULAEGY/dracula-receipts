@@ -45,7 +45,11 @@ public final class NoteDialog {
         message.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         message.setPadding(0, Ui.dp(activity, 10), 0, Ui.dp(activity, 10));
         message.setTextIsSelectable(true);
-        body.addView(message);
+        android.widget.ScrollView messageBox = new android.widget.ScrollView(activity);
+        messageBox.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        messageBox.addView(message);
+        body.addView(messageBox, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         final EditText input = new EditText(activity);
         input.setHint(R.string.note_hint);
@@ -72,10 +76,10 @@ public final class NoteDialog {
         flagParams.topMargin = Ui.dp(activity, 8);
         body.addView(flag, flagParams);
 
-        new AlertDialog.Builder(activity, R.style.AppTheme_Dialog)
+        AlertDialog dialog = new AlertDialog.Builder(activity, R.style.AppTheme_Dialog)
                 .setView(body)
                 .setNegativeButton(R.string.btn_cancel, null)
-                .setPositiveButton(R.string.btn_save, (dialog, which) -> {
+                .setPositiveButton(R.string.btn_save, (dialogView, which) -> {
                     Ledger.Note note = new Ledger.Note();
                     note.note = input.getText() == null ? "" : input.getText().toString().trim();
                     note.withCustomer = flag.isChecked();
@@ -88,6 +92,11 @@ public final class NoteDialog {
                         after.done();
                     }
                 })
-                .show();
+                .create();
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 }
