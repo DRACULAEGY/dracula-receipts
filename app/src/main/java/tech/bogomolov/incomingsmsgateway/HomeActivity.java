@@ -441,30 +441,30 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         panel.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         panel.setBackgroundColor(Ui.CARD);
 
+        // A plain two-line header: the name, then the balance. Nothing sits beside
+        // the title, so nothing can overlap it on a narrow drawer.
         LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(Ui.dp(this, 16), Ui.dp(this, 22), Ui.dp(this, 16), Ui.dp(this, 22));
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        header.setPadding(Ui.dp(this, 18), Ui.dp(this, 24), Ui.dp(this, 18), Ui.dp(this, 18));
 
-        TextView avatar = Ui.text(this, "ل", 22f, 0xFFFFFFFF, true);
-        avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(Ui.rounded(0xFF4CAF50, 12, this));
-        header.addView(avatar, new LinearLayout.LayoutParams(Ui.dp(this, 52), Ui.dp(this, 52)));
+        TextView drawerTitle = Ui.text(this, getString(R.string.app_name), 17f, Ui.TEXT, true);
+        drawerTitle.setGravity(Gravity.RIGHT);
+        header.addView(drawerTitle);
 
-        LinearLayout who = new LinearLayout(this);
-        who.setOrientation(LinearLayout.VERTICAL);
-        who.setPadding(Ui.dp(this, 12), 0, 0, 0);
-        who.addView(Ui.text(this, getString(R.string.app_name), 16f, Ui.TEXT, true));
-        who.addView(Ui.text(this, getString(R.string.home_balance, "-"), 13f, Ui.TEXT_MUTED, false));
-        header.addView(who);
+        TextView drawerBalance = Ui.text(this,
+                getString(R.string.home_balance, "-"), 13f, Ui.TEXT_MUTED, false);
+        drawerBalance.setGravity(Gravity.RIGHT);
+        drawerBalance.setPadding(0, Ui.dp(this, 4), 0, 0);
+        header.addView(drawerBalance);
         panel.addView(header);
         panel.addView(Ui.hairline(this));
 
-        panel.addView(drawerRow(R.string.menu_review, R.drawable.ic_block, () -> {
+        panel.addView(drawerRow(R.string.menu_review, R.drawable.ic_review_list, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, ReviewActivity.class));
         }));
-        panel.addView(drawerRow(R.string.menu_cloud_receipts, R.drawable.ic_receipts, () -> {
+        panel.addView(drawerRow(R.string.menu_cloud_receipts, R.drawable.ic_cloud_receipt, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, ReceiptsActivity.class));
         }));
@@ -472,7 +472,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             drawer.closeDrawers();
             startActivity(new Intent(this, SmsInboxActivity.class));
         }));
-        panel.addView(drawerRow(R.string.label_blocked_section, R.drawable.ic_block, () -> {
+        panel.addView(drawerRow(R.string.label_blocked_section, R.drawable.ic_number_off, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, SettingsActivity.class));
         }));
@@ -485,11 +485,11 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             drawer.closeDrawers();
             startActivity(new Intent(this, MainActivity.class));
         }));
-        panel.addView(drawerRow(R.string.menu_wallets, R.drawable.ic_receipts, () -> {
+        panel.addView(drawerRow(R.string.menu_wallets, R.drawable.ic_wallet, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, WalletActivity.class));
         }));
-        panel.addView(drawerRow(R.string.menu_report, R.drawable.ic_receipts, () -> {
+        panel.addView(drawerRow(R.string.menu_report, R.drawable.ic_report, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, WeeklyActivity.class));
         }));
