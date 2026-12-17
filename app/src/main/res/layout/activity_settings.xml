@@ -488,5 +488,25 @@
             android:textColor="#F2F2F5"
             android:textColorHint="#86869A" />
 
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_wallets_section" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_wallets_off" />
+
+        <LinearLayout
+            android:id="@+id/wallet_switches"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:orientation="vertical" />
+
     </LinearLayout>
 </ScrollView>

@@ -12,6 +12,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -69,6 +70,25 @@ public class SettingsActivity extends AppCompatActivity {
         notificationsSwitch.setChecked(AppSwitches.notificationsOn(this));
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
+
+        final LinearLayout walletSwitches =
+                (LinearLayout) findViewById(R.id.wallet_switches);
+        if (walletSwitches != null) {
+            for (String wallet : WalletCatalog.names()) {
+                final String name = wallet;
+                final Toggle toggle = new Toggle(this);
+                toggle.setText(name);
+                toggle.setTextSize(15f);
+                toggle.setTextColor(Ui.TEXT);
+                toggle.setChecked(WalletChoice.isOn(this, name));
+                toggle.setOnCheckedChangeListener((button, checked) -> {
+                    WalletChoice.setOn(SettingsActivity.this, name, checked);
+                    ActivityLog.add(SettingsActivity.this, getString(R.string.log_setting,
+                            getString(R.string.settings_wallets_section) + " \u00b7 " + name));
+                });
+                walletSwitches.addView(toggle);
+            }
+        }
 
         final Toggle hideAmounts = (Toggle) findViewById(R.id.input_hide_amounts);
         if (hideAmounts != null) {

@@ -40,6 +40,22 @@ public final class WalletCatalog {
     private WalletCatalog() {
     }
 
+    /** The wallets this catalog knows, in the order it knows them. */
+    public static java.util.List<String> names() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String[] rule : TEXT_RULES) {
+            if (!out.contains(rule[1])) {
+                out.add(rule[1]);
+            }
+        }
+        for (String[] rule : SENDER_RULES) {
+            if (!out.contains(rule[1])) {
+                out.add(rule[1]);
+            }
+        }
+        return out;
+    }
+
     public static String walletFor(String sender, String body) {
         String fromSender = match(SENDER_RULES, sender);
         if (fromSender != null) {

@@ -133,6 +133,10 @@ public final class Ledger {
                 continue;
             }
             MessageItem item = new MessageItem(entry.sender, entry.body, entry.at, entry.state);
+            if (item.walletName != null && !WalletChoice.isOn(context, item.walletName)) {
+                // A wallet he turned off: its messages stay stored and stay out of every number.
+                continue;
+            }
             String reference = item.parsed.reference;
             String key = reference != null && !reference.isEmpty()
                     ? "r:" + reference
