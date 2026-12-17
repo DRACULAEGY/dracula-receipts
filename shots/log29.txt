@@ -1,0 +1,12 @@
++ echo == shots ==
+== shots ==
++ adb shell getprop ro.build.version.sdk
+29
++ ls -l shots
+total 224
+-rw-r--r-- 1 runner runner  94438 Dec 17 13:27 40-api29-customer-home.png
+-rw-r--r-- 1 runner runner      0 Dec 17 13:27 41-api29-credential.png
+-rw-r--r-- 1 runner runner      0 Dec 17 13:27 41b-api29-cancel.png
+-rw-r--r-- 1 runner runner 106505 Dec 17 13:27 42-api29-after-unlock.png
+-rw-r--r-- 1 runner runner     89 Dec 17 13:27 log29.txt
+-rw-r--r-- 1 runner runner  15435 Dec 17 13:27 ui-api29-credential.xml

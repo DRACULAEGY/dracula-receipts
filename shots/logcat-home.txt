@@ -1,0 +1,411 @@
+--------- beginning of main
+12-17 13:20:17.150  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_public_safety_messages
+12-17 13:20:17.150  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=enable_cmas_severe_threat_alerts args=null
+12-17 13:20:17.150  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_cmas_severe_threat_alerts
+12-17 13:20:17.150  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=enable_cmas_extreme_threat_alerts args=null
+12-17 13:20:17.150  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_cmas_extreme_threat_alerts
+12-17 13:20:17.150  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=enable_cmas_presidential_alerts args=null
+12-17 13:20:17.150  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_cmas_presidential_alerts
+12-17 13:20:17.150  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=enable_emergency_alerts args=null
+12-17 13:20:17.150  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_emergency_alerts
+12-17 13:20:17.150  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=enable_alert_vibrate args=null
+12-17 13:20:17.151  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_alert_vibrate
+12-17 13:20:17.151  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=receive_cmas_in_second_language args=null
+12-17 13:20:17.151  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: receive_cmas_in_second_language
+12-17 13:20:17.151  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=enable_alerts_master_toggle args=null
+12-17 13:20:17.151  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: enable_alerts_master_toggle
+12-17 13:20:17.151  1401  1415 D LegacyCellBroadcastContentProvider: call: method=get_preference name=alert_reminder_interval args=null
+12-17 13:20:17.151  1379  1379 D CellBroadcastReceiver: migrateSharedPreferenceFromLegacy: unsupported key: alert_reminder_interval
+12-17 13:20:17.151  1379  1379 D CellBroadcastReceiver: Default interval changed from 0 to 2
+12-17 13:20:17.159  1379  1379 D CellBroadcastReceiver: disable launcher activity: com.android.cellbroadcastreceiver.CellBroadcastListLauncherActivity
+12-17 13:20:17.179  1711  2507 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-17 13:20:17.182  1683  2243 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+--------- beginning of system
+12-17 13:20:17.186   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.186   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.229  1379  1379 D CellBroadcastReceiver: Start Cell Broadcast configuration for intent=ACTION_ENABLE_CHANNELS
+12-17 13:20:17.246  1301  1313 I gle.android.gms: Background young concurrent copying GC freed 92440(4792KB) AllocSpace objects, 36(1944KB) LOS objects, 37% free, 10136KB/15MB, paused 19us,14us total 415.472ms
+12-17 13:20:17.265  1301  1363 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-17 13:20:17.266  2446  3048 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-17 13:20:17.268  1057  1351 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-17 13:20:17.284  1569  2101 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10172; state: ENABLED
+12-17 13:20:17.308  1057  1057 W .gms.persistent: Long monitor contention with owner highpool[4] (3024) at java.io.InputStream android.content.res.AssetManager.openNonAsset(int, java.lang.String, int)(AssetManager.java:1027) waiters=1 in boolean android.content.res.AssetManager.isUpToDate() for 120ms
+12-17 13:20:17.334   480  2245 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 2000; state: ENABLED
+12-17 13:20:17.335   480  2245 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 2000; state: DISABLED
+12-17 13:20:17.352  2275  2275 I CarrierServices: [2] CarrierServicesImsService.onDestroy:74 CarrierServicesImsService destroyed.
+12-17 13:20:17.354  1490  1490 W ContextManagerRestartBr: Context manager broadcast triggered fence restoration
+12-17 13:20:17.357   985   985 D ImsResolver: onComplete called for name: ComponentInfo{com.google.android.ims/com.google.android.ims.services.CarrierServicesImsService} features: [{0,RCS}]
+12-17 13:20:17.360   985   985 I ImsExternalCallTracker: handleVideoCapabilitiesChanged : isVideoCapable = false
+12-17 13:20:17.364   985   985 D ImsExternalCallTracker: refreshCallPullState
+12-17 13:20:17.364   985   985 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+12-17 13:20:17.367  1490  1490 W AutoDndManagerImpl: Context manager requested to re-register fence
+12-17 13:20:17.368  1057  1057 I NearbyDiscovery: DiscoveryService created [CONTEXT service_id=265 ]
+12-17 13:20:17.372   985   985 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-17 13:20:17.374   985   985 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-17 13:20:17.382   480   514 E system_server: No package ID 7f found for ID 0x7f0805a7.
+12-17 13:20:17.382   480   514 E system_server: No package ID 7f found for ID 0x7f150421.
+12-17 13:20:17.390  1057  2236 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-17 13:20:17.395  1057  2236 W WakeLock: GCM_HB_ALARM counter does not exist
+12-17 13:20:17.402  1569  2101 W MediaProvider: isAppCloneUserPair for user 0: false
+12-17 13:20:17.409  1490  1490 W edl     : Fence recovery - Context manager restart broadcast triggered.
+12-17 13:20:17.416   480   514 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GmailWidgetProvider} won't be persisted.
+12-17 13:20:17.417   480   514 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GoogleMailWidgetProvider} won't be persisted.
+12-17 13:20:17.426   985   985 W ImsCallbackAM [0, -1]: add callback: inactive subID detected: 1
+12-17 13:20:17.426   985   985 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+12-17 13:20:17.427   985   985 I Telephony: isRttCurrentlySupported -- regular acct, hasVoiceAvailability: false
+12-17 13:20:17.427   985   985 I Telephony:  isRttSupported: false
+12-17 13:20:17.427   985   985 I Telephony:  alwaysAllowWhileRoaming: false
+12-17 13:20:17.427   985   985 I Telephony:  isRoaming: false
+12-17 13:20:17.427   985   985 I Telephony:  isOnWfc: false
+12-17 13:20:17.443  1057  1988 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360054694 windowMillis: -1 intervalMillis: 0]
+12-17 13:20:17.460  1490  1490 W ContextManagerRestarted: Context manager broadcast triggered power state fence restoration
+12-17 13:20:17.494   480   757 I Telecom : PhoneAccountRegistrar: Modify account: [ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}]: TSI.rPA@AQM
+12-17 13:20:17.497   480   757 I Telecom : CallsManager: handlePhoneAccountChanged: phoneAccount=[[X] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: ***]: TSI.rPA@AQM
+12-17 13:20:17.499   480   757 I Telecom : PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: TSI.rPA@AQM
+12-17 13:20:17.499   480   757 I Telecom : PhoneAccountRegistrar: Notifying telephony of voice service override change for 1 SIMs, hasService = false: TSI.rPA@AQM
+12-17 13:20:17.502   436   436 W libgoldfish-rild: Multi-element reporting criteria are not supported with HIDL HAL
+12-17 13:20:17.506  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1864a; boundsInParent: Rect(0, 0 - 912, 105); boundsInScreen: Rect(84, 1998 - 996, 1920); packageName: com.dracula.receipts; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.507  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1918d; boundsInParent: Rect(0, 0 - 912, 54); boundsInScreen: Rect(84, 2103 - 996, 1920); packageName: com.dracula.receipts; className: android.widget.TextView; text: تم استلام 500 ج في محفظتك انستاباي رقم العملية 482 من 01001234567; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.507  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1954e; boundsInParent: Rect(0, 0 - 996, 733); boundsInScreen: Rect(42, 2214 - 1038, 1920); packageName: com.dracula.receipts; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.507  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1e423; boundsInParent: Rect(0, 0 - 996, 733); boundsInScreen: Rect(42, 2978 - 1038, 1920); packageName: com.dracula.receipts; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.507  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@232f8; boundsInParent: Rect(0, 0 - 996, 829); boundsInScreen: Rect(42, 3742 - 1038, 1920); packageName: com.dracula.receipts; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.507  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2858e; boundsInParent: Rect(0, 0 - 996, 771); boundsInScreen: Rect(42, 4602 - 1038, 1920); packageName: com.dracula.receipts; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.507  3382  3382 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2d463; boundsInParent: Rect(0, 0 - 996, 733); boundsInScreen: Rect(42, 5404 - 1038, 1920); packageName: com.dracula.receipts; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:20:17.509  1057  3450 W .gms.persistent: Long monitor contention with owner lowpool[5] (2572) at java.lang.Object cvep.g()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14) waiters=1 in java.lang.Object cvep.g() for 289ms
+12-17 13:20:17.510  3382  3382 W AccessibilityNodeInfoDumper: Fetch time: 289ms
+12-17 13:20:17.519   480   480 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-17 13:20:17.519  1696  2225 I A       : NGA disabled due to not being eligible.
+12-17 13:20:17.520  1573  1654 I AiAiEcho: Settings cha with uri: content://settings/secure/accessibility_enabled
+12-17 13:20:17.521  1573  1958 I AiAiEcho: Predicting[0]: 
+12-17 13:20:17.521  1573  1958 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-17 13:20:17.522  1573  1958 I AiAiEcho: Predicting[0]: 
+12-17 13:20:17.522  1573  1958 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-17 13:20:17.522  1573  1958 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-17 13:20:17.522  1573  1958 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-17 13:20:17.522  1573  1958 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-17 13:20:17.523  1573  1958 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+--------- beginning of kernel
+12-17 13:20:17.734     0     0 I binder  : release 3206:3206 transaction 113710 out, still active
+12-17 13:20:17.532  3382  3382 D AndroidRuntime: Shutting down VM
+12-17 13:20:17.740     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-17 13:20:17.552   763   774 I ssioncontroller: Background concurrent copying GC freed 63843(3629KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4206KB/8412KB, paused 15us,6us total 208.284ms
+12-17 13:20:17.560  1057  1057 W ChimeraUtils: Module com.google.android.gms.nearby missing resource null(0)
+12-17 13:20:17.571  1490  1490 W PowerStateManagerImpl: Context manager requested to re-register fence
+12-17 13:20:17.575  1301  3153 I Ads     : Parental control value is stale. Refreshing.
+12-17 13:20:17.575  1301  3153 W Ads     : Play store is not installed or the service for parental controls is not available.
+12-17 13:20:17.576  1301  3153 I Ads     : Initialized AdMob in container 23.18.18 (190800-535401451)
+12-17 13:20:17.578   480  1081 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10174; state: DISABLED
+12-17 13:20:17.592  1450  1450 I DialerLegacyVoicemailNotificationReceiver: com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver.onReceive:101 received legacy voicemail notification
+12-17 13:20:17.593  1450  1450 I DialerBroadcastReceiverStrategyImpl: com.android.dialer.broadcastreceiverstrategy.impl.BroadcastReceiverStrategyImpl.backgroundThenInlineThenForeground:76 try doing work using a background service
+12-17 13:20:17.596  1450  1826 I DialerLegacyVoicemailNotificationReceiver: com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver.lambda$handleNotification$0:129 isRefresh: true
+12-17 13:20:17.596  1450  1826 I DialerLegacyVoicemailNotificationReceiver: com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver.lambda$handleNotification$0:150 clearing notification
+12-17 13:20:17.596  1450  1826 I DialerLegacyVoicemailNotifier: com.android.dialer.app.calllog.LegacyVoicemailNotifier.cancelNotification:217 enter
+12-17 13:20:17.597   480  1081 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.597   480  1081 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.601  1450  1450 I DialerMwiReceiver: com.android.dialer.voicemail.service.receivers.MwiReceiver.onReceive:76 Received ACTION_SHOW_VOICEMAIL_NOTIFICATION
+12-17 13:20:17.602  1450  1450 I DialerBroadcastReceiverStrategyImpl: com.android.dialer.broadcastreceiverstrategy.impl.BroadcastReceiverStrategyImpl.backgroundThenInlineThenForeground:76 try doing work using a background service
+12-17 13:20:17.604  1450  1450 I DialerLegacyVoicemailNotificationReceiver: com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver.onReceive:101 received legacy voicemail notification
+12-17 13:20:17.605  1450  1450 I DialerBroadcastReceiverStrategyImpl: com.android.dialer.broadcastreceiverstrategy.impl.BroadcastReceiverStrategyImpl.backgroundThenInlineThenForeground:76 try doing work using a background service
+12-17 13:20:17.609  1450  1450 I DialerMwiReceiver: com.android.dialer.voicemail.service.receivers.MwiReceiver.onReceive:76 Received ACTION_SHOW_VOICEMAIL_NOTIFICATION
+12-17 13:20:17.609  1450  1450 I DialerBroadcastReceiverStrategyImpl: com.android.dialer.broadcastreceiverstrategy.impl.BroadcastReceiverStrategyImpl.backgroundThenInlineThenForeground:76 try doing work using a background service
+12-17 13:20:17.623  1450  1826 I DialerLegacyVoicemailNotificationReceiver: com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver.lambda$handleNotification$0:129 isRefresh: true
+12-17 13:20:17.623  1450  1826 I DialerLegacyVoicemailNotificationReceiver: com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver.lambda$handleNotification$0:150 clearing notification
+12-17 13:20:17.623  1450  1826 I DialerLegacyVoicemailNotifier: com.android.dialer.app.calllog.LegacyVoicemailNotifier.cancelNotification:217 enter
+12-17 13:20:17.625   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.625   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.659  1057  1057 W ChimeraUtils: Module com.google.android.gms.nearby missing resource null(0)
+12-17 13:20:17.689   480  1081 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.690   480  1081 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.733   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.733   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.737  1057  1057 D BluetoothAdapter: registerBluetoothConnectionCallback()
+12-17 13:20:17.739  1057  1057 I NearbyShared: BTConnStateMgr: BluetoothConnectionCallback registered.
+12-17 13:20:17.747   480   514 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GmailWidgetProvider} won't be persisted.
+12-17 13:20:17.752  1057  1057 I NearbyFastPair: NearbyAppHelper: Check Mainline Tethering module version code. [CONTEXT service_id=265 ]
+12-17 13:20:17.755  1057  1057 I NearbyFastPair: NearbyAppHelper: Tethering package version code: 331711040 [CONTEXT service_id=265 ]
+12-17 13:20:17.766   480  2245 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1222 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3085 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1616 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:492 android.os.Binder.execTransactInternal:1280 
+12-17 13:20:17.767   480   515 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{54dbe89 762:com.android.systemui/u0a157} (pid=762, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-17 13:20:17.768   480  2245 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3089 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1616 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:492 
+12-17 13:20:17.768   480   515 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{54dbe89 762:com.android.systemui/u0a157} (pid=762, uid=10157) requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-17 13:20:17.768   480  2245 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3096 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1616 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:492 
+12-17 13:20:17.769   480   515 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{54dbe89 762:com.android.systemui/u0a157} (pid=762, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-17 13:20:17.769   480  2245 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastServiceStateChanged:3100 com.android.server.TelephonyRegistry.notifyServiceStateForPhoneId:1616 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:492 
+12-17 13:20:17.771   985   985 D ServiceStateProvider: subId=1
+12-17 13:20:17.773   480   514 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.gm/com.google.android.gm.widget.GoogleMailWidgetProvider} won't be persisted.
+12-17 13:20:17.778  1057  1351 I NearbyFastPair: DynamicSupportModule: onSupportStateUpdate start [CONTEXT service_id=265 ]
+12-17 13:20:17.778  1057  1351 I NearbyFastPair: DynamicSupportModule: onSupportStateUpdate end [CONTEXT service_id=265 ]
+12-17 13:20:17.780  1057  1351 I NearbyFastPair: DynamicSupportModule: onSupportStateUpdate start [CONTEXT service_id=265 ]
+12-17 13:20:17.781  1057  1351 I NearbyFastPair: DynamicSupportModule: onSupportStateUpdate end [CONTEXT service_id=265 ]
+12-17 13:20:17.782  1057  3461 I NearbyDiscovery: FastPair: HeadsetPieceImage, grant permission files:0 [CONTEXT service_id=265 ]
+12-17 13:20:17.783  1057  3461 I NearbyDiscovery: FastPairController: Skip event stream initialization, fast pair is disabled [CONTEXT service_id=265 ]
+12-17 13:20:17.786   985   985 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.messaging
+12-17 13:20:17.796   985   985 D ImsResolver: maybeAddedImsService, packageName: com.google.android.as
+12-17 13:20:17.797   762   762 D GlobalActionsDialogLite: Service changed before actions created
+12-17 13:20:17.797   762   762 D GlobalActionsDialogLite: Service changed before actions created
+12-17 13:20:17.801  1301  3153 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.appintegrity, using defaults.
+12-17 13:20:17.815  1301  3153 W AppIntegrityRulePusher: Successfully pushed ruleset prod_rule_set_version_23 to AIC.
+12-17 13:20:17.820   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.820   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.822   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.822   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.823  1057  1065 I .gms.persistent: Background young concurrent copying GC freed 138296(6670KB) AllocSpace objects, 14(728KB) LOS objects, 38% free, 10MB/17MB, paused 52.695ms,16us total 265.173ms
+12-17 13:20:17.823  1301  3422 I NearbyFastPair: onInitRuntimeState isEnableWearableListener: false [CONTEXT service_id=265 ]
+12-17 13:20:17.824   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.824   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.825   480   881 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.825   480   881 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.828  1301  2049 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-17 13:20:17.829  1444  1857 I SP      : <==== Finishing job {m:b:u:l, fg}, 5399 ms. elapsed since start
+12-17 13:20:17.831  1444  1857 I SuperpacksForegroundTaskService: SuperpacksForegroundTaskService.finishJob():54 SuperpacksForegroundTaskService.finishJob()
+12-17 13:20:17.837  1444  1857 I SP      : Download stopped: delight:main_en_us_2022101700_1, succeeded foreground, size: 6139560
+12-17 13:20:17.842  1444  1857 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 2 candidates
+12-17 13:20:17.843   956  1247 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-17 13:20:17.846   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.846   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.846   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.846   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.846   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.847   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.847   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.847   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.847   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.847   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.848   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.848   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.848   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.848   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.849   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.849   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.849   480  2297 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.849   480  2297 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.850   480  2297 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10107; state: DISABLED
+12-17 13:20:17.850  1301  2049 I NearbyDiscovery: Trigger rescan contextual cards [CONTEXT service_id=265 ]
+12-17 13:20:17.853  1444  1444 I SpBackgroundTask: SuperpacksBackgroundJobService.onStartJob():23 onStartJob: android.app.job.JobParameters@c7d19f8
+12-17 13:20:17.854  1444  1444 I SP      : ====> Starting job {m:b:u:l, bg}
+12-17 13:20:17.863  1444  1857 I SP      : Scheduling: download stopped, 0 started, 0 paused, 2 scheduled, 2 pending: emoticon_content_description:7a635888cb828dfa2fc744b7b9b50f04 * {m:b:u:l, bg}, content_cache:3514c1e9a5c7d614d5646bd12032bfa6 * {m:b:u:l, bg}
+12-17 13:20:17.863   985  1013 W System  : A resource failed to call AbstractCursor.close. 
+12-17 13:20:17.863   985  1013 W System  : A resource failed to call AbstractCursor.close. 
+12-17 13:20:17.864   985  1013 W System  : A resource failed to call AbstractCursor.close. 
+12-17 13:20:17.867   985   985 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gm
+12-17 13:20:17.868   763   937 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-17 13:20:17.883  1301  3449 I NearbySharing: Runtime state initialization complete. Sharing is enabled. [CONTEXT service_id=194 ]
+12-17 13:20:17.884  1301  2048 I NearbySharing: onBindSlice failed since shareTargets is empty [CONTEXT service_id=194 ]
+12-17 13:20:17.884  1301  2048 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-17 13:20:17.890  1444  1857 I SP      : Scheduling: job start ({m:b:u:l, bg}), 2 started, 0 paused, 0 scheduled, 2 pending: emoticon_content_description:7a635888cb828dfa2fc744b7b9b50f04 @ * {m:b:u:l, bg}, content_cache:3514c1e9a5c7d614d5646bd12032bfa6 @ * {m:b:u:l, bg}
+12-17 13:20:17.891  1444  1857 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/en.binaryproto to 7a635888cb828dfa2fc744b7b9b50f04.fetched (constraints: m:b:u:l)
+12-17 13:20:17.891  1444  1857 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/contentcache/202010191648/emoji2expr.pb to 3514c1e9a5c7d614d5646bd12032bfa6.fetched (constraints: m:b:u:l)
+12-17 13:20:17.895  1444  1753 I SuperDelight: SuperDelightUnpacker$UnpackCancellableTask.execute():102 UnpackCancellableTask#execute(): fst-decompress /data/user/0/com.google.android.inputmethod.latin/files/superpacks/delight/main_en_us_2022101700_1.staged
+12-17 13:20:17.908   985   985 I RemoteVvmTaskManager: Binding to ComponentInfo{com.google.android.dialer/com.android.voicemail.impl.DialerVisualVoicemailService}
+12-17 13:20:17.927  1301  1301 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mdh.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-17 13:20:17.927  1301  1301 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mdh.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-17 13:20:17.950   985   985 D ImsResolver: maybeAddedImsService, packageName: com.google.android.apps.wellbeing
+12-17 13:20:17.951   985   985 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-17 13:20:17.952   283  3469 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10135 0}
+12-17 13:20:17.956   283  3470 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 13:20:17.956   283  3470 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x765604b139d0
+12-17 13:20:17.956   283  3470 I resolv  : doQuery: rcode=0, ancount=8, return value=257
+12-17 13:20:17.960  1057  2236 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-17 13:20:17.960  1057  2236 W WakeLock: GCM_HB_ALARM counter does not exist
+12-17 13:20:17.962   480   701 D ConnectivityService: reportNetworkConnectivity(100, false) by 10120
+12-17 13:20:17.965  1301  3422 I NearbyFastPair: FastPairInitIntentOperation: check the Footprints sync tasks. [CONTEXT service_id=265 ]
+12-17 13:20:17.965   283  3471 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 13:20:17.965   283  3471 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7655f4b113d0
+12-17 13:20:17.965   283  3471 I resolv  : doQuery: rcode=0, ancount=8, return value=161
+12-17 13:20:17.966  1444  3468 D TrafficStats: tagSocket(115) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setUseSessionTickets(Z)V (max-target-q, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setHostname(Ljava/lang/String;)V (max-target-q, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setAlpnProtocols([B)V (max-target-q,core-platform-api, reflection, denied)
+12-17 13:20:17.971  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setAlpnProtocols([B)V (max-target-q, reflection, denied)
+12-17 13:20:17.972  1301  3422 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_PERIODIC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-17 13:20:17.972  1301  3422 I NearbyFastPair: TSS cancel footprints recon sync [CONTEXT service_id=265 ]
+12-17 13:20:17.973  1301  3422 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_RECON_SYNC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-17 13:20:17.973  1057  3450 I GmsCoreVoilaTileGrpc: grpc compression enabled: gzip
+12-17 13:20:17.975   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.975   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.977  1057  1057 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.tron.metrics, using defaults.
+12-17 13:20:17.985   480   881 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.985   480   881 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.987  1301  3422 I SmsRetrieverModuleInitI: enable sms code autofill feature components
+12-17 13:20:17.987   480   881 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.987   480   881 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.988   480   881 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.988   480   881 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.988  1301  3422 I SmsRetrieverModuleInitI: enable sms code browser feature components
+12-17 13:20:17.988   480   881 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.988   480   881 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.992   480   881 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.992   480   881 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.993   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.993   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:17.993   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:17.993   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.018   480   740 I SdkSandboxManager: Reconciling sdk data package directories for 0
+12-17 13:20:18.025  1057  2572 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-17 13:20:18.060  1301  3422 I RecoverableKeyStoreGms: [RecoverableKeyStoreGmsInitOperation] Initializing auth_folsom
+12-17 13:20:18.061  1301  3422 W RecoverableKeyStoreGms: [RecoverableKeyStoreGmsInitOperation] Cannot initialize the RecoverableKeyStoreGms module - Android ID has not yet been set! [CONTEXT service_id=172 ]
+12-17 13:20:18.075  1301  3422 I Auth    : [AuthManaged, AuthManagedModuleInitIntentOperation] enabling com.google.android.gms.auth.managed.ui.EmmActivity
+12-17 13:20:18.075   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.075   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.075  1301  3422 I Auth    : [AuthManaged, AuthManagedModuleInitIntentOperation] enabling com.google.android.gms.auth.managed.ui.PhoneskyDpcInstallActivity
+12-17 13:20:18.075   480   936 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.075   480   936 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.080   480   936 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10104; state: DISABLED
+12-17 13:20:18.080   480   936 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10104; state: DISABLED
+12-17 13:20:18.094  1301  1301 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mdh.service.listener.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-17 13:20:18.094  1301  1301 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mdh.service.listener.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-17 13:20:18.098   935  2673 D NetworkMonitor/100: Forcing reevaluation for UID 10120. Dns signal count: 0
+12-17 13:20:18.100  1301  3449 I constellation: [sim_state_checker] Handling intent Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-17 13:20:18.108   935   944 I rkstack.process: Background concurrent copying GC freed 63574(3388KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2546KB/5092KB, paused 30us,7us total 251.732ms
+12-17 13:20:18.141   480  1919 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{network{101}  handle{437197393933}  ni{MOBILE[HSPA] CONNECTING extra: epc.tmobile.com} created=2026-12-17T13:20:18.141Z Score(Policies :  ; KeepConnected : 0)   lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=14Kbps LinkDnBandwidth>=14Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=4}
+12-17 13:20:18.144  1301  3422 W Auth    : [AuthManaged, SettingsSecurityDeviceOwnerChimeraActivity] device owner: n/a
+12-17 13:20:18.145   283   323 I netd    : getFwmarkForNetwork(101) -> {MarkMaskParcel{mark: 101, mask: 65535}} <0.00ms>
+12-17 13:20:18.150   480  1919 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-17 13:20:18.151   480   480 E MboOceController: onDataConnectionStateChanged unexpected State: 1
+12-17 13:20:18.152  1301  3422 I Auth    : [AuthManaged, AuthManagedModuleInitIntentOperation] disabling com.google.android.gms.auth.managed.ui.SettingsSecurityDeviceOwnerActivity
+12-17 13:20:18.152   480   694 E WifiDataStall: onDataConnectionStateChanged unexpected State: 1
+12-17 13:20:18.152  1301  1301 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-17 13:20:18.152  1301  1301 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-17 13:20:18.369     0     0 I 8021q   : adding VLAN 0 to HW filter on device eth0
+12-17 13:20:18.177   480  1919 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.177   480  1919 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.177  1301  1301 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-17 13:20:18.184   985   985 D ImsResolver: maybeAddedImsService, packageName: com.dracula.receipts
+12-17 13:20:18.216  1057  3450 W .gms.persistent: Long monitor contention with owner GoogleApiHandler (1349) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor) for 211ms
+12-17 13:20:18.226  1301  1301 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.findmydevice.spot.service.management.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-17 13:20:18.226  1301  1301 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.findmydevice.spot.service.management.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-17 13:20:18.230   480   885 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.230   480   885 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.233  1301  3476 W ChimeraUtils: Module com.google.android.gms.auth_authzen__phone missing resource null(0)
+12-17 13:20:18.237  1301  1301 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.findmydevice.spot.service.locationreport.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-17 13:20:18.237  1301  1301 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.findmydevice.spot.service.locationreport.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-17 13:20:18.238  1301  3476 I Authzen : [AuthZenEventHandler] Handling event: com.google.android.chimera.IntentOperation.NEW_MODULE
+12-17 13:20:18.238  1301  3476 E Authzen : [AuthZenEventHandler] unknown action: com.google.android.chimera.IntentOperation.NEW_MODULE
+12-17 13:20:18.238  1301  3422 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Updating password complexity components state.
+12-17 13:20:18.238  1301  3422 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-17 13:20:18.238   480   936 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.238   480   936 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.239  1301  3422 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-17 13:20:18.241   480   936 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.241   480   936 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.242  1301  3422 I Auth    : [AuthManaged, AuthManagedModuleInitIntentOperation] enabling com.google.android.gms.auth.managed.ui.EmmActivity
+12-17 13:20:18.242  1301  3422 I Auth    : [AuthManaged, AuthManagedModuleInitIntentOperation] enabling com.google.android.gms.auth.managed.ui.PhoneskyDpcInstallActivity
+12-17 13:20:18.242  1301  3422 W Auth    : [AuthManaged, SettingsSecurityDeviceOwnerChimeraActivity] device owner: n/a
+12-17 13:20:18.242  1301  3422 I Auth    : [AuthManaged, AuthManagedModuleInitIntentOperation] disabling com.google.android.gms.auth.managed.ui.SettingsSecurityDeviceOwnerActivity
+12-17 13:20:18.242  1301  3422 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Updating password complexity components state.
+12-17 13:20:18.242  1301  3422 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-17 13:20:18.242  1301  3422 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-17 13:20:18.252  1057  2572 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-17 13:20:18.257   480   701 D ConnectivityService: [101 CELLULAR] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-17 13:20:18.257   985   985 I ImsResolver: Binding ImsService: ComponentInfo{com.google.android.ims/com.google.android.ims.services.CarrierServicesImsService} with features: [{s=0, f=RCS}]
+12-17 13:20:18.257   985   985 I ImsServiceController: Granting Runtime permissions to:ComponentInfo{com.google.android.ims/com.google.android.ims.services.CarrierServicesImsService}
+12-17 13:20:18.263   480   881 I DefaultPermGrantPolicy: Granting permissions to enabled ImsServices for user:0
+12-17 13:20:18.263   480   881 W DefaultPermGrantPolicy: Permission not found: android.permission.ADD_VOICEMAIL
+12-17 13:20:18.263   480   881 W DefaultPermGrantPolicy: Permission not found: com.google.android.apps.messaging.services.ACCESS_JIBESERVICE
+12-17 13:20:18.266   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.266   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.268   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.268   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.272   480   881 W DefaultPermGrantPolicy: Permission not found: android.permission.ADD_VOICEMAIL
+12-17 13:20:18.273   480   881 W DefaultPermGrantPolicy: Permission not found: com.google.android.apps.messaging.services.ACCESS_JIBESERVICE
+12-17 13:20:18.273   480  2231 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.273   480  2231 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.274   480   881 W DefaultPermGrantPolicy: Permission not found: android.permission.ADD_VOICEMAIL
+12-17 13:20:18.274   480   881 W DefaultPermGrantPolicy: Permission not found: com.google.android.apps.messaging.services.ACCESS_JIBESERVICE
+12-17 13:20:18.275   480   881 W DefaultPermGrantPolicy: Permission not found: android.permission.ADD_VOICEMAIL
+12-17 13:20:18.277   480   881 W DefaultPermGrantPolicy: Permission not found: com.google.android.apps.messaging.services.ACCESS_JIBESERVICE
+12-17 13:20:18.277   480   881 W DefaultPermGrantPolicy: Permission not found: android.permission.ADD_VOICEMAIL
+12-17 13:20:18.278   480   881 W DefaultPermGrantPolicy: Permission not found: com.google.android.apps.messaging.services.ACCESS_JIBESERVICE
+12-17 13:20:18.279   985   985 I ImsServiceController: Binding ImsService:ComponentInfo{com.google.android.ims/com.google.android.ims.services.CarrierServicesImsService}
+12-17 13:20:18.289   762   781 I ndroid.systemui: Background young concurrent copying GC freed 222550(11MB) AllocSpace objects, 2(40KB) LOS objects, 45% free, 13MB/23MB, paused 27us,25us total 142.519ms
+12-17 13:20:18.289  2275  2275 I CarrierServices: [2] CarrierServicesImsService.onCreate:43 CarrierServicesImsService created.
+12-17 13:20:18.290   935  3486 D TrafficStats: tagSocket(77) with statsTag=0xffffff81, statsUid=-1
+12-17 13:20:18.291  2275  2275 I ImsService: ImsService Bound.
+12-17 13:20:18.291   935  3486 D TrafficStats: tagSocket(77) with statsTag=0xffffff81, statsUid=-1
+12-17 13:20:18.293   480  1081 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-17 13:20:18.295   480   500 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@96b2067
+12-17 13:20:18.295   935  3487 D TrafficStats: tagSocket(99) with statsTag=0xffffff81, statsUid=-1
+12-17 13:20:18.295  1057  1349 W GmsClient: unable to connect to service: com.google.android.gms.home.service.START on com.google.android.gms
+12-17 13:20:18.296   956  1281 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-17 13:20:18.296   956  1281 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+12-17 13:20:18.297   283  3491 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 13:20:18.298   283  3491 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7655e4b0d490
+12-17 13:20:18.308   935  3481 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal https urls to [https://www.google.com/generate_204]
+12-17 13:20:18.313   283  3490 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 13:20:18.314   283  3490 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x765604b12310
+12-17 13:20:18.315   935  3487 D TrafficStats: tagSocket(99) with statsTag=0xffffff81, statsUid=-1
+12-17 13:20:18.316   283  3492 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 13:20:18.316   283  3492 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7655d4b05b70
+12-17 13:20:18.318   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.318   283  3493 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-17 13:20:18.318   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.318   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.319   283  3493 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7655d4b06350
+12-17 13:20:18.321   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.324   480   757 D CompatibilityChangeReporter: Compat change id reported: 181658987; UID 1000; state: ENABLED
+12-17 13:20:18.328   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.329   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.329  1057  1349 I NearbySharing: A new client has bound to the NearbySharingService ClientBridge for calling package com.google.android.gms [CONTEXT service_id=194 ]
+12-17 13:20:18.335  1301  1301 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-17 13:20:18.335  1301  1301 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-17 13:20:18.347   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.348  1057  1351 I NearbySharing: Not allowed to auto turn on device settings. [CONTEXT service_id=194 ]
+12-17 13:20:18.348  1057  1351 I NearbySharing: A ReceiveSurface(BACKGROUND) has been registered [CONTEXT service_id=194 ]
+12-17 13:20:18.355   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.357  1301  3449 I AutofillModuleInitInten: AutofillModuleInitIntentOperation onInitRuntimeState(12) [CONTEXT service_id=177 ]
+12-17 13:20:18.370   480  2245 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.370   480  2245 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.371   480   936 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.371   480   936 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.371   480   936 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.371   480   936 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.372   935  3481 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal http urls to [http://connectivitycheck.gstatic.com/generate_204]
+12-17 13:20:18.372   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.372   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.372   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.372   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.373   935  3481 D NetworkMonitor/101: checkAndRenewResourceConfig: update captive portal fallback urls to[http://www.google.com/gen_204, http://play.googleapis.com/generate_204]
+12-17 13:20:18.373   935  3481 D NetworkMonitor: Starting on network 101 with capport HTTPS URL [https://www.google.com/generate_204] and HTTP URL [http://connectivitycheck.gstatic.com/generate_204]
+12-17 13:20:18.373   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.373   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.374  1057  1057 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360055633 windowMillis: -1 intervalMillis: 0]
+12-17 13:20:18.374   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.374   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.375   480   757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-17 13:20:18.375   480   757 D PackageManager: Clear ephemeral installer activity
+12-17 13:20:18.383  1057  1057 I NearbySharing: ReceiveSurfaceService started [CONTEXT service_id=194 ]
+12-17 13:20:18.385   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.386   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.387   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.388   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.388   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.389   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.390   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.390   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.397   935  3486 D NetworkMonitor/100: PROBE_DNS www.google.com 106ms OK 142.251.153.119,142.251.150.119,142.251.156.119,142.251.152.119,142.251.157.119,142.251.151.119,142.251.154.119,142.251.155.119,2001:4860:4828:7700::,2001:4860:4827:7700::,2001:4860:482c:7700::,2001:4860:4826:7700::,2001:4860:482d:7700::,2001:4860:482a:7700::,2001:4860:482b:7700::,2001:4860:4829:7700::
+12-17 13:20:18.397   935   935 D TrafficStats: tagSocket(77) with statsTag=0xffffffff, statsUid=-1
+12-17 13:20:18.401  1057  1345 I NearbyDiscovery: FastPair: backfillHasWatchPaired, set to false [CONTEXT service_id=265 ]
+12-17 13:20:18.412   480   514 D OomAdjuster: Not killing cached processes
+12-17 13:20:18.413   985   985 W ImsCallbackAM [0, -1]: add callback: inactive subID detected: 1
+12-17 13:20:18.413   985   985 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+12-17 13:20:18.415   985   985 I Telephony: isRttCurrentlySupported -- regular acct, hasVoiceAvailability: false
+12-17 13:20:18.415   985   985 I Telephony:  isRttSupported: false
+12-17 13:20:18.415   985   985 I Telephony:  alwaysAllowWhileRoaming: false
+12-17 13:20:18.415   985   985 I Telephony:  isRoaming: false
+12-17 13:20:18.415   985   985 I Telephony:  isOnWfc: false
+12-17 13:20:18.416   283  3499 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-17 13:20:18.422  1450  1450 I DialerDialerVisualVoicemailService: com.android.voicemail.impl.DialerVisualVoicemailService.onCellServiceConnected:73 onCellServiceConnected [CONTEXT enable_persistent_logger=true ]
+12-17 13:20:18.423   283  3500 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-17 13:20:18.423   283  3500 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x765604b12310
+12-17 13:20:18.423   283  3500 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-17 13:20:18.445   283  3501 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-17 13:20:18.445   283  3501 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7655e4b0d490
+12-17 13:20:18.445   283  3501 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-17 13:20:18.446   935  3486 D TrafficStats: tagSocket(100) with statsTag=0xffffff81, statsUid=-1
+12-17 13:20:18.447  1450  1680 I DialerSimPhoneAccountRecords: com.android.voicemail.dualsim.impl.SimPhoneAccountRecords.getExistingPhoneAccountAtSlot:107 No existing phoneAccount at slot: 0
+12-17 13:20:18.457  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->getAlpnSelectedProtocol()[B (max-target-q,core-platform-api, reflection, denied)
+12-17 13:20:18.457  1444  3468 W putmethod.latin: Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->getAlpnSelectedProtocol()[B (max-target-q, reflection, denied)
+12-17 13:20:18.477   935  3486 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=80ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Thu, 17 Dec 2026 13:20:18 GMT], X-Android-Received-Millis=[1797513618477], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797513618471]}

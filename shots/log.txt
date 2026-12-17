@@ -1,0 +1,48 @@
++ echo == shots ==
+== shots ==
++ adb shell wm size
+Physical size: 320x640
+Override size: 1080x1920
++ adb shell wm density
+Physical density: 160
+Override density: 420
++ ls -l shots
+total 4708
+-rw-r--r-- 1 runner runner 166060 Dec 17 13:20 01-home.png
+-rw-r--r-- 1 runner runner 144038 Dec 17 13:20 02-note-dialog.png
+-rw-r--r-- 1 runner runner 145935 Dec 17 13:20 03-confirm-dialog.png
+-rw-r--r-- 1 runner runner 167946 Dec 17 13:20 04-search-filters.png
+-rw-r--r-- 1 runner runner 170699 Dec 17 13:20 05-filter-done.png
+-rw-r--r-- 1 runner runner 108920 Dec 17 13:20 06-period-dialog.png
+-rw-r--r-- 1 runner runner 148089 Dec 17 13:20 07-drawer.png
+-rw-r--r-- 1 runner runner 127333 Dec 17 13:20 08-review.png
+-rw-r--r-- 1 runner runner  73400 Dec 17 13:21 15-report.png
+-rw-r--r-- 1 runner runner 172602 Dec 17 13:22 16-settings-alert.png
+-rw-r--r-- 1 runner runner 174880 Dec 17 13:22 16b-settings-backup.png
+-rw-r--r-- 1 runner runner 182663 Dec 17 13:22 16c-settings-controls.png
+-rw-r--r-- 1 runner runner 169771 Dec 17 13:22 16d-backup-password.png
+-rw-r--r-- 1 runner runner  65862 Dec 17 13:21 17-log.png
+-rw-r--r-- 1 runner runner  55223 Dec 17 13:21 18-rules.png
+-rw-r--r-- 1 runner runner 182663 Dec 17 13:22 19-settings-pin.png
+-rw-r--r-- 1 runner runner  93619 Dec 17 13:22 20-rule-add.png
+-rw-r--r-- 1 runner runner 182663 Dec 17 13:22 21-settings-wallets.png
+-rw-r--r-- 1 runner runner 183031 Dec 17 13:23 22-settings-customer.png
+-rw-r--r-- 1 runner runner 183192 Dec 17 13:23 22b-customer-on.png
+-rw-r--r-- 1 runner runner 143518 Dec 17 13:23 23-home-customer.png
+-rw-r--r-- 1 runner runner 187079 Dec 17 13:23 24-home-after-exit.png
+-rw-r--r-- 1 runner runner 143518 Dec 17 13:23 25-no-menu-customer.png
+-rw-r--r-- 1 runner runner 143518 Dec 17 13:23 26-card-tap-customer.png
+-rw-r--r-- 1 runner runner 187003 Dec 17 13:23 27-exit-no-lock.png
+-rw-r--r-- 1 runner runner 111211 Dec 17 13:23 28-exit-passcode.png
+-rw-r--r-- 1 runner runner 152944 Dec 17 13:24 29-exit-wrong.png
+-rw-r--r-- 1 runner runner 164194 Dec 17 13:24 30-exit-right.png
+-rw-r--r-- 1 runner runner  83827 Dec 17 13:24 31-one-receipt.png
+-rw-r--r-- 1 runner runner 164194 Dec 17 13:24 32-one-exit.png
+-rw-r--r-- 1 runner runner  81334 Dec 17 13:24 32-one-passcode.png
+-rw-r--r-- 1 runner runner 143056 Dec 17 13:24 33-one-fallback.png
+-rw-r--r-- 1 runner runner    180 Dec 17 13:24 log.txt
+-rw-r--r-- 1 runner runner  63771 Dec 17 13:20 logcat-home.txt
+-rw-r--r-- 1 runner runner  20153 Dec 17 13:23 ui-customer-home.xml
+-rw-r--r-- 1 runner runner   5809 Dec 17 13:24 ui-exit-passcode.xml
+-rw-r--r-- 1 runner runner  20153 Dec 17 13:23 ui-home-customer.xml
+-rw-r--r-- 1 runner runner  22273 Dec 17 13:20 ui-home.xml
