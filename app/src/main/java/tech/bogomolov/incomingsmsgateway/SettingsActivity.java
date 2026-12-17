@@ -70,6 +70,93 @@ public class SettingsActivity extends AppCompatActivity {
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
 
+        final EditText capInput = (EditText) findViewById(R.id.input_daily_cap);
+        if (capInput != null) {
+            double savedCap = Alerts.dailyCap(this);
+            if (savedCap > 0d) {
+                capInput.setText(WalletBook.Entry.format(savedCap));
+            }
+            capInput.addTextChangedListener(new SettingsFieldWatcher(this, getString(R.string.settings_cap_section)) {
+                @Override
+                public void onValue(String raw) {
+                    double before = Alerts.dailyCap(SettingsActivity.this);
+                    double value = 0d;
+                    if (!raw.isEmpty()) {
+                        try {
+                            value = Double.parseDouble(raw);
+                        } catch (NumberFormatException ignored) {
+                            return;
+                        }
+                    }
+                    Alerts.setDailyCap(SettingsActivity.this, value);
+                    if (Math.abs(value - before) > 0.001d) {
+                        ActivityLog.add(SettingsActivity.this, getString(R.string.log_setting,
+                                getString(R.string.settings_cap_section)));
+                    }
+                }
+            });
+        }
+
+        final EditText quietFromInput = (EditText) findViewById(R.id.input_quiet_from);
+        final EditText quietToInput = (EditText) findViewById(R.id.input_quiet_to);
+        if (quietFromInput != null) {
+            if (Alerts.quietFrom(this) >= 0) {
+                quietFromInput.setText(String.valueOf(Alerts.quietFrom(this)));
+            }
+        }
+        if (quietToInput != null) {
+            if (Alerts.quietTo(this) >= 0) {
+                quietToInput.setText(String.valueOf(Alerts.quietTo(this)));
+            }
+        }
+        android.text.TextWatcher quietWatcher = new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                int before = Alerts.quietFrom(SettingsActivity.this) * 100
+                        + Math.max(0, Alerts.quietTo(SettingsActivity.this));
+                int from = -1;
+                int to = -1;
+                try {
+                    String rawFrom = quietFromInput == null || quietFromInput.getText() == null
+                            ? "" : quietFromInput.getText().toString().trim();
+                    if (!rawFrom.isEmpty()) {
+                        from = Integer.parseInt(rawFrom);
+                    }
+                } catch (NumberFormatException ignored) {
+                    from = -1;
+                }
+                try {
+                    String rawTo = quietToInput == null || quietToInput.getText() == null
+                            ? "" : quietToInput.getText().toString().trim();
+                    if (!rawTo.isEmpty()) {
+                        to = Integer.parseInt(rawTo);
+                    }
+                } catch (NumberFormatException ignored) {
+                    to = -1;
+                }
+                Alerts.setQuietHours(SettingsActivity.this, from, to);
+                int now = from * 100 + Math.max(0, to);
+                if (now != before && from >= 0 && to >= 0) {
+                    ActivityLog.add(SettingsActivity.this, getString(R.string.log_setting,
+                            getString(R.string.settings_quiet_section)));
+                }
+            }
+        };
+        if (quietFromInput != null) {
+            quietFromInput.addTextChangedListener(quietWatcher);
+        }
+        if (quietToInput != null) {
+            quietToInput.addTextChangedListener(quietWatcher);
+        }
+
         final EditText thresholdInput = (EditText) findViewById(R.id.input_alert_threshold);
         if (thresholdInput != null) {
             double savedThreshold = Alerts.threshold(this);
@@ -350,5 +437,31 @@ public class SettingsActivity extends AppCompatActivity {
             }
         }
         return false;
+    }
+
+    /** Saves a numeric field as it is typed, and reports only real changes. */
+    private abstract static class SettingsFieldWatcher implements android.text.TextWatcher {
+        private final String label;
+        private final android.content.Context context;
+
+        SettingsFieldWatcher(android.content.Context context, String label) {
+            this.context = context;
+            this.label = label;
+        }
+
+        public abstract void onValue(String raw);
+
+        @Override
+        public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+        }
+
+        @Override
+        public void onTextChanged(CharSequence s, int a, int b, int c) {
+        }
+
+        @Override
+        public void afterTextChanged(android.text.Editable s) {
+            onValue(s == null ? "" : s.toString().trim());
+        }
     }
 }

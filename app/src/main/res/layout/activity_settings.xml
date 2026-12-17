@@ -326,5 +326,77 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/settings_alert_failed" />
 
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_cap_section" />
+
+        <EditText
+            android:id="@+id/input_daily_cap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:background="@drawable/field_box"
+            android:hint="@string/settings_cap_hint"
+            android:inputType="numberDecimal"
+            android:paddingStart="14dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp"
+            android:textColor="#F2F2F5"
+            android:textColorHint="#86869A" />
+
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_quiet_section" />
+
+        <EditText
+            android:id="@+id/input_quiet_from"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:background="@drawable/field_box"
+            android:hint="@string/settings_quiet_from"
+            android:inputType="number"
+            android:paddingStart="14dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp"
+            android:textColor="#F2F2F5"
+            android:textColorHint="#86869A" />
+
+        <EditText
+            android:id="@+id/input_quiet_to"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:background="@drawable/field_box"
+            android:hint="@string/settings_quiet_to"
+            android:inputType="number"
+            android:paddingStart="14dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp"
+            android:textColor="#F2F2F5"
+            android:textColorHint="#86869A" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/settings_quiet_off" />
+
     </LinearLayout>
 </ScrollView>

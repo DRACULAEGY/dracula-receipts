@@ -101,6 +101,8 @@ public final class NoteDialog {
         note.withCustomer = flag.isChecked();
         note.customer = row.note.customer == null ? "" : row.note.customer;
         Ledger.saveNote(activity, row.key, note);
+        ActivityLog.add(activity, activity.getString(R.string.log_note,
+                row.item.amountLabel(activity)));
         row.note = note;
         row.item.note = note.note;
         row.item.withCustomer = note.withCustomer;
