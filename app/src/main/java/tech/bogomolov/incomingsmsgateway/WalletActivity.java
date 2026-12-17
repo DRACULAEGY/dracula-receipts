@@ -103,13 +103,21 @@ public class WalletActivity extends AppCompatActivity {
         }
         card.addView(head);
 
+        // A disagreement is either the newest message's own business, in which case the
+        // printed row already carries its number, or an older message's, which then needs
+        // to be named. Never print the same number twice on one card.
+        final boolean badIsNewest = entry.mismatch
+                && Math.abs(entry.badPrinted - entry.lastPrinted) <= 0.01d;
         card.addView(Ui.row(this, getString(R.string.wallet_printed), entry.printedLabel(this)));
-        if (entry.expected >= 0d && Math.abs(entry.expected - entry.lastPrinted) > 0.01d) {
+        if (badIsNewest) {
+            card.addView(Ui.row(this, getString(R.string.wallet_expected),
+                    WalletBook.Entry.format(entry.badExpected)));
+        } else if (entry.expected >= 0d && Math.abs(entry.expected - entry.lastPrinted) > 0.01d) {
             card.addView(Ui.row(this, getString(R.string.wallet_expected), entry.expectedLabel(this)));
         }
         card.addView(Ui.row(this, getString(R.string.wallet_count),
                 String.valueOf(entry.count)));
-        if (entry.mismatch) {
+        if (entry.mismatch && !badIsNewest) {
             card.addView(Ui.row(this, getString(R.string.wallet_bad_printed),
                     WalletBook.Entry.format(entry.badPrinted)));
             card.addView(Ui.row(this, getString(R.string.wallet_bad_expected),
