@@ -111,7 +111,12 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         main.setOrientation(LinearLayout.VERTICAL);
         main.setBackgroundColor(Ui.SCREEN);
         main.addView(buildTopBar());
-        main.addView(buildTodayCard());
+        View todayCard = buildTodayCard();
+        if (CustomerMode.isOne(this)) {
+            // One receipt only: the today card would put a total in front of a customer.
+            todayCard.setVisibility(View.GONE);
+        }
+        main.addView(todayCard);
         View customerBar = buildCustomerBar();
         if (customerBar != null) {
             main.addView(customerBar);
@@ -131,6 +136,9 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
         balanceParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         summary.addView(balanceView, balanceParams);
+        if (CustomerMode.isOne(this)) {
+            summary.setVisibility(View.GONE);
+        }
         main.addView(summary);
 
         searchInput = new EditText(this);
@@ -244,7 +252,8 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         if (!CustomerMode.isOn(this)) {
             return null;
         }
-        TextView bar = Ui.text(this, getString(R.string.customer_bar), 14f, Ui.VIOLET, true);
+        int label = CustomerMode.isOne(this) ? R.string.customer_bar_one : R.string.customer_bar;
+        TextView bar = Ui.text(this, getString(label), 14f, Ui.VIOLET, true);
         bar.setGravity(Gravity.CENTER);
         bar.setBackground(Ui.rounded(Ui.CARD, Ui.RADIUS_PILL, this));
         bar.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
@@ -252,11 +261,11 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         params.setMargins(Ui.dp(this, 16), Ui.dp(this, 10), Ui.dp(this, 16), 0);
         bar.setLayoutParams(params);
-        bar.setOnClickListener(v -> {
-            CustomerMode.setOn(HomeActivity.this, false);
+        bar.setOnClickListener(v -> CustomerExit.ask(HomeActivity.this, () -> {
+            CustomerMode.setOff(HomeActivity.this);
             ActivityLog.add(HomeActivity.this, getString(R.string.log_customer_off));
             recreate();
-        });
+        }));
         return bar;
     }
 
@@ -666,7 +675,26 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         updateTodayCard();
 
         cardList.removeAllViews();
-        List<Ledger.Row> shown = filtered();
+        List<Ledger.Row> shown;
+        if (CustomerMode.isOne(this)) {
+            String pinned = CustomerMode.pinnedKey(this);
+            shown = new ArrayList<>();
+            for (Ledger.Row row : rows) {
+                if (row.key.equals(pinned)) {
+                    shown.add(row);
+                    break;
+                }
+            }
+            if (shown.isEmpty()) {
+                // The receipt it was pinned to is gone: back to the whole list, never an
+                // empty screen with nothing to read on it.
+                CustomerMode.setOn(this, true);
+                recreate();
+                return;
+            }
+        } else {
+            shown = filtered();
+        }
         if (shown.isEmpty()) {
             TextView empty = Ui.text(this, getString(R.string.home_empty), 14f, Ui.TEXT_MUTED, false);
             empty.setGravity(Gravity.CENTER);
@@ -706,10 +734,37 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
 
         new AlertDialog.Builder(this, R.style.AppTheme_Dialog)
                 .setView(body)
+                .setNeutralButton(R.string.customer_one_view, (d, w) -> {
+                    String key = keyOf(item);
+                    if (key == null) {
+                        toast(getString(R.string.customer_one_missing));
+                        return;
+                    }
+                    CustomerMode.setOne(this, key);
+                    ActivityLog.add(this, getString(R.string.log_customer_one));
+                    recreate();
+                })
                 .setNegativeButton(R.string.dialog_dismiss, null)
                 .setPositiveButton(R.string.receipt_status_done,
                         (d, w) -> complete(item))
                 .show();
+    }
+
+    private String keyOf(MessageItem item) {
+        for (Ledger.Row row : rows) {
+            if (row.item == item) {
+                return row.key;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (AppLock.handleActivityResult(requestCode, resultCode)) {
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override

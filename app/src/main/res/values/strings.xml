@@ -283,6 +283,12 @@
     <string name="log_backup_made">نسخة احتياطية مشفّرة اتكتبت</string>
     <string name="settings_wallets_section">المحافظ اللي بتتابعها</string>
     <string name="settings_wallets_off">اقفل محفظة وهيطلع رسايلها من القوايم والأرقام كلها. الرسايل نفسها بتفضل محفوظة، وترجع تظهر لو فتحتها تاني.</string>
+    <string name="customer_one_view">عرض إيصال واحد</string>
+    <string name="customer_bar_one">وضع العميل شغال · إيصال واحد · اقفل</string>
+    <string name="log_customer_one">وضع العميل اتفتح على إيصال واحد</string>
+    <string name="customer_exit_no_lock">الجهاز مفيهوش قفل، فمفيش حاجة تتحمي. وضع العميل اتقفل.</string>
+    <string name="customer_pin_wrong">الرمز غلط</string>
+    <string name="customer_one_missing">مش لاقي الإيصال ده</string>
     <string name="settings_customer_section">وضع العميل</string>
     <string name="settings_customer_on">وضع العميل</string>
     <string name="settings_customer_note">بيخلي الشاشة تعرض الإيصالات بس: الحالة والمحفظة والمبلغ ورقم العملية والتاريخ. من غير نص الرسالة، ومن غير رقم المرسل، ومن غير ملاحظاتك، ومن غير البحث والفلتر والتقارير. بيتقفل من الشريط اللي فوق على طول.</string>
