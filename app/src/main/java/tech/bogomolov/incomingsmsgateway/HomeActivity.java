@@ -202,7 +202,12 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         menuParams.gravity = Gravity.START | Gravity.TOP;
         menuParams.topMargin = Ui.dp(this, 10);
         menuParams.leftMargin = Ui.dp(this, 6);
-        bar.addView(menu, menuParams);
+        // No menu while a customer holds the phone: everything behind it is a leak,
+        // and a menu that opens to nothing reads as a broken app. The bar above the
+        // list is the way out.
+        if (!CustomerMode.isOn(this)) {
+            bar.addView(menu, menuParams);
+        }
 
         android.widget.ImageView searchButton = Ui.icon(this, R.drawable.ic_search, () -> {
             boolean showing = searchInput.getVisibility() != View.VISIBLE;

@@ -89,9 +89,8 @@ public final class MessageCard {
 
         final boolean customer = CustomerMode.isOn(activity);
         if (customer) {
-            // Only the five fields a customer may see, and no way into the note sheet.
-            card.setOnClickListener(v -> actions.onOpen(item));
-            card.setClickable(true);
+            // Only the five fields a customer may see, and the card does nothing when
+            // it is tapped: no note sheet, no long press, no way to mark a transfer done.
             return card;
         }
         TextView preview = Ui.text(activity, item.body, 11f, Ui.TEXT_FAINT, false);
