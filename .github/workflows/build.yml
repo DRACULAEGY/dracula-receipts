@@ -115,17 +115,16 @@ jobs:
         run: |
           cat > /tmp/run_shots.sh <<'SHOTSCRIPT'
           set -x
+          set +e
           mkdir -p shots
           adb wait-for-device || true
           adb shell wm size 1080x1920 || true
           adb shell wm density 420 || true
           adb install -r app/build/outputs/apk/debug/app-debug.apk || true
-          NOW=$(adb shell date +%s | tr -d "\r")
-          HH=$(adb shell date +%H | tr -d "\r")
-          MM=$(adb shell date +%M | tr -d "\r")
-          SS=$(adb shell date +%S | tr -d "\r")
-          START=$((NOW - (10#$HH*3600 + 10#$MM*60 + 10#$SS)))
-          EL=$((NOW - START))
+          NOW=$(date +%s || echo 0)
+          START=$(( NOW - (NOW % 86400) ))
+          EL=$(( NOW - START ))
+          if [ "$EL" -lt 3600 ]; then EL=3600; fi
           A0=$(( (START + EL/5) * 1000 ))
           A1=$(( (START + EL*2/5) * 1000 ))
           A2=$(( (START + EL*3/5) * 1000 ))
@@ -231,9 +230,16 @@ jobs:
           set -uo pipefail
           git config user.name "dracula-receipts"
           git config user.email "actions@users.noreply.github.com"
-          git add -f shots || true
-          git commit -m "ci: capture screens" || true
-          git push origin HEAD:shots --force || true
+          if [ -d shots ] && [ -n "$(ls -A shots)" ]; then
+            git add -f shots || true
+            if git commit -m "ci: capture screens"; then
+              git push origin HEAD:shots --force || true
+            else
+              echo "no new screenshots to publish"
+            fi
+          else
+            echo "no screenshots were captured, leaving the branch alone"
+          fi
 
       - name: Publish the APK as release v14
         env:
