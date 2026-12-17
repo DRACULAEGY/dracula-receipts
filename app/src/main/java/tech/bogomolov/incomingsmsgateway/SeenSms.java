@@ -53,6 +53,7 @@ public final class SeenSms {
         if (body == null || body.isEmpty()) {
             return;
         }
+        Alerts.onMessage(context, sender, body, at > 0 ? at : System.currentTimeMillis());
         try {
             List<Entry> all = readAll(context);
             all.add(0, new Entry(sender, body, at > 0 ? at : System.currentTimeMillis()));

@@ -70,6 +70,37 @@ public class SettingsActivity extends AppCompatActivity {
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
 
+        final EditText thresholdInput = (EditText) findViewById(R.id.input_alert_threshold);
+        if (thresholdInput != null) {
+            double savedThreshold = Alerts.threshold(this);
+            if (savedThreshold > 0d) {
+                thresholdInput.setText(WalletBook.Entry.format(savedThreshold));
+            }
+            thresholdInput.addTextChangedListener(new android.text.TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void afterTextChanged(android.text.Editable s) {
+                    String raw = s == null ? "" : s.toString().trim();
+                    if (raw.isEmpty()) {
+                        Alerts.setThreshold(SettingsActivity.this, 0d);
+                        return;
+                    }
+                    try {
+                        Alerts.setThreshold(SettingsActivity.this, Double.parseDouble(raw));
+                    } catch (NumberFormatException ignored) {
+                        // A half-typed number is not a threshold; keep the last good one.
+                    }
+                }
+            });
+        }
+
         final TextView blockedSummary = findViewById(R.id.blocked_summary);
         blockedSummary.setText(BlockList.all(this).isEmpty()
                 ? getString(R.string.blocked_none)

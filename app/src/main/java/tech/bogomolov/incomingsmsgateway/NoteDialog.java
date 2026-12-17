@@ -79,24 +79,33 @@ public final class NoteDialog {
         AlertDialog dialog = new AlertDialog.Builder(activity, R.style.AppTheme_Dialog)
                 .setView(body)
                 .setNegativeButton(R.string.btn_cancel, null)
-                .setPositiveButton(R.string.btn_save, (dialogView, which) -> {
-                    Ledger.Note note = new Ledger.Note();
-                    note.note = input.getText() == null ? "" : input.getText().toString().trim();
-                    note.withCustomer = flag.isChecked();
-                    note.customer = row.note.customer == null ? "" : row.note.customer;
-                    Ledger.saveNote(activity, row.key, note);
-                    row.note = note;
-                    row.item.note = note.note;
-                    row.item.withCustomer = note.withCustomer;
-                    if (after != null) {
-                        after.done();
-                    }
+                .setNeutralButton(R.string.share_receipt, (dialogView, which) -> {
+                    keep(activity, row, input, flag, after);
+                    ReceiptShare.share(activity, row);
                 })
+                .setPositiveButton(R.string.btn_save, (dialogView, which) ->
+                        keep(activity, row, input, flag, after))
                 .create();
         dialog.show();
         if (dialog.getWindow() != null) {
             dialog.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT,
                     android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+    }
+
+    /** Saves what he typed and marked, exactly as the save button does. */
+    private static void keep(Activity activity, Ledger.Row row, EditText input,
+                             Toggle flag, After after) {
+        Ledger.Note note = new Ledger.Note();
+        note.note = input.getText() == null ? "" : input.getText().toString().trim();
+        note.withCustomer = flag.isChecked();
+        note.customer = row.note.customer == null ? "" : row.note.customer;
+        Ledger.saveNote(activity, row.key, note);
+        row.note = note;
+        row.item.note = note.note;
+        row.item.withCustomer = note.withCustomer;
+        if (after != null) {
+            after.done();
         }
     }
 }

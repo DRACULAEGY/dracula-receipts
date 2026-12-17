@@ -109,6 +109,19 @@ public final class Ledger {
         public int pending;
     }
 
+    /** Does this message read as a failure or a cancellation? */
+    public static boolean saysFailed(String body) {
+        if (body == null || body.isEmpty()) {
+            return false;
+        }
+        for (String word : FAILED_WORDS) {
+            if (body.contains(word)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static List<Row> rows(Context context) {
         Map<String, Note> notes = loadNotes(context);
         List<Row> out = new ArrayList<>();
