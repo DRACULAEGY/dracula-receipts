@@ -318,7 +318,7 @@ jobs:
           sleep 1
           adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
           sleep 8
-          adb shell input tap 540 512 || true
+          tapneedle 'اقفل'
           sleep 3
           shot 28-exit-passcode
           tapneedle 'android.widget.EditText'
@@ -327,7 +327,7 @@ jobs:
           tapneedle 'دخول'
           sleep 2
           shot 29-exit-wrong
-          adb shell input tap 540 512 || true
+          tapneedle 'اقفل'
           sleep 3
           adb shell uiautomator dump /sdcard/u4.xml >/dev/null 2>&1 || true
           adb exec-out cat /sdcard/u4.xml > shots/ui-exit-passcode.xml || true
@@ -344,7 +344,7 @@ jobs:
           adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
           sleep 8
           shot 31-one-receipt
-          adb shell input tap 540 512 || true
+          tapneedle 'اقفل'
           sleep 3
           shot 32-one-passcode
           tapneedle 'android.widget.EditText'
