@@ -70,6 +70,38 @@ public class SettingsActivity extends AppCompatActivity {
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
 
+        final EditText pinInput = (EditText) findViewById(R.id.input_settings_pin);
+        if (pinInput != null) {
+            pinInput.addTextChangedListener(new android.text.TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void afterTextChanged(android.text.Editable s) {
+                    String raw = s == null ? "" : s.toString().trim();
+                    if (raw.isEmpty()) {
+                        if (SettingsPin.isSet(SettingsActivity.this)) {
+                            SettingsPin.clear(SettingsActivity.this);
+                            ActivityLog.add(SettingsActivity.this,
+                                    getString(R.string.log_setting,
+                                            getString(R.string.settings_pin_section)));
+                        }
+                        return;
+                    }
+                    if (raw.length() >= 4 && !SettingsPin.matches(SettingsActivity.this, raw)) {
+                        SettingsPin.set(SettingsActivity.this, raw);
+                        ActivityLog.add(SettingsActivity.this, getString(R.string.log_setting,
+                                getString(R.string.settings_pin_section)));
+                    }
+                }
+            });
+        }
+
         final EditText capInput = (EditText) findViewById(R.id.input_daily_cap);
         if (capInput != null) {
             double savedCap = Alerts.dailyCap(this);
@@ -440,6 +472,12 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     /** Saves a numeric field as it is typed, and reports only real changes. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SettingsGate.apply(this);
+    }
+
     private abstract static class SettingsFieldWatcher implements android.text.TextWatcher {
         private final String label;
         private final android.content.Context context;

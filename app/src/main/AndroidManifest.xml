@@ -91,6 +91,11 @@
             android:exported="false"
             android:label="@string/log_title" />
 
+        <activity
+            android:name=".RulesActivity"
+            android:exported="false"
+            android:label="@string/rules_title" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -92,6 +92,16 @@ public final class MessageCard {
         preview.setPadding(0, Ui.dp(activity, 6), 0, 0);
         card.addView(preview);
 
+        if (item.ruleAction != null) {
+            final boolean flagged = Rules.FLAG.equals(item.ruleAction);
+            TextView ruleLine = Ui.text(activity,
+                    flagged ? activity.getString(R.string.rule_flagged)
+                            : activity.getString(R.string.rule_confirmed),
+                    12f, flagged ? Ui.VIOLET : Ui.PILL_GREEN, true);
+            ruleLine.setGravity(Gravity.RIGHT);
+            ruleLine.setPadding(0, Ui.dp(activity, 6), 0, 0);
+            card.addView(ruleLine);
+        }
         if (item.withCustomer) {
             TextView flag = Ui.text(activity, activity.getString(R.string.with_customer),
                     12f, Ui.PILL_GREEN, true);

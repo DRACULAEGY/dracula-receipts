@@ -74,6 +74,8 @@ public final class Ledger {
         public int duplicates = 1;
         public boolean understood;
         public boolean failedWording;
+        /** The action of the first rule that fitted this message, or null. */
+        public String ruleAction;
         public String balanceText;
         public double balanceValue = -1d;
         public double balanceExpected = -1d;
@@ -154,6 +156,18 @@ public final class Ledger {
             item.duplicates = row.duplicates;
             item.note = row.note.note;
             item.withCustomer = row.note.withCustomer;
+            Rules.Rule rule = Rules.match(context, entry.sender, entry.body);
+            if (rule != null) {
+                if (Rules.IGNORE.equals(rule.action)) {
+                    // He asked for this one to stay out of every number and screen.
+                    continue;
+                }
+                row.ruleAction = rule.action;
+                item.ruleAction = rule.action;
+                if (Rules.CONFIRM.equals(rule.action) && item.reviewState == null) {
+                    item.reviewState = "approved";
+                }
+            }
             seen.put(key, row);
             out.add(row);
         }

@@ -26,6 +26,9 @@ public final class MessageItem {
     /** How many copies of the same operation number arrived. 1 means just this one. */
     public int duplicates = 1;
 
+    /** The action of the rule that touched this message, or null. Shown on the card. */
+    public String ruleAction;
+
     /** What the owner typed against this transaction, kept on the phone. */
     public String note;
     public boolean withCustomer;

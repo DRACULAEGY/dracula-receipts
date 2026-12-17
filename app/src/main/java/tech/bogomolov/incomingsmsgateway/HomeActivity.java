@@ -497,6 +497,10 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             drawer.closeDrawers();
             startActivity(new Intent(this, ActivityLogActivity.class));
         }));
+        panel.addView(drawerRow(R.string.menu_rules_mine, R.drawable.ic_rules, () -> {
+            drawer.closeDrawers();
+            startActivity(new Intent(this, RulesActivity.class));
+        }));
         return panel;
     }
 

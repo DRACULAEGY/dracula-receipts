@@ -398,5 +398,36 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/settings_quiet_off" />
 
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_pin_section" />
+
+        <EditText
+            android:id="@+id/input_settings_pin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:background="@drawable/field_box"
+            android:hint="@string/settings_pin_hint"
+            android:inputType="number"
+            android:paddingStart="14dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp"
+            android:textColor="#F2F2F5"
+            android:textColorHint="#86869A" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/settings_pin_off" />
+
     </LinearLayout>
 </ScrollView>
