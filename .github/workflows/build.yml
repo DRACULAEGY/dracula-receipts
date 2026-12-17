@@ -185,7 +185,7 @@ jobs:
           printf '%s' '[{"trigger":"\u0627\u062a\u0635\u0627\u0644\u0627\u062a","sender":true,"action":"ignore"}]' > /tmp/rules.json
           adb push /tmp/rules.json /data/local/tmp/rules.json || true
           adb shell run-as com.dracula.receipts cp /data/local/tmp/rules.json files/rules.json || true
-          printf "%s" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">all</string>\n    <string name=\"pin\"></string>\n</map>\n" > /tmp/cm_all.xml
+          printf "%b" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">all</string>\n    <string name=\"pin\"></string>\n</map>\n" > /tmp/cm_all.xml
           adb shell input tap 800 381 || true
           sleep 4
           shot 08-review
@@ -288,7 +288,7 @@ jobs:
             adb shell run-as com.dracula.receipts cp /data/local/tmp/cm.xml shared_prefs/customer_mode.xml || true
           }
           prefs_one() {
-            printf "%s" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">one</string>\n    <string name=\"pin\">$1</string>\n</map>\n" > /tmp/cm_one.xml
+            printf "%b" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"mode\">one</string>\n    <string name=\"pin\">$1</string>\n</map>\n" > /tmp/cm_one.xml
             adb push /tmp/cm_one.xml /data/local/tmp/cm.xml >/dev/null || true
             adb shell run-as com.dracula.receipts cp /data/local/tmp/cm.xml shared_prefs/customer_mode.xml || true
           }
@@ -310,7 +310,7 @@ jobs:
           shot 27-exit-no-lock
           # a passcode is set: wrong code stays inside, right code leaves
           H=$(python3 -c "import hashlib;print(hashlib.sha256(b'dracula-settings:4321').hexdigest())")
-          printf "%s" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"hash\">$H</string>\n</map>\n" > /tmp/pin.xml
+          printf "%b" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <string name=\"hash\">$H</string>\n</map>\n" > /tmp/pin.xml
           adb push /tmp/pin.xml /data/local/tmp/pin.xml >/dev/null || true
           adb shell run-as com.dracula.receipts cp /data/local/tmp/pin.xml shared_prefs/settings_pin.xml || true
           prefs_all
@@ -452,14 +452,14 @@ jobs:
           sleep 6
           adb shell am force-stop com.dracula.receipts || true
           adb shell run-as com.dracula.receipts mkdir -p shared_prefs files || true
-          printf "%s" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+          printf "%b" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
           <map>
               <boolean name=\"enabled\" value=\"false\" />
           </map>
           " > /tmp/lock.xml
           adb push /tmp/lock.xml /data/local/tmp/lock.xml >/dev/null || true
           adb shell run-as com.dracula.receipts cp /data/local/tmp/lock.xml shared_prefs/app_lock.xml || true
-          printf "%s" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+          printf "%b" "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
           <map>
               <string name=\"mode\">all</string>
               <string name=\"pin\"></string>
@@ -477,7 +477,11 @@ jobs:
           shot 40-api29-customer-home
           adb shell input tap 540 512 || true
           sleep 4
-          shot 41-api29-credential-screen
+          adb shell input keyevent 4 || true
+          sleep 3
+          shot 41-api29-cancel-keeps-mode
+          adb shell input tap 540 512 || true
+          sleep 4
           adb shell input text 1234 || true
           sleep 1
           adb shell input keyevent 66 || true
