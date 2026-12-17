@@ -104,9 +104,17 @@ public class WalletActivity extends AppCompatActivity {
         card.addView(head);
 
         card.addView(Ui.row(this, getString(R.string.wallet_printed), entry.printedLabel(this)));
-        card.addView(Ui.row(this, getString(R.string.wallet_expected), entry.expectedLabel(this)));
+        if (entry.expected >= 0d && Math.abs(entry.expected - entry.lastPrinted) > 0.01d) {
+            card.addView(Ui.row(this, getString(R.string.wallet_expected), entry.expectedLabel(this)));
+        }
         card.addView(Ui.row(this, getString(R.string.wallet_count),
                 String.valueOf(entry.count)));
+        if (entry.mismatch) {
+            card.addView(Ui.row(this, getString(R.string.wallet_bad_printed),
+                    WalletBook.Entry.format(entry.badPrinted)));
+            card.addView(Ui.row(this, getString(R.string.wallet_bad_expected),
+                    WalletBook.Entry.format(entry.badExpected)));
+        }
 
         card.setOnClickListener(v -> askStarting(entry));
         card.setClickable(true);

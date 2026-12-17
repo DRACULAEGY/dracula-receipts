@@ -246,7 +246,9 @@
     <string name="wallet_printed">آخر رصيد مطبوع</string>
     <string name="wallet_expected">المفروض يكون</string>
     <string name="wallet_count">عدد الرسايل</string>
-    <string name="wallet_mismatch">مش مطابق</string>
+    <string name="wallet_mismatch">فيه فرق</string>
+    <string name="wallet_bad_printed">رسالة قالت</string>
+    <string name="wallet_bad_expected">وكان المفروض</string>
     <string name="wallet_start_title">رصيد البداية لـ %1$s</string>
     <string name="wallet_start_hint">مثال: 1420.75</string>
     <string name="wallet_start_saved">اتحفظ</string>

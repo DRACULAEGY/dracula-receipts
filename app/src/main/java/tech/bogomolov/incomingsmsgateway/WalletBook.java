@@ -41,6 +41,8 @@ public final class WalletBook {
         public double expected = -1d;
         public double starting = -1d;
         public boolean mismatch;
+        public double badPrinted = -1d;
+        public double badExpected = -1d;
 
         public String printedLabel(Context context) {
             if (lastPrinted < 0d) {
@@ -95,6 +97,8 @@ public final class WalletBook {
                     if (Math.abs(diff) > 0.01d) {
                         entry.mismatch = true;
                         entry.mismatches++;
+                        entry.badPrinted = row.balanceValue;
+                        entry.badExpected = entry.expected;
                         row.balanceMismatch = true;
                         row.balanceExpected = entry.expected;
                     }
