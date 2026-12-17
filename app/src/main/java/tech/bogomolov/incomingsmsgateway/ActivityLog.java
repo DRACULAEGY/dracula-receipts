@@ -101,6 +101,15 @@ public final class ActivityLog {
         } catch (Exception e) {
             Log.e(TAG, "could not read the activity lines: " + e.getMessage());
         }
+        java.util.Collections.sort(out, new java.util.Comparator<Entry>() {
+            @Override
+            public int compare(Entry a, Entry b) {
+                if (a.at == b.at) {
+                    return 0;
+                }
+                return a.at > b.at ? -1 : 1;
+            }
+        });
         return out;
     }
 }

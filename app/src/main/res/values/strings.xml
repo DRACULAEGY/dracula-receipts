@@ -274,6 +274,14 @@
     <string name="log_empty">مفيش نشاط لسه.</string>
     <string name="log_note">ملاحظة أو علامة على عملية %1$s</string>
     <string name="log_setting">تغيير إعداد: %1$s</string>
+    <string name="settings_privacy_section">الخصوصية</string>
+    <string name="settings_hide_amounts">إخفاء المبالغ</string>
+    <string name="settings_hide_off">المبالغ بتتخفي في كل الشاشات وفي الإيصال اللي بتشاركه، والأرقام بتفضل في مكانها.</string>
+    <string name="settings_retention_section">الاحتفاظ بالرسائل</string>
+    <string name="settings_retention_hint">عدد الأيام (30 أو 60 أو 90). سيبها فاضية لو مش عايز حذف.</string>
+    <string name="settings_quiet_from_label">من</string>
+    <string name="settings_quiet_to_label">لـ</string>
+    <string name="log_retention">مسح الرسائل الأقدم من %1$s يوم</string>
     <string name="settings_cap_section">حد اليوم</string>
     <string name="settings_cap_hint">نبّهني لو إجمالي اليوم وصل</string>
     <string name="settings_quiet_section">ساعات الهدوء</string>

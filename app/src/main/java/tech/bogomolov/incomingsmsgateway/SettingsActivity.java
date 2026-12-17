@@ -70,6 +70,55 @@ public class SettingsActivity extends AppCompatActivity {
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
 
+        final Toggle hideAmounts = (Toggle) findViewById(R.id.input_hide_amounts);
+        if (hideAmounts != null) {
+            hideAmounts.setChecked(Amounts.hidden(this));
+            hideAmounts.setOnCheckedChangeListener((button, checked) -> {
+                Amounts.setHidden(SettingsActivity.this, checked);
+                ActivityLog.add(SettingsActivity.this, getString(R.string.log_setting,
+                        getString(R.string.settings_hide_amounts)));
+            });
+        }
+
+        final EditText retentionInput = (EditText) findViewById(R.id.input_retention_days);
+        if (retentionInput != null) {
+            int savedDays = Housekeeping.days(this);
+            if (savedDays > 0) {
+                retentionInput.setText(String.valueOf(savedDays));
+            }
+            retentionInput.addTextChangedListener(new android.text.TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void afterTextChanged(android.text.Editable s) {
+                    String raw = s == null ? "" : s.toString().trim();
+                    int before = Housekeeping.days(SettingsActivity.this);
+                    int days = 0;
+                    if (!raw.isEmpty()) {
+                        try {
+                            days = Integer.parseInt(raw);
+                        } catch (NumberFormatException ignored) {
+                            return;
+                        }
+                    }
+                    if (days > 0 && days < 7) {
+                        return;
+                    }
+                    Housekeeping.setDays(SettingsActivity.this, days);
+                    if (days != before) {
+                        ActivityLog.add(SettingsActivity.this, getString(R.string.log_retention,
+                                days > 0 ? String.valueOf(days) : getString(R.string.inbox_none)));
+                    }
+                }
+            });
+        }
+
         final EditText pinInput = (EditText) findViewById(R.id.input_settings_pin);
         if (pinInput != null) {
             pinInput.addTextChangedListener(new android.text.TextWatcher() {

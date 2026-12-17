@@ -607,7 +607,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             String total = today.total == Math.rint(today.total)
                     ? String.valueOf((long) today.total)
                     : String.format(Locale.US, "%.2f", today.total);
-            todayTotal.setText(total + " " + getString(R.string.currency_egp));
+            todayTotal.setText(Amounts.mask(this, total + " " + getString(R.string.currency_egp)));
         }
         todayCount.setText(getString(R.string.today_count, today.count));
         todayPending.setText(getString(R.string.today_pending, today.pending));

@@ -357,6 +357,13 @@
             android:layout_marginTop="@dimen/spacing_medium"
             android:text="@string/settings_quiet_section" />
 
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/settings_quiet_from_label" />
+
         <EditText
             android:id="@+id/input_quiet_from"
             android:layout_width="match_parent"
@@ -373,6 +380,13 @@
             android:paddingBottom="10dp"
             android:textColor="#F2F2F5"
             android:textColorHint="#86869A" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/settings_quiet_to_label" />
 
         <EditText
             android:id="@+id/input_quiet_to"
@@ -428,6 +442,51 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_small"
             android:text="@string/settings_pin_off" />
+
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_privacy_section" />
+
+        <tech.bogomolov.incomingsmsgateway.Toggle
+            android:id="@+id/input_hide_amounts"
+            style="@style/AppTheme.SwitchRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/settings_hide_amounts" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_hide_off" />
+
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_retention_section" />
+
+        <EditText
+            android:id="@+id/input_retention_days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:background="@drawable/field_box"
+            android:hint="@string/settings_retention_hint"
+            android:inputType="number"
+            android:paddingStart="14dp"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp"
+            android:textColor="#F2F2F5"
+            android:textColorHint="#86869A" />
 
     </LinearLayout>
 </ScrollView>

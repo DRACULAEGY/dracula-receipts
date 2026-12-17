@@ -100,7 +100,8 @@ public class WeeklyActivity extends AppCompatActivity {
         totalLabel.setGravity(Gravity.RIGHT);
         card.addView(totalLabel);
         TextView totalValue = Ui.text(this,
-                WalletBook.Entry.format(total) + " " + getString(R.string.currency_egp),
+                Amounts.mask(this, WalletBook.Entry.format(total) + " "
+                        + getString(R.string.currency_egp)),
                 34f, Ui.VIOLET, true);
         totalValue.setGravity(Gravity.RIGHT);
         card.addView(totalValue);

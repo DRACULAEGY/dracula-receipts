@@ -199,7 +199,8 @@ public final class Alerts {
                 wallet = context.getString(R.string.receipt_wallet_unknown);
             }
             String money = amount > 0d
-                    ? WalletBook.Entry.format(amount) + " " + context.getString(R.string.currency_egp)
+                    ? Amounts.mask(context, WalletBook.Entry.format(amount) + " "
+                            + context.getString(R.string.currency_egp))
                     : context.getString(R.string.inbox_none);
             if (failed) {
                 notify(context, ID_FAILED, context.getString(R.string.alert_failed_title),

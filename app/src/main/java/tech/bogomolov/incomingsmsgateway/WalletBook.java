@@ -48,14 +48,14 @@ public final class WalletBook {
             if (lastPrinted < 0d) {
                 return context.getString(R.string.inbox_none);
             }
-            return format(lastPrinted);
+            return Amounts.mask(context, format(lastPrinted));
         }
 
         public String expectedLabel(Context context) {
             if (expected < 0d) {
                 return context.getString(R.string.inbox_none);
             }
-            return format(expected);
+            return Amounts.mask(context, format(expected));
         }
 
         public static String format(double value) {

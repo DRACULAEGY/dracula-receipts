@@ -78,7 +78,7 @@ public final class MessageItem {
         if (amount == null || amount.isEmpty()) {
             return activity.getString(R.string.inbox_none);
         }
-        return amount + " " + activity.getString(R.string.currency_egp);
+        return Amounts.mask(activity, amount + " " + activity.getString(R.string.currency_egp));
     }
 
     public String referenceLabel(Activity activity) {
