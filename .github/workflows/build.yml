@@ -227,6 +227,17 @@ jobs:
           adb shell input tap 800 892 || true
           sleep 5
           shot 16-settings-alert
+          adb shell input swipe 540 1400 540 500 400 || true
+          sleep 2
+          shot 16b-settings-backup
+          adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 || true
+          adb exec-out cat /sdcard/u.xml > /tmp/u.xml || true
+          BTN=$(python3 /tmp/tapid.py btn_export || true)
+          if [ -n "$BTN" ]; then adb shell input tap $BTN || true; fi
+          sleep 3
+          shot 16d-backup-password
+          adb shell input keyevent 4 || true
+          sleep 2
           adb shell input swipe 540 1400 540 400 400 || true
           sleep 2
           adb shell input swipe 540 1400 540 400 400 || true
@@ -265,6 +276,12 @@ jobs:
           { echo "== shots =="; adb shell wm size || true; adb shell wm density || true; ls -l shots; } > shots/log.txt 2>&1
           true
           SHOTSCRIPT
+          cat > /tmp/tapid.py <<'TPY'
+          import re,sys
+          x=open('/tmp/u.xml',encoding='utf-8').read()
+          m=re.search(r'resource-id="[^"]*'+sys.argv[1]+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+          if m: print((int(m.group(1))+int(m.group(3)))//2,(int(m.group(2))+int(m.group(4)))//2)
+          TPY
           chmod +x /tmp/run_shots.sh
       - name: Capture every screen on an emulator
         uses: reactivecircus/android-emulator-runner@v2
