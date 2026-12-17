@@ -174,6 +174,12 @@ public final class Alerts {
             if (!AppSwitches.notificationsOn(context)) {
                 return;
             }
+            if (CustomerMode.isOn(context)) {
+                // A notification would put a customer's amount and wallet on the lock
+                // screen while the phone is in someone else's hands. Held, not queued:
+                // the transaction itself is in the list when he comes back.
+                return;
+            }
             if (body == null || body.isEmpty()) {
                 return;
             }

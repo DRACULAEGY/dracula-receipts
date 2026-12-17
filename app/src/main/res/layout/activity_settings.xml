@@ -508,5 +508,26 @@
             android:layout_marginTop="@dimen/spacing_small"
             android:orientation="vertical" />
 
+        <TextView
+            style="@style/AppTheme.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:text="@string/settings_customer_section" />
+
+        <tech.bogomolov.incomingsmsgateway.Toggle
+            android:id="@+id/input_customer_mode"
+            style="@style/AppTheme.SwitchRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/settings_customer_on" />
+
+        <TextView
+            style="@style/AppTheme.HelperText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_customer_note" />
+
     </LinearLayout>
 </ScrollView>

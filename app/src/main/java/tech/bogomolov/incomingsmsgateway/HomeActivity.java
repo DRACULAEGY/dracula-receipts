@@ -112,6 +112,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         main.setBackgroundColor(Ui.SCREEN);
         main.addView(buildTopBar());
         main.addView(buildTodayCard());
+        main.addView(buildCustomerBar());
 
         FrameLayout summary = new FrameLayout(this);
         summary.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -217,12 +218,37 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
                 render();
             }
         });
-        FrameLayout.LayoutParams searchParams = new FrameLayout.LayoutParams(
-                Ui.dp(this, 24), Ui.dp(this, 24));
-        searchParams.gravity = Gravity.END | Gravity.TOP;
-        searchParams.topMargin = Ui.dp(this, 10);
-        searchParams.rightMargin = Ui.dp(this, 6);
-        bar.addView(searchButton, searchParams);
+        // In customer mode the list is not searchable: the phone is in someone else's
+        // hands and a search box would pull up another customer's receipt.
+        if (!CustomerMode.isOn(this)) {
+            FrameLayout.LayoutParams searchParams = new FrameLayout.LayoutParams(
+                    Ui.dp(this, 24), Ui.dp(this, 24));
+            searchParams.gravity = Gravity.END | Gravity.TOP;
+            searchParams.topMargin = Ui.dp(this, 10);
+            searchParams.rightMargin = Ui.dp(this, 6);
+            bar.addView(searchButton, searchParams);
+        }
+        return bar;
+    }
+
+    /** While the customer view is on, one tap here turns it off. */
+    private View buildCustomerBar() {
+        if (!CustomerMode.isOn(this)) {
+            return new View(this);
+        }
+        TextView bar = Ui.text(this, getString(R.string.customer_bar), 14f, Ui.VIOLET, true);
+        bar.setGravity(Gravity.CENTER);
+        bar.setBackground(Ui.rounded(Ui.CARD, Ui.RADIUS_PILL, this));
+        bar.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.setMargins(Ui.dp(this, 16), Ui.dp(this, 10), Ui.dp(this, 16), 0);
+        bar.setLayoutParams(params);
+        bar.setOnClickListener(v -> {
+            CustomerMode.setOn(HomeActivity.this, false);
+            ActivityLog.add(HomeActivity.this, getString(R.string.log_customer_off));
+            recreate();
+        });
         return bar;
     }
 
@@ -485,18 +511,20 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             drawer.closeDrawers();
             startActivity(new Intent(this, MainActivity.class));
         }));
-        panel.addView(drawerRow(R.string.menu_wallets, R.drawable.ic_wallet, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, WalletActivity.class));
-        }));
-        panel.addView(drawerRow(R.string.menu_report, R.drawable.ic_report, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, WeeklyActivity.class));
-        }));
-        panel.addView(drawerRow(R.string.menu_log, R.drawable.ic_log_history, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, ActivityLogActivity.class));
-        }));
+        if (!CustomerMode.isOn(this)) {
+            panel.addView(drawerRow(R.string.menu_wallets, R.drawable.ic_wallet, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, WalletActivity.class));
+            }));
+            panel.addView(drawerRow(R.string.menu_report, R.drawable.ic_report, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, WeeklyActivity.class));
+            }));
+            panel.addView(drawerRow(R.string.menu_log, R.drawable.ic_log_history, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, ActivityLogActivity.class));
+            }));
+        }
         panel.addView(drawerRow(R.string.menu_rules_mine, R.drawable.ic_rules_auto, () -> {
             drawer.closeDrawers();
             startActivity(new Intent(this, RulesActivity.class));
@@ -607,7 +635,9 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             String total = today.total == Math.rint(today.total)
                     ? String.valueOf((long) today.total)
                     : String.format(Locale.US, "%.2f", today.total);
-            todayTotal.setText(Amounts.mask(this, total + " " + getString(R.string.currency_egp)));
+            todayTotal.setText(CustomerMode.isOn(this)
+                    ? "\u2022\u2022\u2022\u2022"
+                    : Amounts.mask(this, total + " " + getString(R.string.currency_egp)));
         }
         todayCount.setText(getString(R.string.today_count, today.count));
         todayPending.setText(getString(R.string.today_pending, today.pending));

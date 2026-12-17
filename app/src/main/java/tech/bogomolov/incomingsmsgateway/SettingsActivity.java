@@ -41,6 +41,11 @@ public class SettingsActivity extends AppCompatActivity {
     // API 19+; the buttons hosting these flows are hidden on older devices.
     private static final int REQUEST_EXPORT = 1;
     private static final int REQUEST_IMPORT = 2;
+
+    /** Lives only for the moment between the password sheet and the file being written. */
+    private String pendingPassword;
+    /** The file he picked, kept until the password opens it. */
+    private Uri pendingImportUri;
     private static final String BACKUP_FILENAME = "sms-gateway-backup.json";
     private static final String BACKUP_MIME_TYPE = "application/json";
 
@@ -70,6 +75,16 @@ public class SettingsActivity extends AppCompatActivity {
         notificationsSwitch.setChecked(AppSwitches.notificationsOn(this));
         notificationsSwitch.setOnCheckedChangeListener(
                 (button, checked) -> AppSwitches.setNotificationsOn(this, checked));
+
+        final Toggle customerMode = (Toggle) findViewById(R.id.input_customer_mode);
+        if (customerMode != null) {
+            customerMode.setChecked(CustomerMode.isOn(this));
+            customerMode.setOnCheckedChangeListener((button, checked) -> {
+                CustomerMode.setOn(SettingsActivity.this, checked);
+                ActivityLog.add(SettingsActivity.this, getString(checked
+                        ? R.string.log_customer_on : R.string.log_customer_off));
+            });
+        }
 
         final LinearLayout walletSwitches =
                 (LinearLayout) findViewById(R.id.wallet_switches);
@@ -352,12 +367,49 @@ public class SettingsActivity extends AppCompatActivity {
     // Warn before exporting: the file holds webhook URLs, custom headers and HMAC
     // secrets in plain text. Only on confirmation do we open the file picker.
     private void confirmExport() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.backup_export_warning_title)
-                .setMessage(R.string.backup_export_warning_message)
-                .setPositiveButton(R.string.btn_export, (dialog, which) -> startExport())
+        askPassword(R.string.backup_password_title, password -> {
+            pendingPassword = password;
+            startExport();
+        });
+    }
+
+    /** Asks for the password, uses it, and keeps no copy of it anywhere. */
+    private void askPassword(int titleRes, final PasswordSink sink) {
+        final EditText input = new EditText(this);
+        input.setHint(R.string.backup_password_hint);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        input.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        box.setPadding(Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 4));
+        box.addView(input);
+        TextView note = Ui.text(this, getString(R.string.backup_password_note), 12f,
+                Ui.TEXT_MUTED, false);
+        note.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        note.setPadding(0, Ui.dp(this, 10), 0, 0);
+        box.addView(note);
+
+        new AlertDialog.Builder(this, R.style.AppTheme_Dialog)
+                .setTitle(titleRes)
+                .setView(box)
                 .setNegativeButton(R.string.btn_cancel, null)
+                .setPositiveButton(R.string.btn_export, (dialog, which) -> {
+                    String typed = input.getText() == null ? "" : input.getText().toString();
+                    if (typed.trim().length() < 4) {
+                        Toast.makeText(this, R.string.backup_password_short,
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    sink.use(typed);
+                })
                 .show();
+    }
+
+    private interface PasswordSink {
+        void use(String password);
     }
 
     private void startExport() {
@@ -392,31 +444,73 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void exportTo(Uri uri) {
+        final String password = pendingPassword;
+        pendingPassword = null;
         try (OutputStream output = getContentResolver().openOutputStream(uri)) {
             String content = ForwardingConfig.exportToJson(this);
-            output.write(content.getBytes(Charset.forName("UTF-8")));
+            byte[] sealed = password == null || password.isEmpty()
+                    ? content.getBytes(Charset.forName("UTF-8"))
+                    : BackupCrypto.seal(BackupCrypto.utf8(content), password);
+            output.write(sealed);
             int count = ForwardingConfig.getAll(this).size();
             Toast.makeText(this, getString(R.string.backup_export_success, count),
                     Toast.LENGTH_LONG).show();
-        } catch (IOException | JSONException e) {
-            Log.e("SettingsActivity", "export failed: " + e);
+            // The log records that a backup was made, and nothing about the password.
+            ActivityLog.add(this, getString(R.string.log_backup_made));
+        } catch (Exception e) {
+            Log.e("SettingsActivity", "export failed");
             Toast.makeText(this, R.string.backup_export_failed, Toast.LENGTH_LONG).show();
         }
     }
 
     private void importFrom(Uri uri) {
+        final byte[] bytes;
         try (InputStream input = getContentResolver().openInputStream(uri)) {
-            String content = readStream(input);
+            bytes = readBytes(input);
+        } catch (IOException e) {
+            Log.e("SettingsActivity", "import failed");
+            Toast.makeText(this, R.string.backup_import_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (!BackupCrypto.looksEncrypted(bytes)) {
+            // An older, unsealed backup still opens: he should not lose the files he
+            // already made before the password existed.
+            applyBackup(new String(bytes, Charset.forName("UTF-8")));
+            return;
+        }
+        pendingImportUri = uri;
+        askPassword(R.string.backup_import_password, password -> {
+            try {
+                applyBackup(BackupCrypto.text(BackupCrypto.open(bytes, password)));
+            } catch (Exception e) {
+                Log.e("SettingsActivity", "import failed to open");
+                Toast.makeText(this, R.string.backup_password_wrong, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void applyBackup(String content) {
+        try {
             int count = ForwardingConfig.importFromJson(this, content);
             Toast.makeText(this, getString(R.string.backup_import_success, count),
                     Toast.LENGTH_LONG).show();
             // New rules need the SMS-listening service running, just as adding one
             // through MainActivity would.
             startServiceIfNeeded();
-        } catch (IOException | JSONException e) {
-            Log.e("SettingsActivity", "import failed: " + e);
+        } catch (JSONException e) {
+            Log.e("SettingsActivity", "import failed to read");
             Toast.makeText(this, R.string.backup_import_failed, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private static byte[] readBytes(InputStream input) throws IOException {
+        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        byte[] chunk = new byte[8192];
+        int read;
+        while ((read = input.read(chunk)) > 0) {
+            buffer.write(chunk, 0, read);
+        }
+        return buffer.toByteArray();
     }
 
     private String readStream(InputStream input) throws IOException {

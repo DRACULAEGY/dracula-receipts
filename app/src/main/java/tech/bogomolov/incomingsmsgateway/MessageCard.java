@@ -80,11 +80,20 @@ public final class MessageCard {
                 item.amountLabel(activity)));
         card.addView(Ui.row(activity, activity.getString(R.string.card_reference),
                 item.referenceLabel(activity)));
-        card.addView(Ui.row(activity, activity.getString(R.string.card_sender),
-                item.senderLabel(activity)));
+        if (!CustomerMode.isOn(activity)) {
+            card.addView(Ui.row(activity, activity.getString(R.string.card_sender),
+                    item.senderLabel(activity)));
+        }
         card.addView(Ui.row(activity, activity.getString(R.string.card_date),
                 item.dateLabel()));
 
+        final boolean customer = CustomerMode.isOn(activity);
+        if (customer) {
+            // Only the five fields a customer may see, and no way into the note sheet.
+            card.setOnClickListener(v -> actions.onOpen(item));
+            card.setClickable(true);
+            return card;
+        }
         TextView preview = Ui.text(activity, item.body, 11f, Ui.TEXT_FAINT, false);
         preview.setMaxLines(2);
         preview.setEllipsize(android.text.TextUtils.TruncateAt.END);
