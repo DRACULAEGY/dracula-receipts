@@ -176,24 +176,33 @@ jobs:
           adb shell input tap 800 381 || true
           sleep 4
           shot 08-review
-          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
-          sleep 7
+          adb shell input keyevent 4 || true
+          sleep 3
           adb shell input tap 1010 140 || true
           sleep 3
-          adb shell input tap 800 1155 || true
+          adb shell input tap 800 1150 || true
           sleep 4
           shot 08c-wallets
-          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.ReviewActivity || true
-          sleep 6
-          shot 08b-review-direct
-          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.ReceiptsActivity || true
-          sleep 6
+          adb shell input keyevent 4 || true
+          sleep 3
+          adb shell input tap 1010 140 || true
+          sleep 3
+          adb shell input tap 800 508 || true
+          sleep 4
           shot 09-receipts
-          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SmsInboxActivity || true
-          sleep 6
+          adb shell input keyevent 4 || true
+          sleep 3
+          adb shell input tap 1010 140 || true
+          sleep 3
+          adb shell input tap 800 639 || true
+          sleep 4
           shot 10-inbox
-          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.SettingsActivity || true
-          sleep 6
+          adb shell input keyevent 4 || true
+          sleep 3
+          adb shell input tap 1010 140 || true
+          sleep 3
+          adb shell input tap 800 892 || true
+          sleep 4
           shot 11-settings
           adb shell input tap 129 634 || true
           sleep 2
@@ -208,7 +217,7 @@ jobs:
           sleep 5
           shot 13-settings-after-restart
           adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
-          sleep 9
+          sleep 8
           shot 14-home-after
           { echo "== shots =="; adb shell wm size || true; adb shell wm density || true; ls -l shots; } > shots/log.txt 2>&1
           true
