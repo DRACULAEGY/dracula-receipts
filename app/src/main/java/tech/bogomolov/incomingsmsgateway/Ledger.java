@@ -76,6 +76,8 @@ public final class Ledger {
         public boolean failedWording;
         public String balanceText;
         public double balanceValue = -1d;
+        public double balanceExpected = -1d;
+        public boolean balanceMismatch;
         public Note note = new Note();
 
         Row(MessageItem item, String key) {
@@ -96,7 +98,7 @@ public final class Ledger {
         }
 
         public boolean needsReview() {
-            return amount < 0d || duplicates > 1 || failedWording;
+            return amount < 0d || duplicates > 1 || failedWording || balanceMismatch;
         }
     }
 
@@ -258,6 +260,13 @@ public final class Ledger {
                 text.append(" \u00b7 ");
             }
             text.append(context.getString(R.string.review_reason_failed));
+        }
+        if (row.balanceMismatch) {
+            if (text.length() > 0) {
+                text.append(" \u00b7 ");
+            }
+            text.append(context.getString(R.string.review_reason_balance,
+                    WalletBook.Entry.format(row.balanceExpected)));
         }
         return text.toString();
     }

@@ -77,6 +77,11 @@
             android:label="@string/review_title" />
 
         <activity
+            android:name=".WalletActivity"
+            android:exported="false"
+            android:label="@string/wallets_title" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/menu_rules" />

@@ -485,6 +485,10 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
             drawer.closeDrawers();
             startActivity(new Intent(this, MainActivity.class));
         }));
+        panel.addView(drawerRow(R.string.menu_wallets, R.drawable.ic_receipts, () -> {
+            drawer.closeDrawers();
+            startActivity(new Intent(this, WalletActivity.class));
+        }));
         return panel;
     }
 
@@ -511,6 +515,7 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         rows.clear();
         rows.addAll(Ledger.rows(this));
         applyCloud();
+        WalletBook.book(this, rows);
     }
 
     /** The cloud review state, keyed by the operation number it came with. */

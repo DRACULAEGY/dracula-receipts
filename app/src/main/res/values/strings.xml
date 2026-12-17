@@ -239,4 +239,16 @@
     <string name="review_reason_amount">مفيش مبلغ واضح</string>
     <string name="review_reason_duplicate">وصلت %1$d مرات</string>
     <string name="review_reason_failed">الرسالة بتقول فشل أو إلغاء</string>
+    <string name="menu_wallets">المحافظ</string>
+    <string name="wallets_title">المحافظ</string>
+    <string name="wallets_subtitle">كل محفظة لوحدها: آخر رصيد طبعه الراسل، والرصيد اللي المفروض يكون من الرسايل، والفرق لو فيه.</string>
+    <string name="wallets_empty">لسه مفيش رسايل من محفظة معروفة.</string>
+    <string name="wallet_printed">آخر رصيد مطبوع</string>
+    <string name="wallet_expected">المفروض يكون</string>
+    <string name="wallet_count">عدد الرسايل</string>
+    <string name="wallet_mismatch">مش مطابق</string>
+    <string name="wallet_start_title">رصيد البداية لـ %1$s</string>
+    <string name="wallet_start_hint">مثال: 1420.75</string>
+    <string name="wallet_start_saved">اتحفظ</string>
+    <string name="review_reason_balance">الرصيد مش مطابق (المفروض %1$s)</string>
 </resources>
