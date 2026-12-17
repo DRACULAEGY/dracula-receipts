@@ -157,11 +157,13 @@ jobs:
           adb shell input tap 70 140 || true
           sleep 3
           shot 04-search-filters
-          adb shell input tap 300 700 || true
+          adb shell input tap 618 743 || true
           sleep 2
           shot 05-filter-done
-          adb shell input tap 200 780 || true
+          adb shell input tap 967 743 || true
           sleep 2
+          adb shell input tap 967 836 || true
+          sleep 3
           shot 06-period-dialog
           adb shell input keyevent 4 || true
           sleep 2
@@ -173,22 +175,22 @@ jobs:
           adb shell input tap 800 381 || true
           sleep 4
           shot 08-review
-          adb shell input keyevent 4 || true
-          sleep 2
+          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
+          sleep 6
           adb shell input tap 1010 140 || true
           sleep 3
           adb shell input tap 800 508 || true
           sleep 4
           shot 09-receipts
-          adb shell input keyevent 4 || true
-          sleep 2
+          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
+          sleep 6
           adb shell input tap 1010 140 || true
           sleep 3
           adb shell input tap 800 639 || true
           sleep 4
           shot 10-inbox
-          adb shell input keyevent 4 || true
-          sleep 2
+          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
+          sleep 6
           adb shell input tap 1010 140 || true
           sleep 3
           adb shell input tap 800 892 || true
@@ -206,8 +208,8 @@ jobs:
           adb shell input tap 800 892 || true
           sleep 4
           shot 13-settings-after-restart
-          adb shell input keyevent 4 || true
-          sleep 3
+          adb shell am start -n com.dracula.receipts/tech.bogomolov.incomingsmsgateway.HomeActivity || true
+          sleep 6
           shot 14-home-after
           { echo "== shots =="; adb shell wm size || true; adb shell wm density || true; ls -l shots; } > shots/log.txt 2>&1
           true
