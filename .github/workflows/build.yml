@@ -323,14 +323,18 @@ jobs:
           shot 28-exit-passcode
           tapneedle 'android.widget.EditText'
           adb shell input text 1111 || true
-          sleep 1
-          tapneedle 'android:id/button1'
+          sleep 2
+          tapneedle 'دخول'
           sleep 2
           shot 29-exit-wrong
+          adb shell input tap 540 512 || true
+          sleep 3
+          adb shell uiautomator dump /sdcard/u4.xml >/dev/null 2>&1 || true
+          adb exec-out cat /sdcard/u4.xml > shots/ui-exit-passcode.xml || true
           tapneedle 'android.widget.EditText'
           adb shell input text 4321 || true
-          sleep 1
-          tapneedle 'android:id/button1'
+          sleep 2
+          tapneedle 'دخول'
           sleep 3
           shot 30-exit-right
           # one receipt only
@@ -342,10 +346,11 @@ jobs:
           shot 31-one-receipt
           adb shell input tap 540 512 || true
           sleep 3
+          shot 32-one-passcode
           tapneedle 'android.widget.EditText'
           adb shell input text 4321 || true
-          sleep 1
-          tapneedle 'android:id/button1'
+          sleep 2
+          tapneedle 'دخول'
           sleep 3
           shot 32-one-exit
           # pinned to a receipt that is gone: back to the whole list
@@ -477,9 +482,10 @@ jobs:
           shot 40-api29-customer-home
           adb shell input tap 540 512 || true
           sleep 4
+          shot 41-api29-credential
           adb shell input keyevent 4 || true
           sleep 3
-          shot 41-api29-cancel-keeps-mode
+          shot 41b-api29-cancel
           adb shell input tap 540 512 || true
           sleep 4
           adb shell input text 1234 || true
