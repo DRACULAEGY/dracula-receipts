@@ -62,7 +62,7 @@
     <string name="menu_retry_failed">إعادة إرسال %d</string>
     <string name="retry_failed_toast">بيتم إعادة إرسال %d رسالة</string>
     <string name="label_backup_section">النسخ الاحتياطي</string>
-    <string name="backup_info">صدّر قواعد التحويل في ملف واحفظه، وبعدين استورده عشان ترجعهم أو تنقلهم لجهاز تاني.</string>
+    <string name="backup_info">بيحفظ قواعد التحويل في ملف، وبيسألك على كلمة سر الأول، والملف بيتقفل بيها. لو نسيت الكلمة مفيش طريقة تفتح الملف. واستورده على جهاز تاني بنفس الكلمة.</string>
     <string name="btn_export">تصدير</string>
     <string name="btn_import">استيراد</string>
     <string name="backup_export_warning_title">تصدير القواعد</string>

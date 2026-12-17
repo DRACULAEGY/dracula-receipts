@@ -489,32 +489,35 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
         panel.addView(header);
         panel.addView(Ui.hairline(this));
 
-        panel.addView(drawerRow(R.string.menu_review, R.drawable.ic_review_list, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, ReviewActivity.class));
-        }));
-        panel.addView(drawerRow(R.string.menu_cloud_receipts, R.drawable.ic_cloud_receipt, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, ReceiptsActivity.class));
-        }));
-        panel.addView(drawerRow(R.string.menu_preview_hint, R.drawable.ic_preview, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, SmsInboxActivity.class));
-        }));
-        panel.addView(drawerRow(R.string.label_blocked_section, R.drawable.ic_number_off, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, SettingsActivity.class));
-        }));
-        panel.addView(Ui.hairline(this));
-        panel.addView(drawerRow(R.string.menu_settings, R.drawable.ic_settings, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, SettingsActivity.class));
-        }));
-        panel.addView(drawerRow(R.string.menu_rules, R.drawable.ic_rules, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, MainActivity.class));
-        }));
+        // While a customer holds the phone the drawer has no rows at all: every one
+        // of them opens a screen with amounts, message bodies, sender numbers or the
+        // forwarding secrets. The way back out is the bar above the list.
         if (!CustomerMode.isOn(this)) {
+            panel.addView(drawerRow(R.string.menu_review, R.drawable.ic_review_list, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, ReviewActivity.class));
+            }));
+            panel.addView(drawerRow(R.string.menu_cloud_receipts, R.drawable.ic_cloud_receipt, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, ReceiptsActivity.class));
+            }));
+            panel.addView(drawerRow(R.string.menu_preview_hint, R.drawable.ic_preview, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, SmsInboxActivity.class));
+            }));
+            panel.addView(drawerRow(R.string.label_blocked_section, R.drawable.ic_number_off, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, SettingsActivity.class));
+            }));
+            panel.addView(Ui.hairline(this));
+            panel.addView(drawerRow(R.string.menu_settings, R.drawable.ic_settings, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, SettingsActivity.class));
+            }));
+            panel.addView(drawerRow(R.string.menu_rules, R.drawable.ic_rules, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, MainActivity.class));
+            }));
             panel.addView(drawerRow(R.string.menu_wallets, R.drawable.ic_wallet, () -> {
                 drawer.closeDrawers();
                 startActivity(new Intent(this, WalletActivity.class));
@@ -527,11 +530,11 @@ public class HomeActivity extends AppCompatActivity implements MessageCard.Actio
                 drawer.closeDrawers();
                 startActivity(new Intent(this, ActivityLogActivity.class));
             }));
+            panel.addView(drawerRow(R.string.menu_rules_mine, R.drawable.ic_rules_auto, () -> {
+                drawer.closeDrawers();
+                startActivity(new Intent(this, RulesActivity.class));
+            }));
         }
-        panel.addView(drawerRow(R.string.menu_rules_mine, R.drawable.ic_rules_auto, () -> {
-            drawer.closeDrawers();
-            startActivity(new Intent(this, RulesActivity.class));
-        }));
         return panel;
     }
 
