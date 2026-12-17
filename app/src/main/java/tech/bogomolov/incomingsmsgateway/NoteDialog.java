@@ -52,7 +52,7 @@ public final class NoteDialog {
         input.setTextSize(14f);
         input.setTextColor(Ui.TEXT);
         input.setHintTextColor(Ui.TEXT_MUTED);
-        input.setBackground(Ui.rounded(Ui.CARD, 12, activity));
+        input.setBackgroundResource(R.drawable.field_box);
         input.setPadding(Ui.dp(activity, 14), Ui.dp(activity, 8),
                 Ui.dp(activity, 14), Ui.dp(activity, 8));
         input.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);

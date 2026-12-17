@@ -96,7 +96,7 @@ public final class Ledger {
         }
 
         public boolean needsReview() {
-            return !understood || amount < 0d || duplicates > 1 || failedWording;
+            return amount < 0d || duplicates > 1 || failedWording;
         }
     }
 
@@ -244,13 +244,7 @@ public final class Ledger {
 
     public static String reasonText(Context context, Row row) {
         StringBuilder text = new StringBuilder();
-        if (!row.understood) {
-            text.append(context.getString(R.string.review_reason_format));
-        }
         if (row.amount < 0d) {
-            if (text.length() > 0) {
-                text.append(" \u00b7 ");
-            }
             text.append(context.getString(R.string.review_reason_amount));
         }
         if (row.duplicates > 1) {
