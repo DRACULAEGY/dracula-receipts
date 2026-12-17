@@ -23,6 +23,13 @@ public final class MessageItem {
     public String reviewedBy;
     public String reviewedAt;
 
+    /** How many copies of the same operation number arrived. 1 means just this one. */
+    public int duplicates = 1;
+
+    /** What the owner typed against this transaction, kept on the phone. */
+    public String note;
+    public boolean withCustomer;
+
     public MessageItem(String sender, String body, long at, String localState) {
         this.sender = sender == null ? "" : sender;
         this.body = body == null ? "" : body;

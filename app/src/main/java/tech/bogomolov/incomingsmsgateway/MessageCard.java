@@ -21,6 +21,9 @@ public final class MessageCard {
 
     public interface Actions {
         void onOpen(MessageItem item);
+
+        /** A long press: the message in full, with the note and the customer mark. */
+        void onHold(MessageItem item);
     }
 
     private MessageCard() {
@@ -55,6 +58,17 @@ public final class MessageCard {
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
         pillParams.gravity = Gravity.TOP | Gravity.START;
         header.addView(pill, pillParams);
+        if (item.duplicates > 1) {
+            TextView duplicate = Ui.text(activity,
+                    activity.getString(R.string.duplicate_mark, item.duplicates),
+                    11f, Ui.VIOLET, true);
+            FrameLayout.LayoutParams duplicateParams = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+            duplicateParams.gravity = Gravity.TOP | Gravity.START;
+            duplicateParams.leftMargin = Ui.dp(activity, 84);
+            duplicateParams.topMargin = Ui.dp(activity, 6);
+            header.addView(duplicate, duplicateParams);
+        }
         header.setPadding(0, 0, 0, Ui.dp(activity, 6));
         card.addView(header);
 
@@ -76,7 +90,27 @@ public final class MessageCard {
         preview.setPadding(0, Ui.dp(activity, 6), 0, 0);
         card.addView(preview);
 
+        if (item.withCustomer) {
+            TextView flag = Ui.text(activity, activity.getString(R.string.with_customer),
+                    12f, Ui.PILL_GREEN, true);
+            flag.setGravity(Gravity.RIGHT);
+            flag.setPadding(0, Ui.dp(activity, 6), 0, 0);
+            card.addView(flag);
+        }
+        if (item.note != null && !item.note.trim().isEmpty()) {
+            TextView note = Ui.text(activity, item.note, 12f, Ui.TEXT_MUTED, false);
+            note.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            note.setMaxLines(2);
+            note.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            note.setPadding(0, Ui.dp(activity, 6), 0, 0);
+            card.addView(note);
+        }
+
         card.setOnClickListener(v -> actions.onOpen(item));
+        card.setOnLongClickListener(v -> {
+            actions.onHold(item);
+            return true;
+        });
         card.setClickable(true);
         return card;
     }
