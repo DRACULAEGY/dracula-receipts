@@ -71,7 +71,15 @@ public final class WalletBook {
         Map<String, Double> starting = loadStarting(context);
         Map<String, Entry> entries = new java.util.LinkedHashMap<>();
         List<Ledger.Row> oldestFirst = new ArrayList<>(rows);
-        java.util.Collections.reverse(oldestFirst);
+        java.util.Collections.sort(oldestFirst, new java.util.Comparator<Ledger.Row>() {
+            @Override
+            public int compare(Ledger.Row a, Ledger.Row b) {
+                if (a.item.at == b.item.at) {
+                    return 0;
+                }
+                return a.item.at < b.item.at ? -1 : 1;
+            }
+        });
 
         for (Ledger.Row row : oldestFirst) {
             String name = row.item.walletName;
