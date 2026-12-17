@@ -53,22 +53,24 @@ public final class MessageCard {
         labelParams.topMargin = Ui.dp(activity, 6);
         header.addView(stateLabel, labelParams);
 
-        TextView pill = Ui.pill(activity, item.statusLabel(activity), item.statusColor());
-        FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
-        pillParams.gravity = Gravity.TOP | Gravity.START;
-        header.addView(pill, pillParams);
+        LinearLayout pillRow = new LinearLayout(activity);
+        pillRow.setOrientation(LinearLayout.HORIZONTAL);
+        pillRow.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        pillRow.setGravity(Gravity.CENTER_VERTICAL);
+        pillRow.addView(Ui.pill(activity, item.statusLabel(activity), item.statusColor()));
         if (item.duplicates > 1) {
             TextView duplicate = Ui.text(activity,
                     activity.getString(R.string.duplicate_mark, item.duplicates),
-                    11f, Ui.VIOLET, true);
-            FrameLayout.LayoutParams duplicateParams = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
-            duplicateParams.gravity = Gravity.TOP | Gravity.START;
-            duplicateParams.leftMargin = Ui.dp(activity, 84);
-            duplicateParams.topMargin = Ui.dp(activity, 6);
-            header.addView(duplicate, duplicateParams);
+                    12f, Ui.VIOLET, true);
+            LinearLayout.LayoutParams duplicateParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            duplicateParams.leftMargin = Ui.dp(activity, 10);
+            pillRow.addView(duplicate, duplicateParams);
         }
+        FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        pillParams.gravity = Gravity.TOP | Gravity.START;
+        header.addView(pillRow, pillParams);
         header.setPadding(0, 0, 0, Ui.dp(activity, 6));
         card.addView(header);
 
