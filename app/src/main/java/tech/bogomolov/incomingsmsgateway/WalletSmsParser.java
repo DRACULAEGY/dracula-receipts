@@ -68,7 +68,9 @@ public final class WalletSmsParser {
     }
 
     public static Result parse(String sender, String body) {
-        String text = body == null ? "" : body;
+        // Arabic-Indic digits are the same numbers; read them before anything looks
+        // for a number, a reference or a sender.
+        String text = normalizeDigits(body == null ? "" : body);
         List<String> numbers = new ArrayList<>();
         Set<String> unique = new LinkedHashSet<>();
         Matcher matcher = NUMBER.matcher(text);
@@ -120,8 +122,12 @@ public final class WalletSmsParser {
             "(?:\u0631\u0642\u0645\\s*\u0627\u0644\u0639\u0645\u0644\u064a\u0629|\u0631\u0642\u0645\\s*\u0627\u0644\u0645\u0631\u062c\u0639|\u0645\u0631\u062c\u0639|\u0643\u0648\u062f)\\s*[:\uff1a]?\\s*([0-9]{3,})",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern SENDER_AFTER_FROM = Pattern.compile(
-            "(?:\u0645\u0646|\u0645\u0646\\s*\u0631\u0642\u0645)\\s*[:\uff1a]?\\s*(\\+?[0-9]{8,15})",
+            "(?:من|من\\s*رقم|من\\s*محفظة|من\\s*حساب)\\s*[:\uff1a]?\\s*"
+                    + "(\\+?\\(?[0-9][0-9\\s\\-()]{6,22}[0-9])",
             Pattern.CASE_INSENSITIVE);
+
+    /** An Egyptian mobile number anywhere in the text, when no "from" phrase fits. */
+    private static final Pattern ANY_MOBILE = Pattern.compile("(?<![0-9])01[0-9]{9}(?![0-9])");
 
     /** A number sitting next to a currency word, if there is one. */
     static String extractAmount(String text) {
@@ -138,7 +144,60 @@ public final class WalletSmsParser {
     /** A phone number right after the word for "from", if there is one. */
     static String extractSender(String text) {
         Matcher matcher = SENDER_AFTER_FROM.matcher(text);
-        return matcher.find() ? matcher.group(1) : null;
+        if (matcher.find()) {
+            String phone = canonicalPhone(matcher.group(1));
+            if (phone != null) {
+                return phone;
+            }
+        }
+        // No "from" phrase: a bare 01xxxxxxxxx is still the sender and nothing else in
+        // a wallet message looks like one (the reference starts with 02, amounts carry
+        // a decimal point).
+        Matcher any = ANY_MOBILE.matcher(text);
+        return any.find() ? any.group() : null;
+    }
+
+    /** Arabic-Indic and Persian digits, so ٠١٠١٢٣٤٥٦٧٨ reads like 01012345678. */
+    static String normalizeDigits(String text) {
+        if (text == null) {
+            return "";
+        }
+        StringBuilder out = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= '\u0660' && c <= '\u0669') {
+                out.append((char) ('0' + (c - '\u0660')));
+            } else if (c >= '\u06F0' && c <= '\u06F9') {
+                out.append((char) ('0' + (c - '\u06F0')));
+            } else {
+                out.append(c);
+            }
+        }
+        return out.toString();
+    }
+
+    /** One shape for a phone number: "+20 101 234 5678" and "(010) 1234-5678" agree. */
+    static String canonicalPhone(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        StringBuilder digits = new StringBuilder();
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (c >= '0' && c <= '9') {
+                digits.append(c);
+            }
+        }
+        String d = digits.toString();
+        if (d.startsWith("0020")) {
+            d = d.substring(4);
+        } else if (d.startsWith("20") && d.length() > 11) {
+            d = d.substring(2);
+        }
+        if (d.length() == 10 && d.startsWith("1")) {
+            return "0" + d;
+        }
+        return d.length() >= 8 ? d : null;
     }
 
     private static String group(Matcher match, int index) {

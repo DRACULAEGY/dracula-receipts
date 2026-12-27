@@ -93,6 +93,9 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
                                String content, long timeStamp) {
 
         String message = config.prepareMessage(sender, content, slotName, timeStamp);
+        if (MetaFields.isOn(this.context)) {
+            message = MetaFields.addTo(message, sender, timeStamp);
+        }
 
         Data data = new Data.Builder()
                 .putString(RequestWorker.DATA_URL, config.getUrl())
